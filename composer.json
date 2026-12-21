@@ -19,7 +19,7 @@
         "jeremykenedy/laravel-logger": "^10.0",
         "kriswallsmith/buzz": "^1.3",
         "laracasts/flash": "^3.2",
-        "laravel/cashier": "^15.6",
+        "laravel/cashier": "^16.0",
         "laravel/framework": "^12.19",
         "laravel/helpers": "^1.7",
         "laravel/sanctum": "^4.0",
