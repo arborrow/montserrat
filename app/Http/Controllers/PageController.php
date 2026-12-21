@@ -164,11 +164,11 @@ class PageController extends Controller implements HasMiddleware
         }
 
         $report_date = Carbon::parse($day);
-	if (empty($report_date)) {
+        if (empty($report_date)) {
             return redirect()->back();
-	}
-	$payout = \App\Models\StripePayout::whereDate('date',$report_date)->first();
-	$payout_amount = optional($payout)->credit_card_total ?? 0;
+        }
+        $payout = \App\Models\StripePayout::whereDate('date', $report_date)->first();
+        $payout_amount = optional($payout)->credit_card_total ?? 0;
         $payments = \App\Models\Payment::wherePaymentDate($report_date)->where('payment_description', '=', 'Credit Card')->with('donation')->get();
         $grand_total = $payments->sum('payment_amount');
         $grouped_payments = $payments->sortBy('donation.donation_description')->groupBy('donation.donation_description');
@@ -328,32 +328,28 @@ class PageController extends Controller implements HasMiddleware
         $retreat = \App\Models\Retreat::whereIdnumber($idnumber)->firstOrFail();
         $year = substr($idnumber, 0, 4);
         $retreat_number = substr($idnumber, 4);
-        
- 
+
         $startYear = $year - 1;
         $endYear = $year - $years;
 
         // Create the countdown array
         $yearList = range($startYear, $endYear);
 
-	foreach ($yearList as $current_year) 
-	{
+        foreach ($yearList as $current_year) {
 
-	    $current_idnumber = $current_year.$retreat_number;	
-	    $current_retreat = \App\Models\Retreat::whereIdnumber($current_year.$retreat_number)->first();
-	
+            $current_idnumber = $current_year.$retreat_number;
+            $current_retreat = \App\Models\Retreat::whereIdnumber($current_year.$retreat_number)->first();
+
             $retreatants = \App\Models\Registration::whereCanceledAt(null)
                 ->whereEventId($current_retreat->id)
                 ->whereRoleId(config('polanco.participant_role_id.retreatant'))
                 ->with('retreat', 'retreatant')
-		->get();
-	    // dd($retreatants, $current_idnumber, $current_retreat);
-            $all_retreatants= $retreatants->merge($all_retreatants ?? collect());
+                ->get();
+            // dd($retreatants, $current_idnumber, $current_retreat);
+            $all_retreatants = $retreatants->merge($all_retreatants ?? collect());
         }
 
-        
-        
-            $all_retreatants = $all_retreatants->sortBy('retreatant.sort_name');
+        $all_retreatants = $all_retreatants->sortBy('retreatant.sort_name');
 
         return view('reports.retreathistory', compact('all_retreatants'));   //
     }

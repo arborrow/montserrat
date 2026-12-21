@@ -85,7 +85,7 @@ class Address extends Model implements Auditable
 
         return $gmap;
     }
-    
+
     public function getAddressTextAttribute()
     {
         // dd($this);
