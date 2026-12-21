@@ -1,8 +1,5 @@
 <?php
 
-use Laravel\Sanctum\Http\Middleware\AuthenticateSession;
-use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
-use Illuminate\Cookie\Middleware\EncryptCookies;
 use Laravel\Sanctum\Sanctum;
 
 return [
