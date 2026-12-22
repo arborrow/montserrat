@@ -2,7 +2,6 @@
 
 namespace Tests\Feature\Http\Controllers;
 
-use Carbon\Carbon;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Foundation\Testing\WithFaker;
 use PHPUnit\Framework\Attributes\Test;
@@ -97,7 +96,7 @@ final class RetreatControllerTest extends TestCase
         $registrations = \App\Models\Registration::factory()->count($number_registrations)->create([
             'event_id' => $retreat->id,
             'canceled_at' => null,
-            'arrived_at' => Carbon::now(),
+            'arrived_at' => now(),
             'departed_at' => null,
             'room_id' => null,
         ]);
@@ -382,8 +381,8 @@ final class RetreatControllerTest extends TestCase
         $idnumber = $this->faker->numberBetween(11111111, 99999999).$this->faker->lastName();
         $response = $this->actingAs($user)->post(route('retreat.store'), [
             'idnumber' => $idnumber,
-            'start_date' => Carbon::parse($this->faker->dateTimeBetween('+6 days', '+10 days')),
-            'end_date' => Carbon::parse($this->faker->dateTimeBetween('+11 days', '+15 days')),
+            'start_date' => $this->faker->dateTimeBetween('+6 days', '+10 days')->format('Y-m-d H:i:s'),
+            'end_date' => $this->faker->dateTimeBetween('+11 days', '+15 days')->format('Y-m-d H:i:s'),
             'title' => $this->faker->catchPhrase(),
             'silent' => $this->faker->boolean(90),
             'is_active' => '1',
@@ -420,9 +419,9 @@ final class RetreatControllerTest extends TestCase
         $new_title = $this->faker->catchPhrase();
         $response = $this->actingAs($user)->put(route('retreat.update', [$retreat]), [
             'id' => $retreat->id,
-            'idnumber' => $new_idnumber,
-            'start_date' => Carbon::parse($this->faker->dateTimeBetween('+6 days', '+10 days')),
-            'end_date' => Carbon::parse($this->faker->dateTimeBetween('+11 days', '+15 days')),
+	    'idnumber' => $new_idnumber,
+            'start_date' => $this->faker->dateTimeBetween('+6 days', '+10 days')->format('Y-m-d H:i:s'),
+            'end_date'   => $this->faker->dateTimeBetween('+11 days', '+15 days')->format('Y-m-d H:i:s'),
             'title' => $new_title,
             'innkeeper_id' => '0',
             'assistant_id' => '0',

@@ -38,17 +38,17 @@
         "symfony/mailgun-mailer": "^7.4"
     },
     "require-dev": {
-        "barryvdh/laravel-debugbar": "^4.0",
         "barryvdh/laravel-ide-helper": "^3.7",
         "brianium/paratest": "^7.9",
         "fakerphp/faker": "^1.23",
+        "fruitcake/laravel-debugbar": "^4.4",
         "jasonmccreary/laravel-test-assertions": "^2.9",
         "laravel/pint": "^1.27",
         "laravel/sail": "^1.53",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.6",
         "orangehill/iseed": "^3.8",
-        "phpunit/phpunit": "^11.5.3",
+        "phpunit/phpunit": "^12.5",
         "symfony/css-selector": "^7.4",
         "symfony/dom-crawler": "^7.4"
     },
