@@ -11,8 +11,8 @@ use Illuminate\Routing\Attributes\Controllers\Middleware;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
-use PDF;
-
+//x; use PDF;
+use Barryvdh\DomPDF\Facade\Pdf;
 #[Middleware('auth')]
 class GiftCertificateController extends Controller
 {
@@ -148,15 +148,12 @@ class GiftCertificateController extends Controller
         $gift_certificate = \App\Models\GiftCertificate::findOrFail($id);
 
         $pdf = PDF::loadView('gift_certificates.certificate', compact('gift_certificate'));
-        $pdf->setOptions([
-
-        ]);
 
         $attachment = new AttachmentController;
 
-        $attachment->update_attachment($pdf->inline($gift_certificate->certificate_number.'.pdf'), 'contact', $gift_certificate->purchaser_id, 'gift_certificate', $gift_certificate->certificate_number);
+        $attachment->update_attachment($pdf->output(), 'contact', $gift_certificate->purchaser_id, 'gift_certificate', $gift_certificate->certificate_number);
 
-        return $pdf->inline($gift_certificate->certificate_number.'.pdf');
+        return $pdf->stream($gift_certificate->certificate_number.'.pdf');
 
         // return view('gift_certificates.certificate', compact('gift_certificate'));
     }

@@ -352,9 +352,9 @@ class Contact extends Model implements Auditable
 
     public function getSignatureAttribute()
     {
-        $file_name = storage_path().'/app/contact/'.config('polanco.self.id').'/signature.png';
-
-        return "<img src='".$file_name."' style='width:320px; height:100px;'>";
+        // $file_name = storage_path().'/app/contact/'.config('polanco.self.id').'/signature.png';
+	$file_name = Storage::disk('local')->path('contact/'.config('polanco.self.id').'/signature.png');
+        return "<img src='".$file_name."' style='width:320px; height:100px;' alt='Director's signature'>";
         /*
         if (Storage::has('contact/'.$this->id.'/signature.png')) {
             return "<img src='".url('signature/'.$this->id)."'  style='width:320px; height:100px;'>";

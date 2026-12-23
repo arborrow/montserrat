@@ -13,7 +13,8 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
-use PDF;
+// use PDF;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 #[Middleware('auth')]
 class PageController extends Controller
@@ -414,7 +415,6 @@ class PageController extends Controller
 
         $start_date = (is_null($start_date)) ? Carbon::now()->subYear()->month(1)->day(1) : Carbon::parse($start_date);
         $end_date = (is_null($end_date)) ? Carbon::now()->subYear()->month(12)->day(31) : Carbon::parse($end_date);
-
         $current_user = auth()->user();
 
         $contact = \App\Models\Contact::findOrFail($contact_id);
@@ -452,16 +452,14 @@ class PageController extends Controller
         */
         $montserrat = \App\Models\Contact::findOrFail(config('polanco.self.id'));
         // dd($montserrat);
-        $pdf = PDF::loadView('reports.finance.eoy_acknowledgment', compact('payments', 'contact', 'montserrat', 'start_date', 'end_date'));
-        $pdf->setOptions([
-            'header-html' => view('pdf._header'),
-            'footer-html' => view('pdf._footer'),
-        ]);
-        $now = Carbon::now();
-        $attachment = new AttachmentController;
-        $attachment->update_attachment($pdf->inline(), 'contact', $contact->id, 'acknowledgment', $acknowlegment_touchpoint->notes);
+        $pdf = Pdf::loadView('reports.finance.eoy_acknowledgment', compact('payments', 'contact', 'montserrat', 'start_date', 'end_date'));
+        $pdf->setPaper('letter', 'portrait');
 
-        return $pdf->inline();
+	$now = Carbon::now();
+        $attachment = new AttachmentController;
+        $attachment->update_attachment($pdf->output(), 'contact', $contact->id, 'acknowledgment', $acknowlegment_touchpoint->notes);
+
+        return $pdf->stream();
         // return view('reports.finance.acknowledgment', compact('payments','contact', 'montserrat','start_date','end_date'));
     }
 

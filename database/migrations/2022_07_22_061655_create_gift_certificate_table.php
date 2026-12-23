@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('retreat_type')->nullable();
             $table->text('notes', 65535)->nullable();
             $table->integer('participant_id')->nullable()->index('idx_participant_id');
+            $table->integer('donation_id')->nullable()->index('idx_donation_id');
             $table->timestamps();
             $table->softDeletes();
         });
