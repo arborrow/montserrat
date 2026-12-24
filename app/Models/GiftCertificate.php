@@ -2,23 +2,23 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Appends;
 use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use OwenIt\Auditing\Contracts\Auditable;
-use PDF;
-
+// use PDF;
+use Barryvdh\DomPDF\Facade\Pdf;
+#[Table('gift_certificate')]
+#[Appends('certificate_number')]
 class GiftCertificate extends Model implements Auditable
 {
     use HasFactory;
     use \OwenIt\Auditing\Auditable;
     use SoftDeletes;
-
-    protected $table = 'gift_certificate';
-
-    protected $appends = ['certificate_number'];
 
     protected function casts(): array
     {
@@ -68,10 +68,10 @@ class GiftCertificate extends Model implements Auditable
     {
         $gift_certificate = $this;
         $pdf = PDF::loadView('gift_certificates.certificate', compact('gift_certificate'));
-        $pdf->setOptions([]);
 
         $attachment = new \App\Http\Controllers\AttachmentController;
-        $attachment->update_attachment($pdf->inline($gift_certificate->certificate_number.'.pdf'), 'contact', $gift_certificate->purchaser_id, 'gift_certificate', $gift_certificate->certificate_number);
+        $attachment->update_attachment($pdf->output(), 'contact', $gift_certificate->purchaser_id, 'gift_certificate', $gift_certificate->certificate_number);
+
     }
 
     // active gift certificates are those that have not been applied to a particular registration that have not yet expired

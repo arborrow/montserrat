@@ -2,22 +2,23 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Appends;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use OwenIt\Auditing\Contracts\Auditable;
-use App\Models\Payment;
 
+#[Table('stripe_payout')]
+#[Fillable('payout_id', 'object', 'amount', 'arrival_date', 'date', 'status', 'total_fee_amount', 'reconcile_date')]
+#[Appends('credit_card_total')]
 class StripePayout extends Model implements Auditable
 {
     use HasFactory;
     use \OwenIt\Auditing\Auditable;
     use SoftDeletes;
-
-    protected $table = 'stripe_payout';
-
-    protected $fillable = ['payout_id', 'object', 'amount', 'arrival_date', 'date', 'status', 'total_fee_amount', 'reconcile_date'];
 
     protected function casts(): array
     {
@@ -27,7 +28,6 @@ class StripePayout extends Model implements Auditable
             'reconcile_date' => 'datetime',
         ];
     }
-    protected $appends = ['credit_card_total'];
 
     public function transactions(): HasMany
     {
@@ -43,13 +43,14 @@ class StripePayout extends Model implements Auditable
 
     public function getCreditCardTotalAttribute()
     {
-	    return Payment::where('payment_description', 'Credit card')->whereDate('payment_date', $this->date)->sum('payment_amount');
+        return Payment::where('payment_description', 'Credit card')->whereDate('payment_date', $this->date)->sum('payment_amount');
     }
 
     public function getIsUnreconciledAttribute()
     {
         return $this->amount != $this->credit_card_total;
     }
+
     public function scopeSinceConversionToStripe($query)
     {
         return $query->whereDate('arrival_date', '>=', '2022-06-15');

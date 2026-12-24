@@ -21,8 +21,8 @@ class StoreRetreatRequest extends FormRequest
     {
         return [
             'idnumber' => 'alpha_dash|required|unique:event,idnumber',
-            'start_date' => 'required|date|before:end_date',
-            'end_date' => 'required|date|after:start_date',
+            'start_date' => ['bail','required','date'],
+            'end_date' => ['bail','required','date','after:start_date'],
             'title' => 'required',
             'innkeeper_id' => 'integer|min:0',
             'assistant_id' => 'integer|min:0',

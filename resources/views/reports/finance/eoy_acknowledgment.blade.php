@@ -1,6 +1,17 @@
 @extends('pdf.pdf_report')
 @section('content')
 <meta name="format-detection" content="telephone=no">
+<div class="eoy-footer">
+    @include('snippets.eoy_acknowledgment.en_US.footer')
+</div>
+<div style="text-align: center; margin-bottom: 20px;">
+    <img
+        src="{{ public_path('images/mrhlogoblack.png') }}"
+        alt="Montserrat Jesuit Retreat House"
+        style="width: 200px; height: auto;"
+    >
+</div>
+
 <div class ="acknowledgment">
 
     <table>
@@ -29,7 +40,7 @@
             <br />
             @include('snippets.eoy_acknowledgment.en_US.letter')
             <div class="signature">
-            {!! $montserrat->signature !!}
+		{!! $montserrat->signature !!}
             </div>
             Fr. Anthony Rauschuber, S.J.<br />
             Director <br />

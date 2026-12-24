@@ -5,25 +5,15 @@ namespace App\Console\Commands;
 use App\Models\StripeBalanceTransaction;
 use App\Models\StripePayout;
 use Carbon\Carbon;
+use Illuminate\Console\Attributes\Description;
+use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Stripe\StripeClient;
 
+#[Signature('import:stripe_payments')]
+#[Description('Import Stripe Payments')]
 class ImportStripePayments extends Command
 {
-    /**
-     * The name and signature of the console command.
-     *
-     * @var string
-     */
-    protected $signature = 'import:stripe_payments';
-
-    /**
-     * The console command description.
-     *
-     * @var string
-     */
-    protected $description = 'Import Stripe Payments';
-
     /**
      * Create a new command instance.
      *
@@ -39,16 +29,16 @@ class ImportStripePayments extends Command
      */
     public function handle(): void
     {
-	// $process_date = Carbon::parse("2026-08-10");
-	// dd($process_date);    
-	$payouts = StripePayout::whereYear('date', 2024)->get();	
-	$stripe = new StripeClient(config('services.stripe.secret'));
-        //$payouts = $stripe->payouts->all(['arrival_date' => ['gte' => $process_date->timestamp]]);
-	foreach ($payouts as $payout) {
-		echo 'Processing for '.$payout->arrival_date;
+        // $process_date = Carbon::parse("2026-08-10");
+        // dd($process_date);
+        $payouts = StripePayout::whereYear('date', 2024)->get();
+        $stripe = new StripeClient(config('services.stripe.secret'));
+        // $payouts = $stripe->payouts->all(['arrival_date' => ['gte' => $process_date->timestamp]]);
+        foreach ($payouts as $payout) {
+            echo 'Processing for '.$payout->arrival_date;
 
             $fees = 0; // initialize
-    
+
             $stripe_balance_transactions = $stripe->balanceTransactions->all(
                 ['payout' => $payout->payout_id,
                     'type' => 'payment',
@@ -57,8 +47,8 @@ class ImportStripePayments extends Command
             );
 
             foreach ($stripe_balance_transactions->autoPagingIterator() as $stripe_balance_transaction) {
-		    // dd($balance_transaction->balance_transaction_id);
-		    echo 'Processing SBT: '.$stripe_balance_transaction->id;
+                // dd($balance_transaction->balance_transaction_id);
+                echo 'Processing SBT: '.$stripe_balance_transaction->id;
                 $balance_transaction = StripeBalanceTransaction::firstOrNew([
                     'balance_transaction_id' => $stripe_balance_transaction->id,
                 ]);

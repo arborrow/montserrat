@@ -39,12 +39,12 @@ final class UpdateRetreatRequestTest extends TestCase
         // dd($this->id);
         $this->assertEquals([
             'idnumber' => ['alpha_dash', 'required', Rule::unique('event')->ignore($this->id)->whereNull('deleted_at')],
-            'start_date' => 'required|date|before:end_date',
-            'end_date' => 'required|date|after:start_date',
+            'start_date' => ['bail','required','date'],
+            'end_date' => ['bail','required','date','after:start_date'],
             'title' => 'required',
             'innkeeper_id' => 'integer|min:0',
             'assistant_id' => 'integer|min:0',
-            'year' => 'integer|min:1990|max:2020',
+            'year' => 'integer|min:1990|max:2030',
             'amount' => 'numeric|min:0|max:100000',
             'attending' => 'integer|min:0|max:150',
             'silent' => 'boolean',
