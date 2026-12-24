@@ -525,19 +525,27 @@ class GetMailgunMessages extends Command
 
                                 // $order->deposit_amount = str_replace("$","",$this->extract_value_between($message->body, "\nTOTAL", "$0.00"));
                                 // a bit hacky but TOTAL was being flakey possibly because of SUBTOTAL so Tax was more unique
-                                $deposit_amount = str_replace('$', '', trim(str_replace('TOTAL', '', $this->extract_value_between($clean_message, "Tax\n", '$0.00'))));
-                                $deposit_amount = array_values(array_filter(explode("\n", $deposit_amount)));
-                                $deposit_amount = array_map('trim', $deposit_amount);
-                                // remove blank lines
-                                $deposit_amount = array_filter($deposit_amount);
-                                // remove line with only a space in it that was not removed from the trim above, grrr
-                                $deposit_amount = array_filter($deposit_amount, function ($value) {
-                                    return $value !== "\xC2\xA0";
-                                });
-                                // rekey the array
-                                $deposit_amount = array_values($deposit_amount);
-                                $order->deposit_amount = $deposit_amount[0];
-                                $quantity = $retreat[count($retreat) - 3];
+
+				// Extract the deposit amount from the message.
+				$deposit_amount = str_replace('$', '', trim(str_replace('TOTAL', '', $this->extract_value_between($clean_message, "$0.00\n", "Blog"))));
+
+				$deposit_amount = array_values(array_filter(explode("\n", $deposit_amount)));
+				$deposit_amount = array_map('trim', $deposit_amount);
+
+				// Remove blank lines.
+				$deposit_amount = array_filter($deposit_amount);
+
+				// Remove nonbreaking spaces.
+				$deposit_amount = array_filter($deposit_amount, function ($value) {
+					return $value !== "\xC2\xA0";
+				});
+
+				// Reindex the array.
+				$deposit_amount = array_values($deposit_amount);
+
+				$order->deposit_amount = $deposit_amount[0];
+
+				$quantity = $retreat[count($retreat) - 3];
                                 $unit_price = str_replace('$', '', $retreat[count($retreat) - 2]);
                                 $order->retreat_quantity = isset($quantity) ? $quantity : 0;
                                 $order->unit_price = isset($unit_price) ? $unit_price : 0;
