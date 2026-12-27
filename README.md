@@ -20,7 +20,7 @@ composer install
 ```
 #### Frontend Dependencies
 ```
-yarn install
+npm ci
 ```
 
 ### Step 3: Setup Virtual Environment (Laravel Homestead or Laravel Sail)

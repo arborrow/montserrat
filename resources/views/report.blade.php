@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Montserrat Retreat House Database</title>
-        <link rel="stylesheet" href="{{ asset('dist/print-style.css') }}" type="text/css" media="all" />
+	@vite('resources/assets/sass/print-style.scss')
     </head>
     
     <body>

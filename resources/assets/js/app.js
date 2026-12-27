@@ -5,28 +5,16 @@
  * building robust, powerful web applications using Vue and Laravel.
  */
 
-require('./bootstrap'); // jQuery being loaded here
-require('jquery-ui-bundle'); // jQuery UI
-import 'select2';
-import 'flatpickr';
-import './main';
-// require('./jquery.datetimeentry.js');
-// require('./jquery.js');
-// require('./jquery.plugin.js');
-// require('./select2.js');
+import './bootstrap';
 
+// Load legacy jQuery plugins after jQuery is available globally.
+async function initializeApplication() {
+    await import('bootstrap');
+    await import('jquery-ui-bundle');
+    await import('flatpickr');
+    await import('./main');
+}
 
-// window.Vue = require('vue');
-
-/**
- * Next, we will create a fresh Vue application instance and attach it to
- * the page. Then, you may begin adding components to this application
- * or customize the JavaScript scaffolding to fit your unique needs.
- */
-
-// Vue.component('example', require('./components/Example.vue'));
-
-// @type Vue
-// const app = new Vue({
-//    el: '#app'
-// });
+initializeApplication().catch(error => {
+    console.error('Application initialization failed:', error);
+});
