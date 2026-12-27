@@ -13,10 +13,8 @@ function initializeUI() {
     /**
      * Searchable multiselect fields.
      *
-     * The existing Blade templates use the class "select2".
-     * We'll retain that selector until the templates are updated.
      */
-    document.querySelectorAll('select.select2').forEach(element => {
+    document.querySelectorAll('select.tom-select').forEach(element => {
 
         // Prevent duplicate initialization.
         if (element.tomselect) {

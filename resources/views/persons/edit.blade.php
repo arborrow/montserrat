@@ -251,7 +251,7 @@
                         <div class="row">
                             <div class="col-lg-3 col-md-4 mr-2" id="languages">
                                 {{ html()->label('Languages:', 'languages') }}
-                                {{ html()->multiselect('languages[]', $languages, $person->languages->pluck('id')->toArray())->id('languages')->class('form-control select2') }}
+                                {{ html()->multiselect('languages[]', $languages, $person->languages->pluck('id')->toArray())->id('languages')->class('form-control tom-select') }}
                             </div>
                             <div class="col-lg-3 col-md-4 ml-2">
                                 {{ html()->label('Preferred Language:', 'preferred_language_id') }}
@@ -292,7 +292,7 @@
                         <div class="row">
                             <div class="col-lg-3 col-md-4 mt-2">
                                 {{ html()->label('Referral sources:', 'referrals') }}
-                                {{ html()->multiselect('referrals[]', $referrals, $person->referrals->pluck('id')->toArray())->id('referrals')->class('form-control select2') }}
+                                {{ html()->multiselect('referrals[]', $referrals, $person->referrals->pluck('id')->toArray())->id('referrals')->class('form-control tom-select') }}
                             </div>
                         </div>
 

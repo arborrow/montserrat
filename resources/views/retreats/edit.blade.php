@@ -57,19 +57,19 @@
                     <div class="row">
                         <div class="col-lg-3">
                             {{ html()->label('Director(s):', 'directors') }}
-                            {{ html()->multiselect('directors[]', $options['directors'], $retreat->retreatmasters->pluck('contact.id'))->id('directors')->class('form-control select2') }}
+                            {{ html()->multiselect('directors[]', $options['directors'], $retreat->retreatmasters->pluck('contact.id'))->id('directors')->class('form-control tom-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('Innkeeper:', 'innkeepers') }}
-                            {{ html()->multiselect('innkeepers[]', $options['innkeepers'], $retreat->innkeepers->pluck('contact.id'))->id('innkeepers')->class('form-control select2') }}
+                            {{ html()->multiselect('innkeepers[]', $options['innkeepers'], $retreat->innkeepers->pluck('contact.id'))->id('innkeepers')->class('form-control tom-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('Assistant:', 'assistants') }}
-                            {{ html()->multiselect('assistants[]', $options['assistants'], $retreat->assistants->pluck('contact.id'))->id('assistants')->class('form-control select2') }}
+                            {{ html()->multiselect('assistants[]', $options['assistants'], $retreat->assistants->pluck('contact.id'))->id('assistants')->class('form-control tom-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('Ambassador(s):', 'ambassadors') }}
-                            {{ html()->multiselect('ambassadors[]', $options['ambassadors'], $retreat->ambassadors->pluck('contact.id'))->id('ambassadors')->class('form-control select2') }}
+                            {{ html()->multiselect('ambassadors[]', $options['ambassadors'], $retreat->ambassadors->pluck('contact.id'))->id('ambassadors')->class('form-control tom-select') }}
                         </div>
                     </div>
                     <div class="row">

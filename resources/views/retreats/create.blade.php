@@ -49,19 +49,19 @@
                 <div class="row">
                     <div class="col-lg-3">
                         {{ html()->label('Director(s):', 'directors') }}
-                        {{ html()->multiselect('directors[]', $d, 0)->id('directors')->class('form-control select2') }}
+                        {{ html()->multiselect('directors[]', $d, 0)->id('directors')->class('form-control tom-select') }}
                     </div>
                     <div class="col-lg-3">
                         {{ html()->label('Innkeeper(s):', 'innkeeper_ids') }}
-                        {{ html()->multiselect('innkeepers[]', $i, 0)->id('innkeepers')->class('form-control select2') }}
+                        {{ html()->multiselect('innkeepers[]', $i, 0)->id('innkeepers')->class('form-control tom-select') }}
                     </div>
                     <div class="col-lg-3">
                         {{ html()->label('Assistant(s):', 'assistant_ids') }}
-                        {{ html()->multiselect('assistants[]', $a, 0)->id('assistants')->class('form-control select2') }}
+                        {{ html()->multiselect('assistants[]', $a, 0)->id('assistants')->class('form-control tom-select') }}
                     </div>
                     <div class="col-lg-3">
                         {{ html()->label('Ambassador(s):', 'ambassadors') }}
-                        {{ html()->multiselect('ambassadors[]', $c, 0)->id('ambassadors')->class('form-control select2') }}
+                        {{ html()->multiselect('ambassadors[]', $c, 0)->id('ambassadors')->class('form-control tom-select') }}
                     </div>
                 </div>
             </div>

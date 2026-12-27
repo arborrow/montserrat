@@ -24,7 +24,7 @@
                 <div class="form-group">
                     {{ html()->hidden('id', $permission->id) }}
                     {{ html()->label('Assigned roles:', 'roles') }}
-                    {{ html()->multiselect('roles[]', $roles, $permission->roles->pluck('id')->toArray())->id('roles')->class('form-control select2') }}
+                    {{ html()->multiselect('roles[]', $roles, $permission->roles->pluck('id')->toArray())->id('roles')->class('form-control tom-select') }}
                     {{ html()->submit('Update role assignments')->class('btn btn-outline-dark mt-3') }}
                 </div>
             {{ html()->form()->close() }}

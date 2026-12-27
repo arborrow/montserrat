@@ -177,10 +177,10 @@ final class RetreatControllerTest extends TestCase
 {!! Form::text('start_date', date('F j, Y g:i A', strtotime($retreat->start_date)), ['id' => 'start_date', 'class' => 'form-control form-control flatpickr-datetime']) !!}
 {!! Form::text('end_date', date('F j, Y g:i A', strtotime($retreat->end_date)), ['id' => 'end_date', 'class' => 'form-control form-control flatpickr-datetime']) !!}
 {!! Form::text('title', $retreat->title, ['class' => 'form-control']) !!}
-{!! Form::select('directors[]', $options['directors'], $retreat->retreatmasters->pluck('contact.id'), ['id'=>'directors','class' => 'form-control select2','multiple' => 'multiple']) !!}
-{!! Form::select('ambassadors[]', $options['ambassadors'], $retreat->ambassadors->pluck('contact.id'), ['id'=>'ambassadors','class' => 'form-control select2','multiple' => 'multiple']) !!}
-{!! Form::select('innkeepers[]', $options['innkeepers'], $retreat->innkeepers->pluck('contact.id'), ['id'=>'innkeepers','class' => 'form-control select2','multiple' => 'multiple']) !!}
-{!! Form::select('assistants[]', $options['assistants'], $retreat->assistants->pluck('contact.id'), ['id'=>'assistants','class' => 'form-control select2','multiple' => 'multiple']) !!}
+{!! Form::select('directors[]', $options['directors'], $retreat->retreatmasters->pluck('contact.id'), ['id'=>'directors','class' => 'form-control tom-select','multiple' => 'multiple']) !!}
+{!! Form::select('ambassadors[]', $options['ambassadors'], $retreat->ambassadors->pluck('contact.id'), ['id'=>'ambassadors','class' => 'form-control tom-select','multiple' => 'multiple']) !!}
+{!! Form::select('innkeepers[]', $options['innkeepers'], $retreat->innkeepers->pluck('contact.id'), ['id'=>'innkeepers','class' => 'form-control tom-select','multiple' => 'multiple']) !!}
+{!! Form::select('assistants[]', $options['assistants'], $retreat->assistants->pluck('contact.id'), ['id'=>'assistants','class' => 'form-control tom-select','multiple' => 'multiple']) !!}
     {!! Form::select('event_type', $event_types, $retreat->event_type_id, ['class' => 'form-control']) !!}
 {!! Form::select('is_active', $is_active, $retreat->is_active, ['class' => 'form-control']) !!}
 {!! Form::textarea('description', $retreat->description, ['class' => 'form-control', 'rows'=>'3']) !!}
@@ -205,7 +205,7 @@ final class RetreatControllerTest extends TestCase
         $response->assertViewHas('registrations');
         $response->assertViewHas('donation_description');
         $response->assertViewHas('payment_description');
-        $response->assertSeeText('Retreat Offerings for '.e($retreat->title));
+        $response->assertSeeText('Retreat Offerings for ' . e($retreat->title));
     }
 
     #[Test]
@@ -214,7 +214,7 @@ final class RetreatControllerTest extends TestCase
         $user = $this->createUserWithPermission('show-retreat');
         $retreat = \App\Models\Retreat::factory()->create();
 
-        $response = $this->actingAs($user)->get('retreat/id/'.$retreat->idnumber);
+        $response = $this->actingAs($user)->get('retreat/id/' . $retreat->idnumber);
 
         $response->assertOk();
         $response->assertViewIs('retreats.show');
@@ -254,15 +254,15 @@ final class RetreatControllerTest extends TestCase
 
         ]);
 
-        $response = $this->actingAs($user)->get('retreat/type/'.$event_type->id);
+        $response = $this->actingAs($user)->get('retreat/type/' . $event_type->id);
         $response->assertOk();
         $response->assertViewIs('retreats.index');
         $response->assertViewHas('retreats');
         $response->assertViewHas('oldretreats');
         $response->assertViewHas('defaults');
         $response->assertViewHas('event_types');
-        $response->assertSeeText('Upcoming '.e($event_type->type));
-        $response->assertSeeText('Previous '.e($event_type->type));
+        $response->assertSeeText('Upcoming ' . e($event_type->type));
+        $response->assertSeeText('Previous ' . e($event_type->type));
         // TODO: not particularly well written test as it may be influenced by other tests so there may be cases where there are more upcoming events than created by this test
     }
 
@@ -364,7 +364,7 @@ final class RetreatControllerTest extends TestCase
             'status_id' => config('polanco.registration_status_id.waitlist'),
         ]);
         $retreat = \App\Models\Retreat::findOrFail($registration->event_id);
-        $response = $this->actingAs($user)->get('retreat/'.$registration->event_id.'/waitlist');
+        $response = $this->actingAs($user)->get('retreat/' . $registration->event_id . '/waitlist');
 
         $response->assertOk();
         $response->assertViewIs('retreats.waitlist');
@@ -378,7 +378,7 @@ final class RetreatControllerTest extends TestCase
     public function store_returns_an_ok_response(): void
     {
         $user = $this->createUserWithPermission('create-retreat');
-        $idnumber = $this->faker->numberBetween(11111111, 99999999).$this->faker->lastName();
+        $idnumber = $this->faker->numberBetween(11111111, 99999999) . $this->faker->lastName();
         $response = $this->actingAs($user)->post(route('retreat.store'), [
             'idnumber' => $idnumber,
             'start_date' => $this->faker->dateTimeBetween('+6 days', '+10 days')->format('Y-m-d H:i:s'),
@@ -415,11 +415,11 @@ final class RetreatControllerTest extends TestCase
         $retreat = \App\Models\Retreat::factory()->create();
         $original_idnumber = $retreat->idnumber;
         $original_title = $retreat->title;
-        $new_idnumber = $this->faker->numberBetween(11111111, 99999999).$this->faker->lastName();
+        $new_idnumber = $this->faker->numberBetween(11111111, 99999999) . $this->faker->lastName();
         $new_title = $this->faker->catchPhrase();
         $response = $this->actingAs($user)->put(route('retreat.update', [$retreat]), [
             'id' => $retreat->id,
-	    'idnumber' => $new_idnumber,
+            'idnumber' => $new_idnumber,
             'start_date' => $this->faker->dateTimeBetween('+6 days', '+10 days')->format('Y-m-d H:i:s'),
             'end_date'   => $this->faker->dateTimeBetween('+11 days', '+15 days')->format('Y-m-d H:i:s'),
             'title' => $new_title,
@@ -466,7 +466,7 @@ final class RetreatControllerTest extends TestCase
             'room_id' => $room->id,
             'canceled_at' => null,
         ]);
-        $response = $this->actingAs($user)->get('retreat/'.$registration->event_id.'/roomlist');
+        $response = $this->actingAs($user)->get('retreat/' . $registration->event_id . '/roomlist');
         $response->assertOk();
         $response->assertViewIs('retreats.roomlist');
         $response->assertViewHas('event');
@@ -491,14 +491,14 @@ final class RetreatControllerTest extends TestCase
             'room_id' => $room->id,
             'canceled_at' => null,
         ]);
-        $response = $this->actingAs($user)->get('retreat/'.$registration->event_id.'/namebadges');
+        $response = $this->actingAs($user)->get('retreat/' . $registration->event_id . '/namebadges');
         $response->assertOk();
         $response->assertViewIs('retreats.namebadges');
         $response->assertViewHas('event');
         $response->assertViewHas('cresults');
         // TODO:: consider creating badgename attribute in model and using that in controller and test to remove repeating logic here in the test
         $name = isset($retreatant->nick_name) ? $retreatant->nick_name : $retreatant->first_name;
-        $response->assertSeeText($name.' '.$retreatant->last_name);
+        $response->assertSeeText($name . ' ' . $retreatant->last_name);
     }
 
     #[Test]
@@ -519,10 +519,10 @@ final class RetreatControllerTest extends TestCase
             'contact_id' => $retreatant->id,
             'room_id' => $room->id,
             'canceled_at' => null,
-            'role_id' => config('polanco.participant_role_id.'.$role),
+            'role_id' => config('polanco.participant_role_id.' . $role),
         ]);
 
-        $response = $this->actingAs($user)->get('retreat/'.$registration->event_id.'/namebadges/'.$role);
+        $response = $this->actingAs($user)->get('retreat/' . $registration->event_id . '/namebadges/' . $role);
 
         $response->assertOk();
         $response->assertViewIs('retreats.namebadges');
@@ -530,7 +530,7 @@ final class RetreatControllerTest extends TestCase
         $response->assertViewHas('cresults');
         // TODO:: consider creating badgename attribute in model and using that in controller and test to remove repeating logic here in the test
         $name = isset($retreatant->nick_name) ? $retreatant->nick_name : $retreatant->first_name;
-        $response->assertSeeText($name.' '.$retreatant->last_name);
+        $response->assertSeeText($name . ' ' . $retreatant->last_name);
     }
 
     #[Test]
@@ -547,12 +547,12 @@ final class RetreatControllerTest extends TestCase
             'canceled_at' => null,
             'role_id' => config('polanco.participant_role_id.retreatant'),
         ]);
-        $response = $this->actingAs($user)->get('retreat/'.$registration->event_id.'/tableplacards');
+        $response = $this->actingAs($user)->get('retreat/' . $registration->event_id . '/tableplacards');
         $response->assertOk();
         $response->assertViewIs('retreats.tableplacards');
         $response->assertViewHas('event');
         $response->assertViewHas('cresults');
-        $response->assertSeeText($retreatant->first_name.' '.$retreatant->last_name);
+        $response->assertSeeText($retreatant->first_name . ' ' . $retreatant->last_name);
     }
 
     #[Test]
@@ -562,7 +562,7 @@ final class RetreatControllerTest extends TestCase
 
         $retreat = \App\Models\Retreat::factory()->create();
 
-        $response = $this->actingAs($user)->get('retreat/results?idnumber='.$retreat->idnumber);
+        $response = $this->actingAs($user)->get('retreat/results?idnumber=' . $retreat->idnumber);
 
         $response->assertOk();
         $response->assertViewIs('retreats.results');

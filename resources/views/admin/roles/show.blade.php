@@ -36,7 +36,7 @@
                     <div class="row">
                         <div class="col-lg-8">
                             {{ html()->label($role->name . ' Permissions:', 'permissions') }}
-                            {{ html()->multiselect('permissions[]', $permissions, $role->permissions->pluck('id')->toArray())->id('permissions')->class('form-control select2') }}
+                            {{ html()->multiselect('permissions[]', $permissions, $role->permissions->pluck('id')->toArray())->id('permissions')->class('form-control tom-select') }}
                         </div>
                     </div>
                 </div>
@@ -54,7 +54,7 @@
                     <div class="row">
                         <div class="col-lg-8">
                             {{ html()->label('Users with ' . $role->name . ' role:', 'users') }}
-                            {{ html()->multiselect('users[]', $users, $role->users->pluck('id')->toArray())->id('users')->class('form-control select2') }}
+                            {{ html()->multiselect('users[]', $users, $role->users->pluck('id')->toArray())->id('users')->class('form-control tom-select') }}
                         </div>
                     </div>
                 </div>

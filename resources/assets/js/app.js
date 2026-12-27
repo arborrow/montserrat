@@ -10,7 +10,6 @@ import './bootstrap';
 // Load legacy jQuery plugins after jQuery is available globally.
 async function initializeApplication() {
     await import('bootstrap');
-    await import('jquery-ui-bundle');
     await import('flatpickr');
     await import('./main');
 }
