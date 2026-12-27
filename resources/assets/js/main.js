@@ -81,7 +81,7 @@ function initializeUI() {
         new TomSelect(contactSearch, {
             valueField: 'id',
             labelField: 'value',
-            searchField: [],
+            searchField: ['value'],
             create: false,
             maxItems: 1,
             preload: false,
@@ -89,6 +89,8 @@ function initializeUI() {
             shouldLoad(query) {
                 return query.trim().length >= 3;
             },
+
+            loadThrottle: 300,
 
             load(query, callback) {
                 const url = new URL(
