@@ -9,7 +9,10 @@
     <style>
         {!! file_get_contents(
             public_path(
-                'build/' . \Illuminate\Support\Facades\Vite::manifest()['resources/assets/sass/pdf-certificate.scss']['file'],
+                'build/' .
+                    json_decode(file_get_contents(public_path('build/manifest.json')), true)[
+                        'resources/assets/sass/pdf-certificate.scss'
+                    ]['file'],
             ),
         ) !!}
     </style>

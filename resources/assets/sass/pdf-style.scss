@@ -120,7 +120,11 @@ table {
     width: 20%
 }
 
-
+.eoy-address-footer,
+.eoy-address-footer tr,
+.eoy-address-footer td {
+    border: none !important;
+}
 
 .retreatroster {
     page: rotated;
@@ -238,6 +242,7 @@ td.row-payment_method {
     width: 20%;
     vertical-align: top;
 }
+
 .agc_acknowledge td.main {
     width: 80%;
 }
@@ -245,82 +250,98 @@ td.row-payment_method {
 .roomlist body {
     font-size: 11pt;
 }
+
 .roomlist header {
     text-align: center;
 }
+
 .roomlist footer {
-  page-break-after: always;
+    page-break-after: always;
 }
 
 .roomlist caption {
-  text-align: center;
+    text-align: center;
 }
 
-.roomlist th, tr {
-  border: 1px solid black;
-  border-collapse: collapse;
-  margin-left: 5px;
-  padding: 5px;
-  vertical-align: top;
+.roomlist th,
+tr {
+    border: 1px solid black;
+    border-collapse: collapse;
+    margin-left: 5px;
+    padding: 5px;
+    vertical-align: top;
 }
 
-.roomlist td.room, th.room {
-  width: 15%;
-}
-.roomlist td.retreatant, th.retreatant {
-  width: 52%;
-}
-.roomlist td.blank, th.blank {
-  width: 11%;
-  font-size: 10pt;
+.roomlist td.room,
+th.room {
+    width: 15%;
 }
 
-.roomlist td.room, td.retreatant {
+.roomlist td.retreatant,
+th.retreatant {
+    width: 52%;
+}
+
+.roomlist td.blank,
+th.blank {
+    width: 11%;
+    font-size: 10pt;
+}
+
+.roomlist td.room,
+td.retreatant {
     border-left: 1px solid black;
     margin-left: 5px;
     padding: 5px;
 }
+
 .roomlist td.blank {
     margin-left: 0px;
     padding: 0px;
 }
 
 .roomlist table.buildings {
-  border-collapse: collapse;
+    border-collapse: collapse;
 }
 
 .roomlist table.rooms {
-  border-collapse: collapse;
+    border-collapse: collapse;
 }
 
-.namebadges footer, .tableplacards footer {
-  page-break-after: always;
+.namebadges footer,
+.tableplacards footer {
+    page-break-after: always;
 }
+
 .namebadges td {
-  height: 2.2in;
-  width: 3.4in;
-  padding-left: 0.25in;
-  padding-right: 0.25in;
-  padding-top: 0.125in;
-  padding-bottom: 0.125in;
+    height: 2.2in;
+    width: 3.4in;
+    padding-left: 0.25in;
+    padding-right: 0.25in;
+    padding-top: 0.125in;
+    padding-bottom: 0.125in;
 }
+
 .tableplacards td {
-  height: 0.5in;
-  width: 7.0in;
-  padding-left: 0.125in;
-  padding-right: 0.125in;
-  padding-top: 0.125in;
-  padding-bottom: 0.125in;
+    height: 0.5in;
+    width: 7.0in;
+    padding-left: 0.125in;
+    padding-right: 0.125in;
+    padding-top: 0.125in;
+    padding-bottom: 0.125in;
 }
+
 .tableplacards hr {
-     border-top: 1px dashed;
+    border-top: 1px dashed;
 }
+
 .namebadges table {
-  margin-left: 0.5in;
-  margin-right: 0.5in;
-  margin-top: 0.75in;
-  margin-bottom: 0.75in;
+    margin-left: 0.5in;
+    margin-right: 0.5in;
+    margin-top: 0.75in;
+    margin-bottom: 0.75in;
 }
+
 .tableplacards table {
     margin-left: 0.5in;
     margin-right: 0.5in;
@@ -329,12 +350,12 @@ td.row-payment_method {
 }
 
 .flipped {
-  transform: scale(-1, -1);
-  -moz-transform: scale(-1, -1);
-  -webkit-transform: scale(-1, -1);
-  -o-transform: scale(-1, -1);
-  -ms-transform: scale(-1, -1);
-  transform: scale(-1, -1);
+    transform: scale(-1, -1);
+    -moz-transform: scale(-1, -1);
+    -webkit-transform: scale(-1, -1);
+    -o-transform: scale(-1, -1);
+    -ms-transform: scale(-1, -1);
+    transform: scale(-1, -1);
 }
 
 .main {
@@ -342,14 +363,14 @@ td.row-payment_method {
 }
 
 .boardmembers {
-     font-family: montserrat;
-     font-size:10pt;
-     line-height:1.3;
-     padding-top:50px;
+    font-family: montserrat;
+    font-size: 10pt;
+    line-height: 1.3;
+    padding-top: 50px;
 }
 
 .payments {
-     font-size:10pt;
-     border: solid 0.5pt;
-     border-collapse: collapse;
+    font-size: 10pt;
+    border: solid 0.5pt;
+    border-collapse: collapse;
 }

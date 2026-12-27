@@ -25,7 +25,7 @@ and open the template in the editor.
 }
 
 body {
-    background: tan;
+    background: white;
     font-family: montserrat;
     font-size: 13pt;
     text-align: center;
@@ -53,9 +53,12 @@ body {
 }
 
 .box {
-    border: 2px solid black; padding: 4pt;
+    border: 2px solid black;
+    padding: 4pt;
 }
 
 .box-inner {
-    border: 2px solid black; padding: 4pt;
+    background-color: tan;
+    border: 2px solid black;
+    padding: 4pt;
 }
