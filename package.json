@@ -1,6 +1,10 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
     "private": true,
+    "engines": {
+        "node": ">=26 <27",
+        "npm": ">=12 <13"
+    },
     "scripts": {
         "dev": "vite",
         "build": "vite build"
