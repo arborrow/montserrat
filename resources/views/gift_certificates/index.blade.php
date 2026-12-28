@@ -18,19 +18,19 @@
     <ul role="tablist" class="nav nav-tabs">
         <li class="nav-item" role="tab">
             <a class="nav-link active" data-toggle="tab" role="tab" href="#active">
-                <i class="fa fa-lock-open"></i>
+                <i class="fa-solid fa-lock-open"></i>
                 <label>Active ({{$gift_certificates->count()}})</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
             <a class="nav-link" data-toggle="tab" role="tab" href="#applied">
-                <i class="fa fa-lock"></i>
+                <i class="fa-solid fa-lock"></i>
                 <label>Applied ({{$applied_gift_certificates->count()}})</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
             <a class="nav-link" data-toggle="tab" role="tab" href="#expired">
-                <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
                 <label>Expired ({{$expired_gift_certificates->count()}})</label>
             </a>
         </li>

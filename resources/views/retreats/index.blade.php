@@ -12,7 +12,7 @@
                     </a>
                 @endCan
                 <a href="#previous">
-                    <i class="fas fa-history" title="Previous Retreats"></i>
+                    <i class="fa-solid fa-clock-rotate-left" title="Previous Retreats"></i>
                 </a>
                 <a href={{ action([\App\Http\Controllers\RetreatController::class, 'search']) }}>
                     {{ html()->img(asset('images/search.png'), 'Search retreats')->attribute('title', "Search retreats")->class('btn btn-link') }}
@@ -118,7 +118,7 @@
             Previous {{ $defaults['type'] }} ({{$oldretreats->total()}})
             <span class="options">
                 <a href="#upcoming">
-                    <i class="fas fa-chevron-circle-up"></i>
+                    <i class="fa-solid fa-circle-chevron-up"></i>
                 </a>
             </span>
         </h2>

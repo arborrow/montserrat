@@ -2,37 +2,37 @@
     <ul role="tablist" class="nav nav-tabs">
         <li class="nav-item" role="tab">
             <a class="nav-link active" data-toggle="tab" role="tab" href="#url_main">
-                <i class="fa fa-home"></i>
+                <i class="fa-solid fa-house"></i>
                 <label>Personal (main)</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
             <a class="nav-link" data-toggle="tab" role="tab" href="#url_work">
-                <i class="fa fa-archive"></i>
+                <i class="fa-solid fa-box-archive"></i>
                 <label>Work</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
             <a class="nav-link" data-toggle="tab" role="tab" href="#url_facebook">
-                <i class="fab fa-facebook"></i>
+                <i class="fa-brands fa-facebook"></i>
                 <label>Facebook</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
             <a class="nav-link" data-toggle="tab" role="tab" href="#url_instagram">
-                <i class="fab fa-instagram"></i>
+                <i class="fa-brands fa-instagram"></i>
                 <label>Instagram</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
             <a class="nav-link" data-toggle="tab" role="tab" href="#url_linkedin">
-                <i class="fab fa-linkedin"></i>
+                <i class="fa-brands fa-linkedin"></i>
                 <label>LinkedIn</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
             <a class="nav-link" data-toggle="tab" role="tab" href="#url_twitter">
-                <i class="fab fa-twitter-square"></i>
+                <i class="fa-brands fa-square-twitter"></i>
                 <label>Twitter</label>
             </a>
         </li>

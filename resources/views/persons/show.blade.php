@@ -142,7 +142,7 @@
                         <address class="d-inline">{!!$address->google_map!!}</address>
                         @can('delete-address')
                             {{ html()->form('DELETE', route('address.destroy', [$address->id]))->attribute('onsubmit', 'return ConfirmDelete()')->class('d-inline')->open() }}
-                                <button type="submit" class="m-1 btn btn-outline-dark btn-sm"><i class="fas fa-trash"></i></button>
+                                <button type="submit" class="m-1 btn btn-outline-dark btn-sm"><i class="fa-solid fa-trash"></i></button>
                             {{ html()->form()->close() }}
                         @endCan
                         <br>
@@ -257,7 +257,7 @@
                         @can('delete-relationship')
                             {{ html()->form('DELETE', route('relationship.destroy', [$a_relationship->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                                 {!!$person->contact_link_full_name!!} is {{ $a_relationship->is_former }} {{ $a_relationship->relationship_type->label_a_b }} {!! $a_relationship->contact_b->contact_link_full_name !!}
-                                <button type="submit" class="m-1 btn btn-outline-dark btn-sm"><i class="fas fa-trash"></i></button>
+                                <button type="submit" class="m-1 btn btn-outline-dark btn-sm"><i class="fa-solid fa-trash"></i></button>
                             {{ html()->form()->close() }}
                         @else
                             {!!$person->contact_link_full_name!!} is {{ $a_relationship->relationship_type->label_a_b }} {!! $a_relationship->contact_b->contact_link_full_name !!}
@@ -270,7 +270,7 @@
                         @can('delete-relationship')
                             {{ html()->form('DELETE', route('relationship.destroy', [$b_relationship->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                                 {!!$person->contact_link_full_name!!} is {{ $b_relationship->is_former }} {{ $b_relationship->relationship_type->label_b_a }} {!! $b_relationship->contact_a->contact_link_full_name!!}
-                                <button type="submit" class="m-1 btn btn-outline-dark btn-sm"><i class="fas fa-trash"></i></button>
+                                <button type="submit" class="m-1 btn btn-outline-dark btn-sm"><i class="fa-solid fa-trash"></i></button>
                             {{ html()->form()->close() }}
                         @else
                             {!!$person->contact_link_full_name!!} is {{ $b_relationship->relationship_type->label_b_a }} {!! $b_relationship->contact_a->contact_link_full_name!!}

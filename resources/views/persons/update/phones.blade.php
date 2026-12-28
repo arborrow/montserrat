@@ -17,7 +17,7 @@
             @else
                 <a class="nav-link" data-toggle="tab" role="tab" href="#phone_home">
             @endIf
-                <i class="fa fa-home"></i>
+                <i class="fa-solid fa-house"></i>
                 <label>Home</label>
             </a>
         </li>
@@ -27,7 +27,7 @@
             @else
                 <a class="nav-link" data-toggle="tab" role="tab" href="#phone_work">
             @endIf
-                <i class="fa fa-archive"></i>
+                <i class="fa-solid fa-box-archive"></i>
                 <label>Work</label>
             </a>
         </li>
@@ -37,7 +37,7 @@
             @else
                 <a class="nav-link" data-toggle="tab" role="tab" href="#phone_other">
             @endIf
-                <i class="fa fa-cog"></i>
+                <i class="fa-solid fa-gear"></i>
                 <label>Other</label>
             </a>
         </li>

@@ -85,7 +85,7 @@
                         @can('delete-relationship')
                           {{ html()->form('DELETE', route('relationship.destroy', [$a_relationship->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                             {!!$organization->contact_link!!} is {{ $a_relationship->relationship_type->label_a_b }} {!! $a_relationship->contact_b->contact_link !!}
-                            <button type="submit" class="btn btn-outline-dark btn-sm"><i class="fas fa-trash"></i></button>
+                            <button type="submit" class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-trash"></i></button>
                           {{ html()->form()->close() }}
                         @else
                           {!!$organization->contact_link!!} is {{ $a_relationship->relationship_type->label_a_b }} {!! $a_relationship->contact_b->contact_link !!}
@@ -97,7 +97,7 @@
                         @can('delete-relationship')
                           {{ html()->form('DELETE', route('relationship.destroy', [$b_relationship->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                             {!!$organization->contact_link!!} is {{ $b_relationship->relationship_type->label_b_a }} {!! $b_relationship->contact_a->contact_link !!}
-                            <button type="submit" class="btn btn-outline-dark btn-sm"><i class="fas fa-trash"></i></button>
+                            <button type="submit" class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-trash"></i></button>
                           {{ html()->form()->close() }}
                         @else
                           {!!$organization->contact_link!!} is {{ $b_relationship->relationship_type->label_b_a }} {!! $b_relationship->contact_a->contact_link !!}

@@ -9,19 +9,19 @@
     <ul role="tablist" class="nav nav-tabs">
         <li class="nav-item" role="tab">
                 <a class="nav-link active" data-toggle="tab" role="tab" href="#phone_home">
-                <i class="fa fa-home"></i>
+                <i class="fa-solid fa-house"></i>
                 <label>Home</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
                 <a class="nav-link" data-toggle="tab" role="tab" href="#phone_work">
-                <i class="fa fa-archive"></i>
+                <i class="fa-solid fa-box-archive"></i>
                 <label>Work</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
                 <a class="nav-link" data-toggle="tab" role="tab" href="#phone_other">
-                <i class="fa fa-cog"></i>
+                <i class="fa-solid fa-gear"></i>
                 <label>Other</label>
             </a>
         </li>
