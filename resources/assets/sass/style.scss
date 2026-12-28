@@ -40,16 +40,6 @@ span.options {
   }
 }
 
-.dropdown-submenu:hover > .dropdown-menu {
-  display: block;
-}
-
-.dropdown-submenu > a::after {
-  display: block;
-  float: right;
-  margin-top: .45rem;
-}
-
 .avatar {
   height: 2.5rem;
 }
@@ -68,8 +58,9 @@ span.options {
 }
 
 caption {
-    caption-side: top;
+  caption-side: top;
 }
+
 // Small devices (landscape phones, 576px and up)
 @media (min-width: 576px) {}
 

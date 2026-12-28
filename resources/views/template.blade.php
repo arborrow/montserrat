@@ -38,18 +38,18 @@
                 <img src="{{ URL('/images/mrhlogoblack.png') }}" alt="Home" class="logo">
             </a>
             <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarContent"
-                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarContent">
                 <ul class="navbar-nav mr-auto">
                     @can('show-contact')
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            <a class="nav-link dropdown-toggle" href="#" id="contactsDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 Contacts
                             </a>
-                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <div class="dropdown-menu" aria-labelledby="contactsDropdown">
                                 <a class="dropdown-item" href={{ route('person.index') }}>Persons</a>
                                 <a class="dropdown-item" href={{ route('parish.index') }}>Parishes</a>
                                 <a class="dropdown-item" href={{ route('diocese.index') }}>Dioceses</a>
@@ -92,11 +92,11 @@
 
                     @can('show-asset')
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            <a class="nav-link dropdown-toggle" href="#" id="maintenanceDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 Maintenance
                             </a>
-                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <div class="dropdown-menu" aria-labelledby="maintenanceDropdown">
                                 <a class="dropdown-item" href={{ route('maintenance') }}>Maintenance</a>
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item" href={{ route('asset.index') }}>Assets</a>
@@ -108,29 +108,27 @@
                             </div>
                         </li>
                     @endCan
-
                     @can('show-gate')
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            <a class="nav-link dropdown-toggle" href="#" id="gateDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 Gate Controls
                             </a>
-                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <a class="dropdown-item" href={{ route('gate.index') }}>Gate log</a>
-                                <a class="dropdown-item" href={{ route('gate.open') }}>Open</a>
-                                <a class="dropdown-item" href={{ route('gate.close') }}>Close</a>
+                            <div class="dropdown-menu" aria-labelledby="gateDropdown">
+                                <a class="dropdown-item" href="{{ route('gate.open') }}">Open</a>
+                                <a class="dropdown-item" href="{{ route('gate.open', 1) }}">Open for 1 hour</a>
+                                <a class="dropdown-item" href="{{ route('gate.open', 2) }}">Open for 2 hours</a>
+                                <a class="dropdown-item" href="{{ route('gate.open', 3) }}">Open for 3 hours</a>
+                                <a class="dropdown-item" href="{{ route('gate.open', 4) }}">Open for 4 hours</a>
+                                <a class="dropdown-item" href="{{ route('gate.open', 5) }}">Open for 5 hours</a>
+
                                 <div class="dropdown-divider"></div>
-                                <div class="dropright dropdown-submenu">
-                                    <a class="dropdown-item dropdown-toggle" href="#" role="button"
-                                        data-toggle="dropdown">Open for...</a>
-                                    <div class="dropdown-menu">
-                                        <a class="dropdown-item" href={{ route('gate.open', 1) }}>1 hour</a>
-                                        <a class="dropdown-item" href={{ route('gate.open', 2) }}>2 hours</a>
-                                        <a class="dropdown-item" href={{ route('gate.open', 3) }}>3 hours</a>
-                                        <a class="dropdown-item" href={{ route('gate.open', 4) }}>4 hours</a>
-                                        <a class="dropdown-item" href={{ route('gate.open', 5) }}>5 hours</a>
-                                    </div>
-                                </div>
+
+                                <a class="dropdown-item" href="{{ route('gate.close') }}">Close</a>
+
+                                <div class="dropdown-divider"></div>
+
+                                <a class="dropdown-item" href="{{ route('gate.index') }}">Gate log</a>
                             </div>
                         </li>
                     @endcan
@@ -141,11 +139,11 @@
                     @endcan
                     @can('show-admin-menu')
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button"
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 Admin
                             </a>
-                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <div class="dropdown-menu" aria-labelledby="adminDropdown">
                                 <a class="dropdown-item" href={{ route('permission.index') }}>Permissions</a>
                                 <a class="dropdown-item" href={{ route('role.index') }}>Roles</a>
                                 <a class="dropdown-item" href={{ route('user.index') }}>Users</a>
