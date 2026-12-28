@@ -1,0 +1,18 @@
+/* Retain Bootstrap's outer form-control border. */
+.ts-wrapper.form-control .ts-control {
+    border: 0;
+    box-shadow: none;
+}
+
+/* Match the original contact search field width. */
+.ts-wrapper:has(#contactSearch-ts-control) {
+    width: 200px;
+    max-width: 100%;
+}
+
+/* Match the font size of surrounding form controls. */
+.ts-wrapper.form-control .ts-control,
+.ts-wrapper.form-control .ts-control input,
+.ts-wrapper.form-control .ts-dropdown {
+    font-size: inherit;
+}
