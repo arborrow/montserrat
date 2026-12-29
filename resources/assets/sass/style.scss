@@ -81,3 +81,66 @@ caption {
 
 // Extra large devices (large desktops, 1200px and up)
 @media (min-width: 1200px) {}
+
+// --------------------------------------------------
+// Experimental Polanco color palette
+// --------------------------------------------------
+
+// Page background and text
+body {
+  background-color: $limestone-cream;
+  color: $dark-charcoal;
+}
+
+// Page headings
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: $deep-slate-navy;
+}
+
+// Existing page sections
+.bg-cover,
+.jumbotron {
+  background-color: $soft-tan;
+}
+
+// Primary buttons
+.btn-primary {
+  background-color: $deep-slate-navy;
+  border-color: $deep-slate-navy;
+  color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #1E2D38;
+  border-color: #1E2D38;
+  color: #fff;
+}
+
+// Secondary accents
+.btn-outline-primary {
+  color: $deep-slate-navy;
+  border-color: $deep-slate-navy;
+}
+
+.btn-outline-primary:hover {
+  background-color: $deep-slate-navy;
+  color: #fff;
+}
+
+// Form focus
+.form-control:focus,
+.form-select:focus {
+  border-color: $soft-brass;
+  box-shadow: 0 0 0 0.2rem rgba(208, 170, 71, 0.2);
+}
+
+// Muted text
+.text-muted {
+  color: $warm-stone !important;
+}

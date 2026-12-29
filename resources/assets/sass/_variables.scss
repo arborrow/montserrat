@@ -1,3 +1,13 @@
+
+// Polanco color palette
+$limestone-cream: #F7F4EF;
+$soft-tan: #EAE3D9;
+$deep-slate-navy: #2B3D4B;
+$dark-charcoal: #26272B;
+$warm-stone: #75706D;
+$soft-brass: #D0AA47;
+$rich-amber: #CF880C;
+
 // Body
 $body-bg: #f5f8fa;
 $body-color: #636b6f;
@@ -21,3 +31,26 @@ $border-color: #dce2e5;
 $input-border-color: #c5cdd1;
 $input-focus-border-color: #8ec6e4;
 $input-placeholder-color: #a0a9ae;
+
+
+// Bootstrap theme colors
+$primary: $deep-slate-navy;
+$secondary: $warm-stone;
+$warning: $rich-amber;
+
+// Application colors
+$body-bg: $limestone-cream;
+$body-color: $dark-charcoal;
+
+// Typography
+$font-family-sans-serif: 'Didact Gothic', sans-serif;
+$font-size-base: 1rem;
+$line-height-base: 1.6;
+
+// Borders
+$border-color: #D6CFC5;
+
+// Forms
+$input-border-color: #B8B0A7;
+$input-focus-border-color: $deep-slate-navy;
+$input-placeholder-color: $warm-stone;
