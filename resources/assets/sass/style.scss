@@ -144,3 +144,35 @@ h6 {
 .text-muted {
   color: $warm-stone !important;
 }
+
+// Navbar dropdown menus
+.navbar .dropdown-menu {
+  background-color: #FFFFFF;
+  border: 1px solid #B8ADA0;
+  border-radius: 0.5rem;
+  box-shadow: 0 6px 18px rgba(43, 61, 75, 0.18);
+}
+
+// Dropdown items
+.navbar .dropdown-item {
+  color: #2B3D4B; // Deep Slate Navy
+}
+
+// Hover and keyboard focus
+.navbar .dropdown-item:hover,
+.navbar .dropdown-item:focus {
+  background-color: #D5C8B7;
+  color: #26272B;
+}
+
+// Active or selected item
+.navbar .dropdown-item.active,
+.navbar .dropdown-item:active {
+  background-color: #2B3D4B;
+  color: #FFFFFF;
+}
+
+// Menu separators
+.navbar .dropdown-divider {
+  border-color: #C5B9A9;
+}
