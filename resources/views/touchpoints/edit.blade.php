@@ -2,7 +2,7 @@
 @section('content')
 
 
-<div class="jumbotron text-left">
+<div class="jumbotron text-start">
     <span><h2><strong>Edit Touchpoint:</strong></h2></span>
 
     {{ html()->form('PUT', route('touchpoint.update', [$touchpoint->id]))->open() }}
@@ -10,7 +10,7 @@
 
         <span>
             <h2>Touchpoint details</h2>
-                <div class="form-group">
+                <div class="mb-3">
                     <div class='row'>
                         {{ html()->label('Date of contact:', 'touched_at')->class('col-md-3') }}
                         {{ html()->datetime('touched_at', $touchpoint->touched_at)->class('col-md-3 form-control flatpickr-date-time') }}
@@ -38,7 +38,7 @@
             </span>
 
 
-    <div class="form-group">
+    <div class="mb-3">
         {{ html()->input('image', 'btnSave')->class('btn btn-primary')->attribute('src', asset('images/save.png')) }}
     </div>
     {{ html()->form()->close() }}

@@ -2,7 +2,7 @@
 @section('content')
 
     <section class="section-padding">
-        <div class="jumbotron text-left">
+        <div class="jumbotron text-start">
             {{ html()->form('POST', route('retreat.payments.update', ))->open() }}
             {{ html()->hidden('event_id', $retreat->id) }}
                         
@@ -54,7 +54,7 @@
             
             
             
-            <div class="col-md-2"><div class="form-group">
+            <div class="col-md-2"><div class="mb-3">
                 {{ html()->submit('Submit retreat payments')->class('btn btn-primary') }}
             </div></div><div class="clearfix"> </div>
                 {{ html()->form()->close() }}

@@ -1,7 +1,7 @@
 @extends('template')
 @section('content')
 
-<div class="jumbotron text-left">
+<div class="jumbotron text-start">
     <div class="panel panel-default">
 
         <div class='panel-heading'>
@@ -17,7 +17,7 @@
                 </h2>
             </div>
             <div class="panel-body">
-                <div class="form-group">
+                <div class="mb-3">
                     <h3 class="text-primary">General information</h3>
                     <div class="row">
                         <div class="col-lg-4">
@@ -26,7 +26,7 @@
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Asset type', 'asset_type_id') }}
-                            {{ html()->select('asset_type_id', $asset_types)->class('form-control') }}
+                            {{ html()->select('asset_type_id', $asset_types)->class('form-select') }}
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Description', 'description') }}
@@ -56,15 +56,15 @@
                     <div class="row">
                         <div class="col-lg-3">
                             {{ html()->label('Location', 'location_id') }}
-                            {{ html()->select('location_id', $locations)->class('form-control') }}
+                            {{ html()->select('location_id', $locations)->class('form-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('Department', 'department_id') }}
-                            {{ html()->select('department_id', $departments)->class('form-control') }}
+                            {{ html()->select('department_id', $departments)->class('form-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('Parent', 'parent_id') }}
-                            {{ html()->select('parent_id', $parents)->class('form-control') }}
+                            {{ html()->select('parent_id', $parents)->class('form-select') }}
                         </div>
                     </div>
                     <div class="row">
@@ -78,7 +78,7 @@
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('Active', 'is_active') }}
-                            {{ html()->select('is_active', array('' => 'N/A', '1' => 'Yes', '0' => 'No'))->class('form-control') }}
+                            {{ html()->select('is_active', array('' => 'N/A', '1' => 'Yes', '0' => 'No'))->class('form-select') }}
                         </div>
 
                     </div>
@@ -87,11 +87,11 @@
                     <div class="row">
                         <div class="col-lg-4">
                             {{ html()->label('Manufacturer', 'manufacturer_id') }}
-                            {{ html()->select('manufacturer_id', $vendors)->class('form-control') }}
+                            {{ html()->select('manufacturer_id', $vendors)->class('form-select') }}
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Vendor', 'vendor_id') }}
-                            {{ html()->select('vendor_id', $vendors)->class('form-control') }}
+                            {{ html()->select('vendor_id', $vendors)->class('form-select') }}
                         </div>
                     </div>
 
@@ -100,12 +100,12 @@
                         <div class="col-lg-4">
                             {{ html()->label('Power line voltage', 'power_line_voltage') }}
                             {{ html()->text('power_line_voltage')->class('form-control') }}
-                            {{ html()->select('power_line_voltage_uom_id', $uoms_electric)->class('form-control') }}
+                            {{ html()->select('power_line_voltage_uom_id', $uoms_electric)->class('form-select') }}
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Power phase voltage', 'power_phase_voltage') }}
                             {{ html()->text('power_phase_voltage')->class('form-control') }}
-                            {{ html()->select('power_phase_voltage_uom_id', $uoms_electric)->class('form-control') }}
+                            {{ html()->select('power_phase_voltage_uom_id', $uoms_electric)->class('form-select') }}
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Power phases', 'power_phases') }}
@@ -114,7 +114,7 @@
                         <div class="col-lg-4">
                             {{ html()->label('Power amps', 'power_amp') }}
                             {{ html()->text('power_amp')->class('form-control') }}
-                            {{ html()->select('power_amp_uom_id', $uoms_electric)->class('form-control') }}
+                            {{ html()->select('power_amp_uom_id', $uoms_electric)->class('form-select') }}
                         </div>
                     </div>
 
@@ -123,27 +123,27 @@
                         <div class="col-lg-4">
                             {{ html()->label('Length', 'length') }}
                             {{ html()->text('length')->class('form-control') }}
-                            {{ html()->select('length_uom_id', $uoms_length)->class('form-control') }}
+                            {{ html()->select('length_uom_id', $uoms_length)->class('form-select') }}
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Width', 'width') }}
                             {{ html()->text('width')->class('form-control') }}
-                            {{ html()->select('width_uom_id', $uoms_length)->class('form-control') }}
+                            {{ html()->select('width_uom_id', $uoms_length)->class('form-select') }}
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Height', 'height') }}
                             {{ html()->text('height')->class('form-control') }}
-                            {{ html()->select('height_uom_id', $uoms_length)->class('form-control') }}
+                            {{ html()->select('height_uom_id', $uoms_length)->class('form-select') }}
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Weight', 'weight') }}
                             {{ html()->text('weight')->class('form-control') }}
-                            {{ html()->select('weight_uom_id', $uoms_weight)->class('form-control') }}
+                            {{ html()->select('weight_uom_id', $uoms_weight)->class('form-select') }}
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Capacity', 'capacity') }}
                             {{ html()->text('capacity')->class('form-control') }}
-                            {{ html()->select('capacity_uom_id', $uoms_capacity)->class('form-control') }}
+                            {{ html()->select('capacity_uom_id', $uoms_capacity)->class('form-select') }}
                         </div>
                     </div>
 
@@ -168,11 +168,11 @@
                         <div class="col-lg-3">
                             {{ html()->label('Life expectancy', 'life_expectancy') }}
                             {{ html()->text('life_expectancy')->class('form-control') }}
-                            {{ html()->select('life_expectancy_uom_id', $uoms_time)->class('form-control') }}
+                            {{ html()->select('life_expectancy_uom_id', $uoms_time)->class('form-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('Replacement', 'replacement_id') }}
-                            {{ html()->select('replacement_id', $parents)->class('form-control') }}
+                            {{ html()->select('replacement_id', $parents)->class('form-select') }}
                         </div>
                     </div>
                     <h3 class="text-primary">Warranty info</h3>
@@ -199,7 +199,7 @@
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Depreciation type', 'depreciation_type_id') }}
-                            {{ html()->select('depreciation_type_id', $depreciation_types)->class('form-control') }}
+                            {{ html()->select('depreciation_type_id', $depreciation_types)->class('form-select') }}
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Depreciation rate', 'depreciation_rate') }}
@@ -212,7 +212,7 @@
                         <div class="col-lg-4">
                             {{ html()->label('Depreciation time', 'depreciation_time') }}
                             {{ html()->text('depreciation_time')->class('form-control') }}
-                            {{ html()->select('depreciation_time_uom_id', $uoms_time)->class('form-control') }}
+                            {{ html()->select('depreciation_time_uom_id', $uoms_time)->class('form-select') }}
                         </div>
                     </div>
                 </div>

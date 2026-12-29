@@ -49,11 +49,11 @@
             <div class="row">
                 <div class="col-lg-12 col-lg-6" id="basic_info">
                     <h3>Basic Information</h3>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <div class="row">
                             <div class="col-lg-2 col-md-3">
                                 {{ html()->label('Title:', 'prefix_id') }}
-                                {{ html()->select('prefix_id', $prefixes, $person->prefix_id)->class('form-control') }}
+                                {{ html()->select('prefix_id', $prefixes, $person->prefix_id)->class('form-select') }}
                             </div>
                             <div class="col-lg-2 col-md-3">
                                 {{ html()->label('First:', 'first_name') }}
@@ -69,7 +69,7 @@
                             </div>
                             <div class="col-lg-2 col-md-3">
                                 {{ html()->label('Suffix:', 'suffix_id') }}
-                                {{ html()->select('suffix_id', $suffixes, $person->suffix_id)->class('form-control') }}
+                                {{ html()->select('suffix_id', $suffixes, $person->suffix_id)->class('form-select') }}
                             </div>
                         </div>
                         <div class="row">
@@ -93,11 +93,11 @@
                         <div class="row">
                             <div class="col-lg-2 col-md-3">
                                 {{ html()->label('Contact type: ', 'contact_type') }}
-                                {{ html()->select('contact_type', $contact_types, $person->contact_type)->class('form-control') }}
+                                {{ html()->select('contact_type', $contact_types, $person->contact_type)->class('form-select') }}
                             </div>
                             <div class="col-lg-2 col-md-3">
                                 {{ html()->label('Subcontact type: ', 'subcontact_type') }}
-                                {{ html()->select('subcontact_type', $subcontact_types, $person->subcontact_type)->class('form-control') }}
+                                {{ html()->select('subcontact_type', $subcontact_types, $person->subcontact_type)->class('form-select') }}
                             </div>
                         </div>
 
@@ -107,7 +107,7 @@
                             <div class="row">
                                 <div class="col-lg-3 col-md-4">
                                     {{ html()->label('Upload Avatar:', 'avatar') }}
-                                    {{ html()->file('avatar')->class('form-control-file') }}
+                                    {{ html()->file('avatar')->class('form-control') }}
                                 </div>
                             </div>
                             <hr>
@@ -116,7 +116,7 @@
                 </div>
                 <div class="col-lg-12 alert alert-danger alert-important" id="emergency_contact">
                     <h3>Emergency Contact Information</h3>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <div class="row">
                             <div class="col-lg-3 col-md-6">
                                 {{ html()->label('Name: ', 'emergency_contact_name') }}
@@ -146,7 +146,7 @@
                     <h3>Contact Information</h3>
 
                     {{ html()->label('Preferred communication method:', 'preferred_communication_method_id') }}
-                    {{ html()->select('preferred_communication_method_id', $preferred_communication_methods, $person->preferred_communication_method)->class('form-control') }}
+                    {{ html()->select('preferred_communication_method_id', $preferred_communication_methods, $person->preferred_communication_method)->class('form-select') }}
                 </div>
             </div>
 
@@ -202,11 +202,11 @@
                     <h3>Demographics</h3>
                 </div>
                 <div class="col-lg-12">
-                    <div class="form-group">
+                    <div class="mb-3">
                         <div class="row">
                             <div class="col-lg-2 col-md-4">
                                 {{ html()->label('Gender:', 'gender_id') }}
-                                {{ html()->select('gender_id', $genders, $person->gender_id)->class('form-control') }}
+                                {{ html()->select('gender_id', $genders, $person->gender_id)->class('form-select') }}
                             </div>
                             <div class="col-lg-3 col-md-4">
                                 {{ html()->label('Birth Date:', 'birth_date') }}
@@ -230,19 +230,19 @@
                         <div class="row">
                             <div class="col-lg-2 col-md-3">
                                 {{ html()->label('Ethnicity:', 'ethnicity_id') }}
-                                {{ html()->select('ethnicity_id', $ethnicities, $person->ethnicity_id)->class('form-control') }}
+                                {{ html()->select('ethnicity_id', $ethnicities, $person->ethnicity_id)->class('form-select') }}
                             </div>
                             <div class="col-lg-2 col-md-3">
                                 {{ html()->label('Religion:', 'religion_id') }}
-                                {{ html()->select('religion_id', $religions, $person->religion_id)->class('form-control') }}
+                                {{ html()->select('religion_id', $religions, $person->religion_id)->class('form-select') }}
                             </div>
                             <div class="col-lg-5 col-md-6">
                                 {{ html()->label('Parish:', 'parish_id') }}
-                                {{ html()->select('parish_id', $parish_list, $person->parish_id)->class('form-control') }}
+                                {{ html()->select('parish_id', $parish_list, $person->parish_id)->class('form-select') }}
                             </div>
                             <div class="col-lg-3 col-md-4">
                                 {{ html()->label('Occupation:', 'occupation_id') }}
-                                {{ html()->select('occupation_id', $occupations, $person->occupation_id)->class('form-control') }}
+                                {{ html()->select('occupation_id', $occupations, $person->occupation_id)->class('form-select') }}
                             </div>
                         </div>
 
@@ -256,9 +256,9 @@
                             <div class="col-lg-3 col-md-4 ml-2">
                                 {{ html()->label('Preferred Language:', 'preferred_language_id') }}
                                 @if (empty($person->preferred_language_id))
-                                    {{ html()->select('preferred_language_id', $languages, 0)->class('form-control') }}
+                                    {{ html()->select('preferred_language_id', $languages, 0)->class('form-select') }}
                                 @else
-                                    {{ html()->select('preferred_language_id', $languages, $person->preferred_language_id)->class('form-control') }}
+                                    {{ html()->select('preferred_language_id', $languages, $person->preferred_language_id)->class('form-select') }}
                                 @endif
                             </div>
                         </div>
@@ -306,7 +306,7 @@
                 @can('create-attachment')
                 <div class="col-lg-12" id="attachments">
                     <h3>Attachments</h3>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <div class="row">
                             <div class="col-lg-3 col-md-6">
                                 {{ html()->label('Attachment (max 10M): ', 'attachment') }}

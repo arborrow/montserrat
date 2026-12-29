@@ -14,11 +14,11 @@
                 {{ html()->hidden('id', $uom->id) }}
                     <div class="row">
                         <div class="col-lg-12">
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <div class="row">
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Type', 'type') }}
-                                        {{ html()->select('type', $uom_types, $uom->type)->class('form-control') }}
+                                        {{ html()->select('type', $uom_types, $uom->type)->class('form-select') }}
                                     </div>
                                 </div>
                                 <div class="row">

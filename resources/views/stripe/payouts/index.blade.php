@@ -1,7 +1,7 @@
 @extends('template')
 @section('content')
     <section class="section-padding">
-        <div class="jumbotron text-left">
+        <div class="jumbotron text-start">
             <div class="panel panel-default">
                 <div class="panel-heading">
                     <h1>
@@ -15,10 +15,10 @@
                     <thead>
                         <tr>
                             <th>Date (# Unreconciled)</th>
-                            <th class='text-right'>Payout Amount (CC Total)</th>
-			    <th class='text-right'>Transaction Fees</th>
-			    <th class='text-right'>Stripe Fees</th>
-                            <th class='text-right'>Gross Total</th>
+                            <th class='text-end'>Payout Amount (CC Total)</th>
+			    <th class='text-end'>Transaction Fees</th>
+			    <th class='text-end'>Stripe Fees</th>
+                            <th class='text-end'>Gross Total</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -45,14 +45,14 @@
 				@endIf 
 			    </td>
 
-			    <td class="text-right">
+			    <td class="text-end">
 				<a href = "{{ URL('report/finance/cc_deposit/'.$payout->date->format('Ymd'))}}">
 					${{ number_format($payout->amount,2) }} 
 {{ $payout->amount != $payout->credit_card_total ? '($'.number_format($payout->credit_card_total,2).')' : '' }} 
 
 				</a>
 			    </td>
-                            <td class='text-right'>
+                            <td class='text-end'>
                                 @if (isset($payout->fee_payment_id))
                                     <a href = "{{ URL('/payment/'.$payout->fee_payment_id)}}">${{ number_format($payout->total_fee_amount,2) }} </a>
                                 @else
@@ -62,14 +62,14 @@ $' . number_format($payout->total_fee_amount, 2) .' / '. number_format($payout->
                                 @endIf
                             </td>
 			    
-			    <td class='text-right'>
+			    <td class='text-end'>
 			    @if (isset($payout->stripe_fee_payment_id))
 				<a href = "{{ URL('payment/'.$payout->stripe_fee_payment_id)}}">${{ number_format($payout->stripe_fee_amount,2) }} </a>
 			    @else
 				${{number_format($payout->stripe_fee_amount,2)}}
 			    @endIf
 			    </td>
-                            <td class='text-right'>${{ number_format($payout->amount + $payout->total_fee_amount + $payout->stripe_fee_amount,2) }}</td>
+                            <td class='text-end'>${{ number_format($payout->amount + $payout->total_fee_amount + $payout->stripe_fee_amount,2) }}</td>
                         </tr>
                         @endforeach
 

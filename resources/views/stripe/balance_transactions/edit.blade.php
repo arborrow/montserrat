@@ -8,7 +8,7 @@
         </h1>
     </div>
     <div class="col-lg-12">
-        <a class="btn btn-light" data-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
+        <a class="btn btn-light" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
             Instructions
         </a>
     </div>
@@ -44,7 +44,7 @@
         {{ html()->hidden('payout_id', $balance_transaction->payout_id) }}
         
         <hr>
-        <div class="form-group">
+        <div class="mb-3">
             <div class="row">
                 @switch ($balance_transaction->transaction_type)
                     @case ('Manual')
@@ -56,12 +56,12 @@
                                     {{ html()->label('Donor: ' . $balance_transaction->name, 'contact_id') }}
                                 @endIf
                             </h3>
-                            {{ html()->select('contact_id', $matching_contacts, isset($balance_transaction->contact_id) ? $balance_transaction->contact_id : 0)->class('form-control') }}
+                            {{ html()->select('contact_id', $matching_contacts, isset($balance_transaction->contact_id) ? $balance_transaction->contact_id : 0)->class('form-select') }}
                             
                             <h3>
                                 {{ html()->label('Retreat:', 'event_id') }}
                             </h3>
-                            {{ html()->select('event_id', $retreats, isset($balance_transaction->event_id) ? $balance_transaction->event_id : '')->class('form-control') }}
+                            {{ html()->select('event_id', $retreats, isset($balance_transaction->event_id) ? $balance_transaction->event_id : '')->class('form-select') }}
                             
                             <hr />
                             <br /><strong>Email: </strong><a href="mailto:{{ $balance_transaction->email }}">{{ $balance_transaction->email }}</a>
@@ -100,7 +100,7 @@
                     <div class="col-lg-4 col-md-6">
                         <h3>
                             {{ html()->label('Contribution for: ' . $balance_transaction->name, 'contribution_id') }}</h3>
-                            {{ html()->select('contribution_id', $unprocessed_squarespace_contributions)->class('form-control') }}
+                            {{ html()->select('contribution_id', $unprocessed_squarespace_contributions)->class('form-select') }}
                         </h3>
                     </div>
                     @break
@@ -113,7 +113,7 @@
                                 {{ html()->label('Donor: ' . $balance_transaction->name, 'contact_id') }}
                             @endIf
                         </h3>
-                        {{ html()->select('contact_id', $matching_contacts, isset($balance_transaction->contact_id) ? $balance_transaction->contact_id : 0)->class('form-control') }}
+                        {{ html()->select('contact_id', $matching_contacts, isset($balance_transaction->contact_id) ? $balance_transaction->contact_id : 0)->class('form-select') }}
                         <hr />
                         <strong>Email: </strong><a href="mailto:{{ $balance_transaction->email }}">{{ $balance_transaction->email }}</a>
                         <br /><strong>Zip: </strong>{{ $balance_transaction->zip }}
@@ -124,7 +124,7 @@
                         <h3>
                             {{ html()->label('Donation:', 'donation_id') }}
                         </h3>
-                        {{ html()->select('donation_id', $donations)->class('form-control') }}
+                        {{ html()->select('donation_id', $donations)->class('form-select') }}
                         
                     </div>
 

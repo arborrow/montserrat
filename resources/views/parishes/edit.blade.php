@@ -11,7 +11,7 @@
     <div class="col-lg-12">
         {{ html()->form('PUT', route('parish.update', [$parish->id]))->acceptsFiles()->open() }}
         {{ html()->hidden('id', $parish->id) }}
-        <div class="form-group">
+        <div class="mb-3">
             <div class="row">
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Name:', 'organization_name') }}
@@ -29,14 +29,14 @@
             <div class="row">
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Diocese:', 'diocese_id') }}
-                    {{ html()->select('diocese_id', $dioceses, $parish->diocese_id)->class('form-control') }}
+                    {{ html()->select('diocese_id', $dioceses, $parish->diocese_id)->class('form-select') }}
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Pastor:', 'pastor_id') }}
                     @if (empty($parish->pastor->contact_b))
-                        {{ html()->select('pastor_id', $pastors, 0)->class('form-control') }}
+                        {{ html()->select('pastor_id', $pastors, 0)->class('form-select') }}
                     @else
-                        {{ html()->select('pastor_id', $pastors, $parish->pastor->contact_b->id)->class('form-control') }}
+                        {{ html()->select('pastor_id', $pastors, $parish->pastor->contact_b->id)->class('form-select') }}
                     @endIf
                 </div>
             </div>
@@ -53,7 +53,7 @@
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('State:', 'state_province_id') }}
-                    {{ html()->select('state_province_id', $states, $parish->address_primary_state_id)->class('form-control') }}
+                    {{ html()->select('state_province_id', $states, $parish->address_primary_state_id)->class('form-select') }}
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Zip:', 'postal_code') }}

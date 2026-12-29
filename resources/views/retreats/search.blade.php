@@ -1,7 +1,7 @@
 @extends('template')
 @section('content')
 
-<div class="jumbotron text-left">
+<div class="jumbotron text-start">
     <div class="panel panel-default">
 
         <div class='panel-heading'>
@@ -17,7 +17,7 @@
                 </h2>
             </div>
             <div class="panel-body">
-                <div class="form-group">
+                <div class="mb-3">
                     {{ html()->label('Begin Date:', 'begin_date')->class('control-label col-sm-3') }}
                     <div class="col-sm-8">
                         {{ html()->text('begin_date')->class('form-control flatpickr-date') }}
@@ -28,24 +28,24 @@
                         {{ html()->text('end_date')->class('form-control flatpickr-date') }}
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         {{ html()->label('Title:', 'title')->class('control-label col-sm-3') }}
                         <div class="col-sm-8">
                             {{ html()->text('title')->class('form-control') }}
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         {{ html()->label('ID number:', 'idnumber')->class('control-label col-sm-3') }}
                         <div class="col-sm-8">
                             {{ html()->text('idnumber')->class('form-control') }}
                         </div>
                     </div>
 
-                    <div class="form-group">
+                    <div class="mb-3">
                         {{ html()->label('Event type:', 'event_type_id')->class('control-label col-sm-3') }}
                         <div class="col-sm-8">
-                        {{ html()->select('event_type_id', $event_types)->class('form-control') }}
+                        {{ html()->select('event_type_id', $event_types)->class('form-select') }}
                         </div>
                     </div>
                 </div>

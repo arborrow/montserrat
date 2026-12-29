@@ -2,7 +2,7 @@
 @section('content')
 
 <section class="section-padding">
-    <div class="jumbotron text-left">
+    <div class="jumbotron text-start">
         <h2><strong>Create Retreat Waitlist Touchpoint for {{$retreat->title}}</strong></h2>
         {{ html()->form('POST', url('touchpoint/add_retreat_waitlist'))->class('form-horizontal panel')->open() }}
         <span>
@@ -41,7 +41,7 @@
 
         <div class="clearfix"> </div>
      <div class="col-md-1">
-            <div class="form-group">
+            <div class="mb-3">
                 {{ html()->submit('Add Retreat Waitlist Touchpoint')->class('btn btn-primary') }}
             </div>
                 {{ html()->form()->close() }}

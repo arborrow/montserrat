@@ -7,7 +7,7 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('retreat'))->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-3">
                         {{ html()->label('ID#:', 'idnumber') }}
@@ -19,7 +19,7 @@
                     </div>
                     <div class="col-lg-3">
                         {{ html()->label('Type:', 'event_type') }}
-                        {{ html()->select('event_type', $event_types, config('polanco.event_type.ignatian'))->class('form-control') }}
+                        {{ html()->select('event_type', $event_types, config('polanco.event_type.ignatian'))->class('form-select') }}
                     </div>
                 </div>
                 <div class="row">
@@ -33,7 +33,7 @@
                     </div>
                     <div class="col-lg-3">
                         {{ html()->label('Canceled?:', 'is_active') }}
-                        {{ html()->select('is_active', $is_active, 1)->class('form-control') }}
+                        {{ html()->select('is_active', $is_active, 1)->class('form-select') }}
                     </div>
                     <div class="col-lg-3">
                             {{ html()->label('Maximum participants', 'max_participants') }}

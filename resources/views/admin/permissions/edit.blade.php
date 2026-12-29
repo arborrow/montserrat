@@ -8,7 +8,7 @@
         <h2>Permission details</h2>
         {{ html()->form('PUT', route('permission.update', [$permission->id]))->open() }}
         {{ html()->hidden('id', $permission->id) }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Name', 'name') }}

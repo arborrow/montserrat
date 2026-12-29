@@ -7,7 +7,7 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('touchpoint/add_retreat'))->class('form-horizontal panel')->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class='row'>
                         {{ html()->label('Date of contact:', 'touched_at')->class('col-lg-2') }}
                         {{ html()->text('touched_at', now())->class('col-lg-6 form-control flatpickr-date-time required') }}

@@ -14,26 +14,26 @@
         @endCan
     </div>
     <div class="col-lg-12">
-        <span class="font-weight-bold">Title: </span> {{$export_list->title}}<br />
-        <span class="font-weight-bold">Label: </span> {{$export_list->label}}<br />
-        <span class="font-weight-bold">Type: </span> {{$export_list->type}}<br />
-        <span class="font-weight-bold">Start - End: </span> {{$export_list->start_date . ' - ' . $export_list->end_date}}<br />
-        <span class="font-weight-bold">Last run: </span>{{$export_list->last_run_date}}<br />
-        <span class="font-weight-bold">Next scheduled: </span>{{$export_list->next_scheduled_date}}<br />
-        <span class="font-weight-bold">Fields: </span> {{$export_list->fields}}<br />
-        <span class="font-weight-bold">Filters: </span> {{$export_list->filters}}<br />
+        <span class="fw-bold">Title: </span> {{$export_list->title}}<br />
+        <span class="fw-bold">Label: </span> {{$export_list->label}}<br />
+        <span class="fw-bold">Type: </span> {{$export_list->type}}<br />
+        <span class="fw-bold">Start - End: </span> {{$export_list->start_date . ' - ' . $export_list->end_date}}<br />
+        <span class="fw-bold">Last run: </span>{{$export_list->last_run_date}}<br />
+        <span class="fw-bold">Next scheduled: </span>{{$export_list->next_scheduled_date}}<br />
+        <span class="fw-bold">Fields: </span> {{$export_list->fields}}<br />
+        <span class="fw-bold">Filters: </span> {{$export_list->filters}}<br />
 
     </div>
     <br />
 
     <div class="col-lg-12 mt-3">
         <div class="row">
-            <div class="col-lg-6 text-right">
+            <div class="col-lg-6 text-end">
                 @can('update-export-list')
                     <a href="{{ action([\App\Http\Controllers\ExportListController::class, 'edit'], $export_list->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
-            <div class="col-lg-6 text-left">
+            <div class="col-lg-6 text-start">
                 @can('delete-export-list')
                     {{ html()->form('DELETE', route('export_list.destroy', [$export_list->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                     {{ html()->input('image', 'btnDelete')->class('btn btn-danger')->attribute('title', 'Delete')->attribute('src', asset('images/delete.png')) }}

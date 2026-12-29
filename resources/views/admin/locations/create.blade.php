@@ -7,7 +7,7 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('admin/location'))->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Name', 'name') }}
@@ -19,7 +19,7 @@
                     </div>
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Type', 'type') }}
-                        {{ html()->select('type', $location_types)->class('form-control') }}
+                        {{ html()->select('type', $location_types)->class('form-select') }}
                     </div>
                 </div>
                 <div class="row">
@@ -45,11 +45,11 @@
                     </div>
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Room', 'room_id') }}
-                        {{ html()->select('room_id', $rooms)->class('form-control') }}
+                        {{ html()->select('room_id', $rooms)->class('form-select') }}
                     </div>
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Parent', 'parent_id') }}
-                        {{ html()->select('parent_id', $parents)->class('form-control') }}
+                        {{ html()->select('parent_id', $parents)->class('form-select') }}
                     </div>
                 </div>
                 <div class="row">

@@ -2,7 +2,7 @@
 @section('content')
 
 <section class="section-padding">
-    <div class="jumbotron text-left">
+    <div class="jumbotron text-start">
         <div class="panel panel-default">
             <div class="panel-heading">
                 <h1>
@@ -37,7 +37,7 @@
                         <td>{{ $audit->event }}</td>
                         <td>
                             <div>
-                                <span class="font-weight-bold">Old values: </span><br>
+                                <span class="fw-bold">Old values: </span><br>
                                 @if (isset($audit->old_values))
                                 @foreach ($audit->old_values as $field=>$value)
                                         {{ $field }}: {{ $value }} /
@@ -45,7 +45,7 @@
                                 @endIf
                             </div>
                             <div class = "bg-success">
-                                <span class="font-weight-bold">New values: </span><br>
+                                <span class="fw-bold">New values: </span><br>
                                     @if (isset($audit->new_values))
                                         @foreach ($audit->new_values as $field=>$value)
                                             {{ $field }}: {{ $value }} /

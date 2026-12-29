@@ -21,7 +21,7 @@
     <div class="col-lg-12">
         @can('manage-permission')
             {{ html()->form('POST', url('admin/permission/update_roles'))->open() }}
-                <div class="form-group">
+                <div class="mb-3">
                     {{ html()->hidden('id', $permission->id) }}
                     {{ html()->label('Assigned roles:', 'roles') }}
                     {{ html()->multiselect('roles[]', $roles, $permission->roles->pluck('id')->toArray())->id('roles')->class('form-control tom-select') }}
@@ -42,12 +42,12 @@
 
     <div class="col-lg-12">
         <div class="row">
-            <div class="col-lg-6 text-right">
+            <div class="col-lg-6 text-end">
                 <a href="{{ action([\App\Http\Controllers\PermissionController::class, 'edit'], $permission->id) }}" class="btn btn-info">
                     {{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}
                 </a>
             </div>
-            <div class="col-lg-6 text-left">
+            <div class="col-lg-6 text-start">
                 {{ html()->form('DELETE', route('permission.destroy', [$permission->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                     {{ html()->input('image', 'btnDelete')->class('btn btn-danger')->attribute('title', 'Delete')->attribute('src', asset('images/delete.png')) }}
                 {{ html()->form()->close() }}</div><div class="clearfix">

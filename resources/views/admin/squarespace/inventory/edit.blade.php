@@ -14,7 +14,7 @@
                 {{ html()->hidden('id', $inventory->id) }}
                     <div class="row">
                         <div class="col-lg-12">
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <div class="row">
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Name:', 'name') }}
@@ -22,7 +22,7 @@
                                     </div>
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Custom Form:', 'custom_form_id') }}
-                                        {{ html()->select('custom_form_id', $custom_forms, $inventory->custom_form_id)->class('form-control') }}
+                                        {{ html()->select('custom_form_id', $custom_forms, $inventory->custom_form_id)->class('form-select') }}
                                     </div>
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Variant options:', 'variant_options') }}

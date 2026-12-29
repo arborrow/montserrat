@@ -17,7 +17,7 @@
         <form>
             <div class="form-row">
                 <div class="col-lg-3">
-                    <select class="custom-select" id="org_type" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
+                    <select class="form-select" id="org_type" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
                         <option value="">Filter by type</option>
                         <option value="{{url('organization')}}">All organizations</option>
                         @foreach($subcontact_types as $subcontact_type=>$value)

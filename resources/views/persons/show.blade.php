@@ -9,14 +9,14 @@
             </div>
 
             @if ($person->is_free_loader) 
-                <div class="col-lg-12 bg-warning"  data-toggle="tooltip" data-placement="top" title="Possible freeloader">
+                <div class="col-lg-12 bg-warning"  data-bs-toggle="tooltip" data-bs-placement="top" title="Possible freeloader">
             @else
                 <div class="col-lg-12">
             @endIf
                 @can('update-contact')
-                    <h1><span class="font-weight-bold"><a href="{{url('person/'.$person->id.'/edit')}}">{{ $person->full_name }}</a></span></h1>
+                    <h1><span class="fw-bold"><a href="{{url('person/'.$person->id.'/edit')}}">{{ $person->full_name }}</a></span></h1>
                 @else
-                    <h1><span class="font-weight-bold">{{ $person->full_name }}</span></h1>
+                    <h1><span class="fw-bold">{{ $person->full_name }}</span></h1>
                 @endCan
             </div>
 
@@ -78,31 +78,31 @@
             <div class="col-lg-6" id="basic_info">
                 <h2>Basic Information</h2>
                 <p>
-                    <span class="font-weight-bold">Title: </span>{{ (!empty($person->prefix_name)) ? $person->prefix_name : null }}
-                    <br><span class="font-weight-bold">First Name: </span>{{ (!empty($person->first_name)) ? $person->first_name : null }}
-                    <br><span class="font-weight-bold">Middle Name: </span>{{ (!empty($person->middle_name)) ? $person->middle_name : null}}
-                    <br><span class="font-weight-bold">Last Name: </span>{{ (!empty($person->last_name)) ? $person->last_name : null}}
-                    <br><span class="font-weight-bold">Suffix: </span>{{$person->suffix_name}}
-                    <br><span class="font-weight-bold">Nick name:</span> {{ (!empty($person->nick_name)) ? $person->nick_name : null }}
-                    <br><span class="font-weight-bold">Display name: </span>{{ (!empty($person->display_name)) ? $person->display_name : null }}
-                    <br><span class="font-weight-bold">Sort name: </span>{{ (!empty($person->sort_name)) ? $person->sort_name : null }}
-                    <br><span class="font-weight-bold">AGC Household name: </span>{{ (!empty($person->agc_household_name)) ? $person->agc_household_name : null }}
-                    <br><span class="font-weight-bold">Contact type: </span>{{ $person->contact_type_label }}
-                    <br><span class="font-weight-bold">Subcontact type: </span>{{ $person->subcontact_type_label }}
+                    <span class="fw-bold">Title: </span>{{ (!empty($person->prefix_name)) ? $person->prefix_name : null }}
+                    <br><span class="fw-bold">First Name: </span>{{ (!empty($person->first_name)) ? $person->first_name : null }}
+                    <br><span class="fw-bold">Middle Name: </span>{{ (!empty($person->middle_name)) ? $person->middle_name : null}}
+                    <br><span class="fw-bold">Last Name: </span>{{ (!empty($person->last_name)) ? $person->last_name : null}}
+                    <br><span class="fw-bold">Suffix: </span>{{$person->suffix_name}}
+                    <br><span class="fw-bold">Nick name:</span> {{ (!empty($person->nick_name)) ? $person->nick_name : null }}
+                    <br><span class="fw-bold">Display name: </span>{{ (!empty($person->display_name)) ? $person->display_name : null }}
+                    <br><span class="fw-bold">Sort name: </span>{{ (!empty($person->sort_name)) ? $person->sort_name : null }}
+                    <br><span class="fw-bold">AGC Household name: </span>{{ (!empty($person->agc_household_name)) ? $person->agc_household_name : null }}
+                    <br><span class="fw-bold">Contact type: </span>{{ $person->contact_type_label }}
+                    <br><span class="fw-bold">Subcontact type: </span>{{ $person->subcontact_type_label }}
                 </p>
             </div>
             <div class="col-lg-6  alert alert-danger alert-important" id="safety_info">
                 <h2>Emergency Contact Information</h2>
                 <p>
-                    <span class="font-weight-bold">Name: </span>{{ !empty($person->emergency_contact->name) ? $person->emergency_contact->name : 'N/A' }}
-                    <br><span class="font-weight-bold">Relationship: </span>{{ !empty($person->emergency_contact->relationship) ? $person->emergency_contact->relationship : 'N/A' }}
-                    <br><span class="font-weight-bold">Phone:</span> {{ !empty($person->emergency_contact->phone) ? $person->emergency_contact->phone : 'N/A' }}
-                    <br><span class="font-weight-bold">Alt phone:</span> {{ !empty($person->emergency_contact->phone_alternate) ? $person->emergency_contact->phone_alternate: 'N/A' }}
+                    <span class="fw-bold">Name: </span>{{ !empty($person->emergency_contact->name) ? $person->emergency_contact->name : 'N/A' }}
+                    <br><span class="fw-bold">Relationship: </span>{{ !empty($person->emergency_contact->relationship) ? $person->emergency_contact->relationship : 'N/A' }}
+                    <br><span class="fw-bold">Phone:</span> {{ !empty($person->emergency_contact->phone) ? $person->emergency_contact->phone : 'N/A' }}
+                    <br><span class="fw-bold">Alt phone:</span> {{ !empty($person->emergency_contact->phone_alternate) ? $person->emergency_contact->phone_alternate: 'N/A' }}
                 </p>
                 <h2>Health and Dietary Information</h2>
                 <p>
-                    <span class="font-weight-bold">Health notes: </span>{{$person->note_health}}
-                    <br><span class="font-weight-bold">Dietary notes: </span>{{$person->note_dietary}}
+                    <span class="fw-bold">Health notes: </span>{{$person->note_health}}
+                    <br><span class="fw-bold">Dietary notes: </span>{{$person->note_dietary}}
                 </p>
             </div>
         </div>
@@ -115,22 +115,22 @@
                 <div class="row">
                     @if($person->do_not_phone)
                         <div class="alert alert-warning alert-important col-lg-12 col-lg-6 m-2" role="alert">
-                            <span class="font-weight-bold">Do Not Call</span>
+                            <span class="fw-bold">Do Not Call</span>
                         </div>
                     @endIf
                     @if($person->do_not_sms)
                         <div class="alert alert-warning alert-important col-lg-12 col-lg-6 m-2" role="alert">
-                            <span class="font-weight-bold">Do Not Text</span>
+                            <span class="fw-bold">Do Not Text</span>
                         </div>
                     @endIf
                     @if($person->do_not_mail)
                         <div class="alert alert-warning alert-important col-lg-12 col-lg-6 m-2" role="alert">
-                            <span class="font-weight-bold">Do Not Mail</span>
+                            <span class="fw-bold">Do Not Mail</span>
                         </div>
                     @endIf
                     @if($person->do_not_email)
                         <div class="alert alert-warning alert-important col-lg-12 col-lg-6 m-2" role="alert">
-                            <span class="font-weight-bold">Do Not Email</span>
+                            <span class="fw-bold">Do Not Email</span>
                         </div>
                     @endIf
                 </div>
@@ -138,7 +138,7 @@
                 @foreach($person->addresses as $address)
                     @if (!empty($address->street_address))
                         @if($address->is_primary) * @endIf
-                        <span class="font-weight-bold">{{$address->location->display_name}}:</span>
+                        <span class="fw-bold">{{$address->location->display_name}}:</span>
                         <address class="d-inline">{!!$address->google_map!!}</address>
                         @can('delete-address')
                             {{ html()->form('DELETE', route('address.destroy', [$address->id]))->attribute('onsubmit', 'return ConfirmDelete()')->class('d-inline')->open() }}
@@ -153,7 +153,7 @@
                     @foreach($person->phones as $phone)
                         @if(!empty($phone->phone))
                             @if($phone->is_primary) * @endIf
-                            <span class="font-weight-bold">{{$phone->location->display_name}} - {{$phone->phone_type}}: </span>
+                            <span class="fw-bold">{{$phone->location->display_name}} - {{$phone->phone_type}}: </span>
                             <a href="tel:{{$phone->phone}}{{$phone->phone_extension}}">{{$phone->phone}}{{$phone->phone_extension}}</a>
                             <br>
                         @endif
@@ -163,7 +163,7 @@
                     @foreach($person->emails as $email)
                         @if(!empty($email->email))
                             @if($email->is_primary) * @endIf
-                            <span class="font-weight-bold">{{$email->location->display_name}} - Email: </span><a href="mailto:{{$email->email}}">{{$email->email}}</a>
+                            <span class="fw-bold">{{$email->location->display_name}} - Email: </span><a href="mailto:{{$email->email}}">{{$email->email}}</a>
                             <br>
                         @endif
                     @endforeach
@@ -171,7 +171,7 @@
                 <div><h3>Website(s)</h3>
                 @foreach($person->websites as $website)
                     @if(!empty($website->url))
-                        <span class="font-weight-bold">{{$website->website_type}} - URL: </span><a href="{{$website->url}}" target="_blank">{{$website->url}}</a>
+                        <span class="fw-bold">{{$website->website_type}} - URL: </span><a href="{{$website->url}}" target="_blank">{{$website->url}}</a>
                         <br>
                     @endif
                 @endforeach
@@ -180,14 +180,14 @@
             <div class="col-lg-6" id="demographics">
                 <h2>Demographics</h2>
                 <p>
-                    <span class="font-weight-bold">Gender: </span>{{ !empty($person->gender_name) ? $person->gender_name : 'N/A' }}
-                    <br><span class="font-weight-bold">Birth Date: </span> {{ !empty($person->birth_date) ? $person->birth_date->format('F d, Y') : 'N/A' }}
-                    <br><span class="font-weight-bold">Religion: </span> {{ !empty($person->religion_id) ? $person->religion_name : 'N/A' }}
-                    <br><span class="font-weight-bold">Occupation: </span> {{ !empty($person->occupation_id) ? $person->occupation_name : 'N/A' }}
-                    <br><span class="font-weight-bold">Ethnicity: </span> {{ !empty($person->ethnicity_id) ? $person->ethnicity_name : 'N/A' }}
-                    <br><span class="font-weight-bold">Parish: </span> {!! !empty($person->parish_link) ? $person->parish_link : 'N/A' !!}
-                    <br><span class="font-weight-bold">Preferred Language: </span> {{ !empty($person->preferred_language) ? $person->preferred_language_label : 'N/A' }}
-                    <br><span class="font-weight-bold">Languages: </span>
+                    <span class="fw-bold">Gender: </span>{{ !empty($person->gender_name) ? $person->gender_name : 'N/A' }}
+                    <br><span class="fw-bold">Birth Date: </span> {{ !empty($person->birth_date) ? $person->birth_date->format('F d, Y') : 'N/A' }}
+                    <br><span class="fw-bold">Religion: </span> {{ !empty($person->religion_id) ? $person->religion_name : 'N/A' }}
+                    <br><span class="fw-bold">Occupation: </span> {{ !empty($person->occupation_id) ? $person->occupation_name : 'N/A' }}
+                    <br><span class="fw-bold">Ethnicity: </span> {{ !empty($person->ethnicity_id) ? $person->ethnicity_name : 'N/A' }}
+                    <br><span class="fw-bold">Parish: </span> {!! !empty($person->parish_link) ? $person->parish_link : 'N/A' !!}
+                    <br><span class="fw-bold">Preferred Language: </span> {{ !empty($person->preferred_language) ? $person->preferred_language_label : 'N/A' }}
+                    <br><span class="fw-bold">Languages: </span>
                     @if(!empty(array_filter((array)$person->languages)))
                         <ul>
                             @foreach($person->languages as $language)
@@ -202,7 +202,7 @@
             <div class="col-lg-6 " id="other_info">
                 <h2>Other</h2>
                 <p>
-                    <span class="font-weight-bold">Referral sources: </span>
+                    <span class="fw-bold">Referral sources: </span>
                     @if(!empty(array_filter((array)$person->referrals)))
                     <ul>
                         @foreach($person->referrals as $referral)
@@ -213,14 +213,14 @@
                         N/A
                     @endif
                     <br>
-                    <span class="font-weight-bold">Deceased: </span>
+                    <span class="fw-bold">Deceased: </span>
                     @if ($person->is_deceased)
                         Yes
                     @else
                         No
                     @endIf
                     <br>
-                    <span class="font-weight-bold">Deceased Date: </span>
+                    <span class="fw-bold">Deceased Date: </span>
                     @if (!empty($person->deceased_date))
                         {{date('F d, Y', strtotime($person->deceased_date))}}
                     @else
@@ -244,8 +244,8 @@
             @endCan
             <div class="col-lg-6 " id="notes">
                 <h2>Notes</h2>
-                <p><span class="font-weight-bold">General: </span> {!! $person->note_contact ? $person->note_contact : 'N/A' !!}
-                <br><span class="font-weight-bold">Room Preference: </span> {!! $person->note_room_preference ? $person->note_room_preference : 'N/A' !!}</p>
+                <p><span class="fw-bold">General: </span> {!! $person->note_contact ? $person->note_contact : 'N/A' !!}
+                <br><span class="fw-bold">Room Preference: </span> {!! $person->note_room_preference ? $person->note_room_preference : 'N/A' !!}</p>
             </div>
 
             @can('show-relationship')
@@ -279,7 +279,7 @@
                     @endforeach
                 </ul>
                 @can('create-relationship')
-                <div class = "border card border-secondary form-group">
+                <div class = "border card border-secondary mb-3">
                 {{ html()->form('POST', route('relationship_type.addme', ))->open() }}
                     <div class = "card-title p-2 m-1 h4">
                         Create a New Relationship
@@ -287,12 +287,12 @@
                     <div class="card-body p-2 m-1">
                         <div class="row">
                             <div class="col-lg-4">
-                                {{ html()->label('Relationship: ', 'relationship_type_name')->class('font-weight-bold') }}
-                                {{ html()->select('relationship_type_name', $relationship_types)->class('form-control') }}
+                                {{ html()->label('Relationship: ', 'relationship_type_name')->class('fw-bold') }}
+                                {{ html()->select('relationship_type_name', $relationship_types)->class('form-select') }}
                                 {{ html()->hidden('contact_id', $person->id) }}
                             </div>
                             <div class="col-lg-4">
-                                {{ html()->label('Alternate name: ', 'relationship_filter_alternate_name')->class('font-weight-bold') }}
+                                {{ html()->label('Alternate name: ', 'relationship_filter_alternate_name')->class('fw-bold') }}
                                 {{ html()->text('relationship_filter_alternate_name')->class('form-control') }}
                             </div>
                             <div class="col-lg-4">

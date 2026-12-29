@@ -9,20 +9,20 @@
             <div class="col-lg-12">
                 <h2>Address details</h2>
             </div>
-            <div class="form-group">
+            <div class="mb-3">
 
                 {{ html()->form('PUT', route('address.update', [$address->id]))->open() }}
                 {{ html()->hidden('id', $address->id) }}
                 <div class="row">
                     <div class="col-lg-4 col-md-6">
                         {{ html()->label('Name of Contact:', 'contact_id') }}
-                        {{ html()->select('contact_id', $contacts, $address->contact_id)->class('form-control')->required() }}
+                        {{ html()->select('contact_id', $contacts, $address->contact_id)->class('form-select')->required() }}
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-lg-4 col-md-6">
                         {{ html()->label('Location type', 'location_type_id') }}
-                        {{ html()->select('location_type_id', $location_types, $address->location_type_id)->class('form-control') }}
+                        {{ html()->select('location_type_id', $location_types, $address->location_type_id)->class('form-select') }}
                     </div>
                 </div>
                 <div class="row">
@@ -44,7 +44,7 @@
                     </div>
                     <div class="col-lg-4 col-md-6">
                         {{ html()->label("State:", "state_province_id") }}
-                        {{ html()->select("state_province_id", $states, $address->state_province_id)->class("form-control") }}
+                        {{ html()->select("state_province_id", $states, $address->state_province_id)->class("form-select") }}
                     </div>
                     <div class="col-lg-4 col-md-6">
                         {{ html()->label("Zip:", "postal_code") }}
@@ -54,11 +54,11 @@
                 <div class="row">
                     <div class="col-lg-4 col-md-6">
                         {{ html()->label("Country:", "country_id") }}
-                        {{ html()->select("country_id", $countries, $address->country_id)->class("form-control") }}
+                        {{ html()->select("country_id", $countries, $address->country_id)->class("form-select") }}
                     </div>
                 </div>
                 <div class="row">
-                    <div class="form-group form-check">
+                    <div class="form-check mb-3">
                         {{ html()->checkbox("is_primary", $address->is_primary, 1)->class("form-check-input")->id("is_primary") }}
                         {{ html()->label("Is primary", "is_primary")->class("form-check-label")->id("is_primary") }}
                     </div>

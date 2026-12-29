@@ -2,7 +2,7 @@
 @section('content')
 
 <section class="section-padding">
-    <div class="jumbotron text-left">
+    <div class="jumbotron text-start">
         <h2><strong>Create Group</strong></h2>
         {{ html()->form('POST', url('group'))->class('form-horizontal panel')->open() }}
         <span>
@@ -20,7 +20,7 @@
                 {{ html()->label('Description:', 'description')->class('col-md-3') }}
                 {{ html()->textarea('description')->class('col-md-3') }}                   
             </div>             
-            <div class="form-group">
+            <div class="mb-3">
                 {{ html()->label('Active:', 'is_active')->class('col-md-1') }}
                 {{ html()->checkbox('is_active', true, 1)->class('col-md-1') }}
                 {{ html()->label('Hidden:', 'is_hidden')->class('col-md-1') }}
@@ -31,7 +31,7 @@
                     
         <div class="clearfix"> </div>
      <div class="col-md-1">
-            <div class="form-group">
+            <div class="mb-3">
                 {{ html()->submit('Add Group')->class('btn btn-primary') }}
             </div>
                 {{ html()->form()->close() }}

@@ -1,7 +1,2 @@
-import $ from 'jquery';
-import _ from 'lodash';
-import Popper from 'popper.js';
-
-window.$ = window.jQuery = $;
-window._ = _;
-window.Popper = Popper;
+// Bootstrap 5 does not require jQuery or Popper globals.
+// Application UI components are initialized in main.js.

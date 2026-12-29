@@ -10,7 +10,7 @@
     </div>
 
     <div class="col-lg-12">
-        <a class="btn btn-light" data-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
+        <a class="btn btn-light" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
             Instructions
         </a>
     </div>
@@ -39,16 +39,16 @@
         {{ html()->hidden('id', $ss_contribution->id) }}
 
         <hr>
-        <div class="form-group">
+        <div class="mb-3">
 
             <div class="row">
                 <div class="col-lg-3 col-md-6">
                     <strong>{{ html()->label('Donor: ' . $ss_contribution->name, 'contact_id') }}</strong>
-                    {{ html()->select('contact_id', $matching_contacts, $ss_contribution->contact_id)->class('form-control') }}
+                    {{ html()->select('contact_id', $matching_contacts, $ss_contribution->contact_id)->class('form-select') }}
                 </div>
                 <div class="col-lg-3 col-md-6">
                     <strong>{{ html()->label('Retreat ID: #' . $ss_contribution->idnumber, 'event_id') }}</strong>
-                        {{ html()->select('event_id', $retreats, isset($ss_contribution->event_id) ? $ss_contribution->event_id : $ids['retreat_id'])->class('form-control') }}
+                        {{ html()->select('event_id', $retreats, isset($ss_contribution->event_id) ? $ss_contribution->event_id : $ids['retreat_id'])->class('form-select') }}
                     @if (isset($ss_contribution->retreat_description))
                         {{ $ss_contribution->retreat_description }} {{ $ids['retreat_id'] }}
                     @endIf
@@ -64,7 +64,7 @@
                     @if (isset($ss_contribution->fund))
                         {{ $ss_contribution->fund }}
                     @endIf
-                    {{ html()->select('donation_description', array_flip(config('polanco.donation_descriptions')), isset($ss_contribution->fund) ? config('polanco.donation_descriptions.' . $ss_contribution->fund) : config('polanco.donation_descriptions.' . $ss_contribution->offering_type))->class('form-control') }}
+                    {{ html()->select('donation_description', array_flip(config('polanco.donation_descriptions')), isset($ss_contribution->fund) ? config('polanco.donation_descriptions.' . $ss_contribution->fund) : config('polanco.donation_descriptions.' . $ss_contribution->offering_type))->class('form-select') }}
                     {{ $ss_contribution->donation?->donation_description }}
                 </div>
 
@@ -229,7 +229,7 @@
                         @if (!isset($ids['address_state']))
                         {{ strtoupper($ss_contribution->address_state)}}
                         @endIf
-                        {{ html()->select('address_state_id', $states, $ids['address_state'])->class('form-control') }}
+                        {{ html()->select('address_state_id', $states, $ids['address_state'])->class('form-select') }}
                         {{ $ss_contribution->donor?->address_primary_state }}
                     </td>
                 </tr>
@@ -247,14 +247,14 @@
                 </tr>
 
                 <tr>
-                    <td data-toggle="tooltip" data-placement="top" title="Address Country defaults to US"><strong>Address Country * </strong></td>
+                    <td data-bs-toggle="tooltip" data-bs-placement="top" title="Address Country defaults to US"><strong>Address Country * </strong></td>
                     @if ($ids['address_country'] == $ss_contribution->donor?->address_primary_country_id)
                     <td class='table-success'>
                         @else
                     <td class='table-warning'>
                         @endif
                         {{ html()->label($ss_contribution->address_country, 'address_country_id') }}
-                        {{ html()->select('address_country_id', $countries, $ids['address_country'])->class('form-control') }}
+                        {{ html()->select('address_country_id', $countries, $ids['address_country'])->class('form-select') }}
                         {{ $ss_contribution->donor?->address_primary_country_abbreviation }}
                     </td>
                 </tr>

@@ -11,34 +11,34 @@
 
         <div class = "row">
             <div class = "col-lg-3">
-                <span class="font-weight-bold">Date: </span> {{$audit->created_at}}<br />
+                <span class="fw-bold">Date: </span> {{$audit->created_at}}<br />
             </div>
             <div class = "col-lg-3">
-                <span class="font-weight-bold">User: </span> {{$audit->user_name}}<br />
+                <span class="fw-bold">User: </span> {{$audit->user_name}}<br />
             </div>
         </div>
         <br>
         <div class = "row">
             <div class = "col-lg-3">
-                <span class="font-weight-bold">Action: </span> {{$audit->event}}<br />
+                <span class="fw-bold">Action: </span> {{$audit->event}}<br />
             </div>
             <div class = "col-lg-3">
-                <span class="font-weight-bold">Entity: </span> {{$audit->auditable_type}}<br />
+                <span class="fw-bold">Entity: </span> {{$audit->auditable_type}}<br />
             </div>
             <div class = "col-lg-3">
-                <span class="font-weight-bold">ID: </span> {{$audit->auditable_id}}<br />
+                <span class="fw-bold">ID: </span> {{$audit->auditable_id}}<br />
             </div>
         </div>
         <br>
         <div class="row">
             <div class = "col-lg-3">
-                <span class="font-weight-bold">Old values: </span><br>
+                <span class="fw-bold">Old values: </span><br>
                 @foreach ($old_values as $field=>$value)
                     {{ $field }}: {{ $value }}<br>
                 @endforeach
             </div>
             <div class = "col-lg-3 bg-success">
-                <span class="font-weight-bold">New values: </span><br>
+                <span class="fw-bold">New values: </span><br>
                 @foreach ($new_values as $field=>$value)
                     {{ $field }}: {{ $value }}<br>
                 @endforeach
@@ -47,13 +47,13 @@
         <br>
         <div class = "row">
             <div class = "col-lg-3">
-                <span class="font-weight-bold">IP: </span> <a href={{ "https://who.is/whois-ip/ip-address/".$audit->ip_address}} target="_blank">{{ $audit->ip_address }}</a>
+                <span class="fw-bold">IP: </span> <a href={{ "https://who.is/whois-ip/ip-address/".$audit->ip_address}} target="_blank">{{ $audit->ip_address }}</a>
             </div>
             <div class = "col-lg-3">
-                <span class="font-weight-bold">Agent: </span> {{$audit->user_agent}}
+                <span class="fw-bold">Agent: </span> {{$audit->user_agent}}
             </div>
             <div class = "col-lg-3">
-                <span class="font-weight-bold">Tags: </span> {{$audit->tags}}
+                <span class="fw-bold">Tags: </span> {{$audit->tags}}
             </div>
         </div>
         </div>

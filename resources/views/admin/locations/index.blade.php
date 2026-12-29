@@ -15,7 +15,7 @@
         </h2>
     </div>
         <div class="col-md-2 col-lg-12">
-            <select class="custom-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
+            <select class="form-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
                 <option value="">Filter by type ...</option>
                 <option value="{{url('admin/location')}}">All locations</option>
                 @foreach($location_types as $key=>$type)

@@ -7,7 +7,7 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('admin/snippet'))->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-3">
                         {{ html()->label('Title', 'title') }}
@@ -19,7 +19,7 @@
                     </div>
                     <div class="col-lg-3">
                         {{ html()->label('Language', 'locale') }}
-                        {{ html()->select('locale', $locales, 'en_US')->class('form-control') }}
+                        {{ html()->select('locale', $locales, 'en_US')->class('form-select') }}
                     </div>
                 </div>
                 <div class="row">

@@ -51,7 +51,7 @@
                 <h2>Addresses</h2>
                 @foreach($diocese->addresses as $address)
                     @if (!empty($address->street_address))
-                        <span class="font-weight-bold">{{$address->location->display_name}}</span>
+                        <span class="fw-bold">{{$address->location->display_name}}</span>
 
                         <address>
                             {!!$address->google_map!!}
@@ -69,7 +69,7 @@
                 <h2>Phone Numbers</h2>
                 @foreach($diocese->phones as $phone)
                     @if(!empty($phone->phone))
-                        <span class="font-weight-bold">{{$phone->location->display_name}} - {{$phone->phone_type}}: </span>{{$phone->phone}} {{$phone->phone_ext}}<br>
+                        <span class="fw-bold">{{$phone->location->display_name}} - {{$phone->phone_type}}: </span>{{$phone->phone}} {{$phone->phone_ext}}<br>
                     @endif
                 @endforeach
             </div>
@@ -77,13 +77,13 @@
                 <h2>Electronic Communications</h2>
                 @foreach($diocese->emails as $email)
                     @if(!empty($email->email))
-                        <span class="font-weight-bold">{{$email->location->display_name}} - Email: </span><a href="mailto:{{$email->email}}">{{$email->email}}</a><br>
+                        <span class="fw-bold">{{$email->location->display_name}} - Email: </span><a href="mailto:{{$email->email}}">{{$email->email}}</a><br>
                     @endif
                 @endforeach
 
                 @foreach($diocese->websites as $website)
                     @if(!empty($website->url))
-                        <span class="font-weight-bold">{{$website->website_type}} - URL: </span><a href="{{$website->url}}" target="_blank">{{$website->url}}</a><br>
+                        <span class="fw-bold">{{$website->website_type}} - URL: </span><a href="{{$website->url}}" target="_blank">{{$website->url}}</a><br>
                     @endif
                 @endforeach
             </div>
@@ -268,12 +268,12 @@
             </div>
         @endcan
         <div class="row">
-            <div class="col-lg-6 text-right">
+            <div class="col-lg-6 text-end">
                 @can('update-contact')
                     <a href="{{ action([\App\Http\Controllers\DioceseController::class, 'edit'], $diocese->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
-            <div class="col-lg-6 text-left">
+            <div class="col-lg-6 text-start">
                 @can('delete-contact')
                     {{ html()->form('DELETE', route('diocese.destroy', [$diocese->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                     {{ html()->input('image', 'btnDelete')->class('btn btn-danger')->attribute('title', 'Delete')->attribute('src', asset('images/delete.png')) }}

@@ -43,12 +43,12 @@
             </div>
         </div>
         <div class="row mt-3">
-            <div class="col-lg-6 text-right">
+            <div class="col-lg-6 text-end">
                 @can('update-relationship')
                     <a href="{{ action([\App\Http\Controllers\RelationshipController::class, 'edit'], $relationship->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
-            <div class="col-lg-6 text-left">
+            <div class="col-lg-6 text-start">
                 @can('delete-relationship')
                     {{ html()->form('DELETE', route('relationship.destroy', [$relationship->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                     {{ html()->input('image', 'btnDelete')->class('btn btn-danger')->attribute('title', 'Delete')->attribute('src', asset('images/delete.png')) }}

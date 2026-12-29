@@ -2,14 +2,14 @@
 @section('content')
     
 
-<div class="jumbotron text-left">
+<div class="jumbotron text-start">
     <span><h2><strong>Edit Relationship Type</strong></h2></span>
 
     {{ html()->form('PUT', route('relationship_type.update', [$relationship_type->id]))->open() }}
     {{ html()->hidden('id', $relationship_type->id) }}
     
         <span><h2>Relationship Type Details</h2>
-            <div class="form-group">
+            <div class="mb-3">
                  <div class='row'>
                     {{ html()->label('Name A-B:', 'name_a_b')->class('col-md-1') }}
 
@@ -30,7 +30,7 @@
                     {{ html()->label('Description:', 'description')->class('col-md-1') }}
                     {{ html()->textarea('description', $relationship_type->description)->class('col-md-3') }}                   
                 </div>             
-                <div class="form-group">
+                <div class="mb-3">
                     {{ html()->label('Active:', 'is_active')->class('col-md-1') }}
                     {{ html()->checkbox('is_active', $relationship_type->is_active, true)->class('col-md-1') }}
                     {{ html()->label('Reserved:', 'is_reserved')->class('col-md-1') }}
@@ -42,7 +42,7 @@
         </span>
                 
     <div class="clearfix"> </div>
-    <div class="form-group">
+    <div class="mb-3">
         {{ html()->input('image', 'btnSave')->class('btn btn-primary')->attribute('src', asset('images/save.png')) }}
     </div>
     {{ html()->form()->close() }}

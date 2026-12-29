@@ -1,7 +1,7 @@
 @extends('template')
 @section('content')
 
-<div class="jumbotron text-left">
+<div class="jumbotron text-start">
     <div class="panel panel-default">
 
         <div class='panel-heading'>
@@ -17,12 +17,12 @@
                 </h2>
             </div>
             <div class="panel-body">
-                <div class="form-group">
+                <div class="mb-3">
                     <h3 class="text-primary">Audit information</h3>
                     <div class="row">
                         <div class="col-lg-1">
                             {{ html()->label('Comp.', 'created_at_operator') }}
-                            {{ html()->select('created_at_operator', config('polanco.operators'), '=')->class('form-control') }}
+                            {{ html()->select('created_at_operator', config('polanco.operators'), '=')->class('form-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('Created:', 'created_at') }}
@@ -30,13 +30,13 @@
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('User', 'user_id') }}
-                            {{ html()->select('user_id', $users)->class('form-control') }}
+                            {{ html()->select('user_id', $users)->class('form-select') }}
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-lg-4">
                             {{ html()->label('Model:', 'auditable_type') }}
-                            {{ html()->select('auditable_type', $models)->class('form-control') }}
+                            {{ html()->select('auditable_type', $models)->class('form-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('ID#:', 'auditable_id') }}
@@ -44,7 +44,7 @@
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Action:', 'event') }}
-                            {{ html()->select('event', $actions)->class('form-control') }}
+                            {{ html()->select('event', $actions)->class('form-select') }}
                         </div>
                     </div>
                     <div class="row">

@@ -4,7 +4,7 @@
 
 
     <section class="section-padding">
-        <div class="jumbotron text-left">
+        <div class="jumbotron text-start">
             <div class="panel panel-default">
                 <div class="panel-heading">
                     <h1>

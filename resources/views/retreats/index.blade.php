@@ -22,7 +22,7 @@
 
         <div class="row">
             <div class="col-lg-3 col-md-4">
-                <select class="custom-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
+                <select class="form-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
                     <option value="">Filter by retreat type...</option>
                     <option value="{{url('retreat')}}">All retreats</option>
                     @foreach($event_types as $event_type=>$value)

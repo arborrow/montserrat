@@ -2,7 +2,7 @@
 @section('content')
 
     <section class="section-padding">
-        <div class="jumbotron text-left">
+        <div class="jumbotron text-start">
                         
             <h2><strong><a href="{{url('retreat/'.$retreat->id.'/payments/edit')}}">Retreat Offerings</a> for <a href="{{url('retreat/'.$retreat->id)}}">{{$retreat->title}} ({{$retreat->idnumber}})</a></strong></h2>
              @if ($registrations->isEmpty())

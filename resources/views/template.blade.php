@@ -37,16 +37,16 @@
             <a class="navbar-brand" href={{ Auth::check() ? route('welcome') : route('home') }}>
                 <img src="{{ URL('/images/mrhlogoblack.png') }}" alt="Home" class="logo">
             </a>
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarContent"
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
                 aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarContent">
-                <ul class="navbar-nav mr-auto">
+                <ul class="navbar-nav me-auto">
                     @can('show-contact')
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="contactsDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 Contacts
                             </a>
                             <div class="dropdown-menu" aria-labelledby="contactsDropdown">
@@ -93,7 +93,7 @@
                     @can('show-asset')
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="maintenanceDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 Maintenance
                             </a>
                             <div class="dropdown-menu" aria-labelledby="maintenanceDropdown">
@@ -111,7 +111,7 @@
                     @can('show-gate')
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="gateDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 Gate Controls
                             </a>
                             <div class="dropdown-menu" aria-labelledby="gateDropdown">
@@ -140,7 +140,7 @@
                     @can('show-admin-menu')
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                 Admin
                             </a>
                             <div class="dropdown-menu" aria-labelledby="adminDropdown">
@@ -167,8 +167,8 @@
                     @endCan
                 </ul>
                 @can('show-contact')
-                    {{ html()->form('GET', action([\App\Http\Controllers\SearchController::class, 'getuser']))->class('form-inline my-2 my-lg-0')->open() }}
-                    {{ html()->text('contactSearch', '')->id('contactSearch')->placeholder('Find contact by name')->class('form-control mr-sm-2')->attribute('data-autocomplete-url', url('search/autocomplete')) }}
+                    {{ html()->form('GET', action([\App\Http\Controllers\SearchController::class, 'getuser']))->class('d-flex align-items-center my-2 my-lg-0')->open() }}
+                    {{ html()->text('contactSearch', '')->id('contactSearch')->placeholder('Find contact by name')->class('form-control me-sm-2')->attribute('data-autocomplete-url', url('search/autocomplete')) }}
                     {{ html()->hidden('response', '')->id('response') }}
                     {{ html()->submit('Find Person')->class('btn btn-outline-success my-2 my-sm-0')->id('btnSearch')->style('display:none') }}
                     <a
@@ -177,12 +177,12 @@
                 @endcan
                 @auth
                     <div class="dropdown">
-                        <div class="dropdown-toggle" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true"
-                            aria-expanded="false">
+                        <div class="dropdown-toggle" id="dropdownMenuButton" data-bs-toggle="dropdown"
+                            aria-haspopup="true" aria-expanded="false">
                             <img src="{{ Auth::user()->avatar }}" alt="{{ Auth::user()->name }}"
                                 title="{{ Auth::user()->name }}" class="rounded-circle avatar">
                         </div>
-                        <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                        <div class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
                             <a class="dropdown-item" href={{ route('logout') }}>Logout</a>
                         </div>
                     </div>

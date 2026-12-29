@@ -11,11 +11,11 @@
         {{ html()->form('PUT', route('registration.update', [$registration->id]))->open() }}
         {{ html()->hidden('id', $registration->id) }}
 
-        <div class="form-group">
+        <div class="mb-3">
             <div class="row">
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Retreat', 'event_id') }}
-                    {{ html()->select('event_id', $retreats, $registration->event_id)->class('form-control') }}
+                    {{ html()->select('event_id', $retreats, $registration->event_id)->class('form-select') }}
                     {{ html()->label('Retreat Dates: ' . date('M j, Y', strtotime($registration->retreat->start_date)) . ' - ' . date('M j, Y', strtotime($registration->retreat->end_date)), 'start') }}
                 </div>
             </div>
@@ -26,11 +26,11 @@
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Registration from:', 'source') }}
-                    {{ html()->select('source', $defaults['registration_source'], $registration->source)->class('form-control') }}
+                    {{ html()->select('source', $defaults['registration_source'], $registration->source)->class('form-select') }}
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Status:', 'status_id') }}
-                    {{ html()->select('status_id', $defaults['participant_status_type'], $registration->status_id)->class('form-control') }}
+                    {{ html()->select('status_id', $defaults['participant_status_type'], $registration->status_id)->class('form-select') }}
                 </div>
             </div>
             <div class="row">
@@ -64,7 +64,7 @@
             <div class="row">
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Room:', 'room_id') }}
-                    {{ html()->select('room_id', $rooms, $registration->room_id)->class('form-control') }}
+                    {{ html()->select('room_id', $rooms, $registration->room_id)->class('form-select') }}
                 </div>
             </div>
             <div class="row">

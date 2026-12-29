@@ -14,7 +14,7 @@
                 {{ html()->hidden('id', $department->id) }}
                     <div class="row">
                         <div class="col-lg-12">
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <div class="row">
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Name', 'name') }}
@@ -35,7 +35,7 @@
                                 <div class="row">
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Parent', 'parent_id') }}
-                                        {{ html()->select('parent_id', $parents, $department->parent_id)->class('form-control') }}
+                                        {{ html()->select('parent_id', $parents, $department->parent_id)->class('form-select') }}
                                     </div>
                                 </div>
                                 <div class="row">

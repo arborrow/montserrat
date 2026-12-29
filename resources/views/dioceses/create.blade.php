@@ -5,11 +5,11 @@
     <div class="col-lg-12">
         <h1>Add a Diocese</h1>
         {{ html()->form('POST', url('diocese'))->class('form-horizontal panel')->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-12 col-lg-4">
                         {{ html()->label('Bishop', 'bishop_id') }}
-                        {{ html()->select('bishop_id', $bishops, 0)->class('form-control') }}
+                        {{ html()->select('bishop_id', $bishops, 0)->class('form-select') }}
                     </div>
                     <div class="col-lg-12 col-lg-4">
                         {{ html()->label('Name', 'organization_name') }}
@@ -33,7 +33,7 @@
                 <div class="row">
                     <div class="col-lg-12 col-lg-4">
                         {{ html()->label('State', 'state_province_id') }}
-                        {{ html()->select('state_province_id', $states, $defaults['state_province_id'])->class('form-control') }}
+                        {{ html()->select('state_province_id', $states, $defaults['state_province_id'])->class('form-select') }}
                     </div>
                     <div class="col-lg-12 col-lg-4">
                         {{ html()->label('Zip', 'postal_code') }}

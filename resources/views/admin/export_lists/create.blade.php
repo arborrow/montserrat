@@ -8,7 +8,7 @@
 
     <div class="col-lg-12">
         {{ html()->form('POST', url('admin/export_list'))->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-4">
                         {{ html()->label('Title', 'title') }}
@@ -20,7 +20,7 @@
                     </div>
                     <div class="col-lg-4">
                         {{ html()->label('Type', 'type') }}
-                        {{ html()->select('type', $export_list_types)->class('form-control') }}
+                        {{ html()->select('type', $export_list_types)->class('form-select') }}
                     </div>
                 </div>
                 <div class="row">

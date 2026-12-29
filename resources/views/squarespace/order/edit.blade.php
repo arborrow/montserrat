@@ -12,7 +12,7 @@
         </h1>
     </div>
     <div class="col-lg-12">
-        <a class="btn btn-light" data-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
+        <a class="btn btn-light" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
             Instructions
         </a>
     </div>
@@ -54,18 +54,18 @@
         {{ html()->form('PUT', route('squarespace.order.update', [$order->id]))->open() }}
         {{ html()->hidden('id', $order->id) }}
         <hr>
-        <div class="form-group">
+        <div class="mb-3">
             <div class="row">
                 <div class="col-lg-4 col-md-6">
                     <h3>{{ html()->label(($order->is_gift_certificate ? 'Purchaser: ' : 'Retreatant: ') . $order->name, 'contact_id') }}</h3>
-                    {{ html()->select('contact_id', $matching_contacts, isset($order->contact_id) ? $order->contact_id : 0)->class('form-control') }}
+                    {{ html()->select('contact_id', $matching_contacts, isset($order->contact_id) ? $order->contact_id : 0)->class('form-select') }}
                 </div>
                 <div class="col-lg-4 col-md-6">
                     @if ($order->is_gift_certificate)
                         <h3><strong>Category:</strong> {{ $order->retreat_category  }}</h3>
                     @else
                         <h3>{{ html()->label('Retreat Id#: ' . $order->retreat_idnumber, 'event_id') }}</h3>
-                        {{ html()->select('event_id', $retreats, isset($order->event_id) ? $order->event_id : $ids['retreat_id'])->class('form-control') }}
+                        {{ html()->select('event_id', $retreats, isset($order->event_id) ? $order->event_id : $ids['retreat_id'])->class('form-select') }}
                         <strong>Retreat:</strong> {{ $order->retreat_description  }}<br />
                         <strong>Dates:</strong> {{ $order->retreat_dates}}<br />
                         <strong>Category:</strong> {{ !empty($order->retreat_category) ? $order->retreat_category : $order->event?->retreat_type  }}<br />
@@ -90,9 +90,9 @@
                             <strong>Expiration date</strong>: {{$gift_certificate->expiration_date->format('m-d-Y')}}<br />
                         @endIf
                     @endif
-                        {{ html()->label('Gift Certificate Year Issued:', 'gift_certificate_year_issued')->class('font-weight-bold') }}
+                        {{ html()->label('Gift Certificate Year Issued:', 'gift_certificate_year_issued')->class('fw-bold') }}
                         {{ html()->number('gift_certificate_year_issued', $order->gift_certificate_year_issued)->class('form-control') }}
-                        {{ html()->label('Gift Certificate #:', 'gift_certificate_number')->class('font-weight-bold') }}</h3>
+                        {{ html()->label('Gift Certificate #:', 'gift_certificate_number')->class('fw-bold') }}</h3>
                         {{ html()->number('gift_certificate_number', $order->gift_certificate_number)->class('form-control') }}
                     @endif
                     @if (isset($order->comments))
@@ -102,13 +102,13 @@
                     {{ html()->text('comments', $order->comments)->class('form-control') }}
                     @endIf
                     @if (isset($order->retreat_quantity) && $order->retreat_quantity > 1)
-                    <div class='table-danger' data-toggle="tooltip" data-placement="top" title="Quantities greater than 1 need to be manually processed">
+                    <div class='table-danger' data-bs-toggle="tooltip" data-bs-placement="top" title="Quantities greater than 1 need to be manually processed">
                         <h3>{{ html()->label('Quantity: ', 'retreat_quantity') }} *</h3>
                         {{ html()->number('retreat_quantity', $order->retreat_quantity)->class('form-control')->attribute('step', '1') }}
                     </div>
                     @endIf
                     @if (isset($order->additional_names_and_phone_numbers))
-                    <div class='table-danger' data-toggle="tooltip" data-placement="top" title="Additional names will need to be manually processed">
+                    <div class='table-danger' data-bs-toggle="tooltip" data-bs-placement="top" title="Additional names will need to be manually processed">
                         <h3>Additional Names and Phone Numbers *: </h3>
                         {{ html()->text('additional_names_and_phone_numbers', $order->additional_names_and_phone_numbers)->class('form-control') }}
                     </div>
@@ -120,7 +120,7 @@
             <div class="row">
                 <div class="col-lg-4 col-md-6">
                     <h3>{{ html()->label(($order->is_gift_certificate ? 'Recipient: ' : 'Couple: ') . $order->couple_name, 'couple_contact_id') }}</h3>
-                    {{ html()->select('couple_contact_id', $couple_matching_contacts, isset($order->couple_contact_id) ? $order->couple_contact_id : 0)->class('form-control') }}
+                    {{ html()->select('couple_contact_id', $couple_matching_contacts, isset($order->couple_contact_id) ? $order->couple_contact_id : 0)->class('form-select') }}
                 </div>
             </div>
             @endIf
@@ -174,17 +174,17 @@
                             @endIf
                             <div class="row">
                                 <div class='col-3'>
-                                    <a class="btn btn-secondary" data-toggle="collapse" href="#collapsedMiddleName" role="button" aria-expanded="false" aria-controls="collapsedMiddleName">
+                                    <a class="btn btn-secondary" data-bs-toggle="collapse" href="#collapsedMiddleName" role="button" aria-expanded="false" aria-controls="collapsedMiddleName">
                                         Show Middle Name
                                     </a>
                                 </div>
                                 <div class='col-3'>
-                                    <a class="btn btn-secondary" data-toggle="collapse" href="#collapsedNickName" role="button" aria-expanded="false" aria-controls="collapsedNickName">
+                                    <a class="btn btn-secondary" data-bs-toggle="collapse" href="#collapsedNickName" role="button" aria-expanded="false" aria-controls="collapsedNickName">
                                         Show Nickname
                                     </a>
                                 </div>
                                 <div class='col-3'>
-                                    <a class="btn btn-secondary" data-toggle="collapse" href="#collapsedHealth" role="button" aria-expanded="false" aria-controls="collapsedHealth">
+                                    <a class="btn btn-secondary" data-bs-toggle="collapse" href="#collapsedHealth" role="button" aria-expanded="false" aria-controls="collapsedHealth">
                                         Show Health Notes
                                     </a>
                                 </div>
@@ -210,7 +210,7 @@
                             @else
                         <td class='table-warning'>
                             @endIf
-                            {{ html()->select('title_id', $prefixes, $ids['title'])->class('form-control') }}
+                            {{ html()->select('title_id', $prefixes, $ids['title'])->class('form-select') }}
                             {{ $order->retreatant?->prefix_name }}
                         </td>
                         @if ($order->is_couple)
@@ -219,7 +219,7 @@
                             @else
                         <td class='table-warning'>
                             @endIf
-                            {{ html()->select('couple_title_id', $prefixes, $ids['couple_title'])->class('form-control') }}
+                            {{ html()->select('couple_title_id', $prefixes, $ids['couple_title'])->class('form-select') }}
                             {{ $order->couple?->prefix_name }}
                         </td>
                         @endIf
@@ -247,7 +247,7 @@
                     </tr>
 
                     <tr class="collapse" id="collapsedMiddleName">
-                        <td data-toggle="tooltip" data-placement="top" title="Middle Name field defaults to empty">
+                        <td data-bs-toggle="tooltip" data-bs-placement="top" title="Middle Name field defaults to empty">
                             <strong>Middle Name * </strong>
                         </td>
                         <td class='table-info'>
@@ -285,7 +285,7 @@
                     </tr>
 
                     <tr class="collapse" id="collapsedNickName">
-                        <td data-toggle="tooltip" data-placement="top" title="Nickname field defaults to empty">
+                        <td data-bs-toggle="tooltip" data-bs-placement="top" title="Nickname field defaults to empty">
                             <strong>Nickname *</strong>
                         </td>
                         <td class='table-info'>
@@ -455,7 +455,7 @@
                             @if (!isset($ids['address_state']))
                             {{ strtoupper($order->address_state)}}
                             @endIf
-                            {{ html()->select('address_state_id', $states, $ids['address_state'])->class('form-control') }}
+                            {{ html()->select('address_state_id', $states, $ids['address_state'])->class('form-select') }}
                             {{ $order->retreatant?->address_primary_state }}
                         </td>
                         @if ($order->is_couple)
@@ -483,14 +483,14 @@
 
                     @if (isset($order->full_address))
                     <tr>
-                        <td data-toggle="tooltip" data-placement="top" title="Address Country defaults to US"><strong>Address Country * </strong></td>
+                        <td data-bs-toggle="tooltip" data-bs-placement="top" title="Address Country defaults to US"><strong>Address Country * </strong></td>
                         @if ($ids['address_country'] == $order->retreatant?->address_primary_country_id)
                         <td class='table-success'>
                             @else
                         <td class='table-warning'>
                             @endif
                             {{ html()->label($order->address_country, 'address_country_id') }}
-                            {{ html()->select('address_country_id', $countries, $ids['address_country'])->class('form-control') }}
+                            {{ html()->select('address_country_id', $countries, $ids['address_country'])->class('form-select') }}
                             {{ $order->retreatant?->address_primary_country_abbreviation }}
                         </td>
                         @if ($order->is_couple)
@@ -540,11 +540,11 @@
                     <tr>
                         <td><strong>Gender</strong></td>
                         <td class='table-warning'>
-                            {{ html()->select('gender_id', $genders)->class('form-control') }}
+                            {{ html()->select('gender_id', $genders)->class('form-select') }}
                         </td>
                         @if ($order->is_couple)
                             <td class='table-warning'>
-                                {{ html()->select('couple_gender_id', $genders)->class('form-control') }}
+                                {{ html()->select('couple_gender_id', $genders)->class('form-select') }}
                             </td>
                         @endIf
                     </tr>    
@@ -576,11 +576,11 @@
                     <tr>
                         <td><strong>Religion</strong></td>
                         <td class='table-warning'>
-                            {{ html()->select('religion_id', $religions)->class('form-control') }}
+                            {{ html()->select('religion_id', $religions)->class('form-select') }}
                         </td>
                         @if ($order->is_couple)
                             <td class='table-warning'>
-                                {{ html()->select('couple_religion_id', $religions)->class('form-control') }}
+                                {{ html()->select('couple_religion_id', $religions)->class('form-select') }}
                             </td>
                         @endIf
                     </tr>    
@@ -609,7 +609,7 @@
                         <td><strong>Preferred Language</strong></td>
                         <td>
                             {{ html()->label(isset($order->preferred_language) ? $order->preferred_language : 'N/A', 'preferred_language_id') }}
-                            {{ html()->select('preferred_language_id', $languages, $ids['preferred_language'])->class('form-control') }}
+                            {{ html()->select('preferred_language_id', $languages, $ids['preferred_language'])->class('form-select') }}
                             {{ $order->retreatant?->preferred_language_label }}
                         </td>
                         @if ($order->is_couple)
@@ -620,13 +620,13 @@
 
                     @if (isset($order->parish))
                     <tr>
-                        <td data-toggle="tooltip" data-placement="top" title="Parish dropdown defaults to none because of complexity of matching parish names">
+                        <td data-bs-toggle="tooltip" data-bs-placement="top" title="Parish dropdown defaults to none because of complexity of matching parish names">
                             <strong>Parish *</strong>
                         </td>
                         <td>
                             {{ html()->label(ucwords(strtolower($order->parish)), 'parish') }}
                             {{ html()->hidden('parish', ucwords(strtolower($order->parish))) }}
-                            {{ html()->select('parish_id', $parish_list, null !== $order->retreatant?->parish_id ? $order->retreatant?->parish_id : null)->class('form-control') }}
+                            {{ html()->select('parish_id', $parish_list, null !== $order->retreatant?->parish_id ? $order->retreatant?->parish_id : null)->class('form-select') }}
                             {{ $order->retreatant?->parish_name }}
                         </td>
                         @if ($order->is_couple)
@@ -713,7 +713,7 @@
                     <tr>
                         <td><strong>Deposit</strong></td>
                         @if ($order->deposit_amount <> $order->unit_price)
-                            <td class='table-danger' data-toggle="tooltip" data-placement="top" title="Order total and Unit Price Do Not Match. Review carefully as possibly more than one item ordered.">
+                            <td class='table-danger' data-bs-toggle="tooltip" data-bs-placement="top" title="Order total and Unit Price Do Not Match. Review carefully as possibly more than one item ordered.">
                                 Unit Price: {{ $order->unit_price }} *
                         @else
                             <td class='table-secondary'>

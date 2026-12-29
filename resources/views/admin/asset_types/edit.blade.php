@@ -14,7 +14,7 @@
                 {{ html()->hidden('id', $asset_type->id) }}
                     <div class="row">
                         <div class="col-lg-12">
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <div class="row">
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Name', 'name') }}
@@ -34,7 +34,7 @@
                                 <div class="row">
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Parent asset type', 'parent_asset_type_id') }}
-                                        {{ html()->select('parent_asset_type_id', $asset_types, $asset_type->parent_asset_type_id)->class('form-control') }}
+                                        {{ html()->select('parent_asset_type_id', $asset_types, $asset_type->parent_asset_type_id)->class('form-select') }}
                                     </div>
                                 </div>
 

@@ -3,7 +3,7 @@
 @section('content')
 
     <section class="section-padding">
-        <div class="jumbotron text-left">
+        <div class="jumbotron text-start">
             <div class="panel panel-default">
                 <div class="panel-heading">
                     <h1>
@@ -13,7 +13,7 @@
 
                 <div class="col-lg-3 col-md-4">
                   <!-- hardcoded options in drop down box but can manually adjust in URL -->
-                    <select class="custom-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
+                    <select class="form-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
                         <option value="">How many years back ...</option>
                         <option value="{{url('dashboard/agc/5')}}">5</option>
                         <option value="{{url('dashboard/agc/10')}}">10</option>

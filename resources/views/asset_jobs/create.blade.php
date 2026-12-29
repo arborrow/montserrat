@@ -7,21 +7,21 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('asset_job'))->acceptsFiles()->open() }}
-        <div class="form-group">
+        <div class="mb-3">
 
             <h3 class="text-primary">Job info</h3>
             <div class="row">
                 <div class="col-lg-3">
                     {{ html()->label('Asset task', 'asset_task_id') }}
-                    {{ html()->select('asset_task_id', $asset_tasks)->class('form-control') }}
+                    {{ html()->select('asset_task_id', $asset_tasks)->class('form-select') }}
                 </div>
                 <div class="col-lg-3">
                     {{ html()->label('Assigned to', 'assigned_to_id') }}
-                    {{ html()->select('assigned_to_id', $staff)->class('form-control') }}
+                    {{ html()->select('assigned_to_id', $staff)->class('form-select') }}
                 </div>
                 <div class="col-lg-3">
                     {{ html()->label('Status', 'status') }}
-                    {{ html()->select('status', $status, config('polanco.asset_job_status.scheduled'))->class('form-control') }}
+                    {{ html()->select('status', $status, config('polanco.asset_job_status.scheduled'))->class('form-select') }}
                 </div>
             </div>
 

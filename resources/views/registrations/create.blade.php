@@ -7,18 +7,18 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('registration'))->open() }}
-        <div class="form-group">
+        <div class="mb-3">
             <div class="row">
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Retreat:', 'event_id') }}
-                    {{ html()->select('event_id', $retreats, $defaults['retreat_id'])->class('form-control') }}
+                    {{ html()->select('event_id', $retreats, $defaults['retreat_id'])->class('form-select') }}
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Retreatant:', 'contact_id') }}
                     @if (isset($defaults['contact_id']))
-                        {{ html()->select('contact_id', $retreatants, $defaults['contact_id'])->class('form-control') }}
+                        {{ html()->select('contact_id', $retreatants, $defaults['contact_id'])->class('form-select') }}
                     @else
-                        {{ html()->select('contact_id', $retreatants, 0)->class('form-control') }}
+                        {{ html()->select('contact_id', $retreatants, 0)->class('form-select') }}
                     @endif
                 </div>
             </div>
@@ -29,11 +29,11 @@
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Registration from:', 'source') }}
-                    {{ html()->select('source', $defaults['registration_source'], 'N/A')->class('form-control') }}
+                    {{ html()->select('source', $defaults['registration_source'], 'N/A')->class('form-select') }}
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Status:', 'status_id') }}
-                    {{ html()->select('status_id', $defaults['participant_status_type'], 1)->class('form-control') }}
+                    {{ html()->select('status_id', $defaults['participant_status_type'], 1)->class('form-select') }}
                 </div>
             </div>
             <div class="row">
@@ -68,7 +68,7 @@
                 <div class="col-lg-3 col-md-4">
                     @if ($defaults['is_multi_registration'])
                         {{ html()->label('Number of participants:', 'num_registrants') }}
-                        {{ html()->select('num_registrants', options_range(0, 99))->class('form-control') }}
+                        {{ html()->select('num_registrants', options_range(0, 99))->class('form-select') }}
                     @endIf
                 </div>
             </div>

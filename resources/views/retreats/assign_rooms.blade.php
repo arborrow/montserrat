@@ -2,7 +2,7 @@
 @section('content')
 
 <section class="section-padding">
-    <div class="jumbotron text-left">
+    <div class="jumbotron text-start">
         {{ html()->form('POST', route('retreat.room_update', [$retreat->id]))->open() }}
 
         <div class="panel panel-default">

@@ -1,7 +1,7 @@
 @extends('template')
 @section('content')
 
-<div class="jumbotron text-left">
+<div class="jumbotron text-start">
     <div class="panel panel-default">
 
         <div class='panel-heading'>
@@ -17,13 +17,13 @@
                 </h2>
             </div>
             <div class="panel-body">
-                <div class="form-group">
+                <div class="mb-3">
                     <h3 class="text-primary">Payment information</h3>
 
                     <div class="row">
                         <div class="col-lg-1">
                             {{ html()->label('Comp.', 'payment_date_operator') }}
-                            {{ html()->select('payment_date_operator', config('polanco.operators'), '=')->class('form-control') }}
+                            {{ html()->select('payment_date_operator', config('polanco.operators'), '=')->class('form-select') }}
                         </div>
                         <div class="col-lg-2">
                             {{ html()->label('Date', 'payment_date') }}
@@ -31,7 +31,7 @@
                         </div>
                         <div class="col-lg-1">
                             {{ html()->label('Comp.', 'payment_amount_operator') }}
-                            {{ html()->select('payment_amount_operator', config('polanco.operators'), '=')->class('form-control') }}
+                            {{ html()->select('payment_amount_operator', config('polanco.operators'), '=')->class('form-select') }}
                         </div>
                         <div class="col-lg-2">
                             {{ html()->label('Amount', 'payment_amount') }}
@@ -39,14 +39,14 @@
                         </div>
                         <div class="col-lg-2">
                             {{ html()->label('Payment method', 'payment_description') }}
-                            {{ html()->select('payment_description', $payment_methods)->class('form-control') }}
+                            {{ html()->select('payment_description', $payment_methods)->class('form-select') }}
                         </div>
                     </div>
 
                     <div class="row">
                         <div class="col-lg-5">
                             {{ html()->label('Donation description', 'donation_description') }}
-                            {{ html()->select('donation_description', $descriptions)->class('form-control') }}
+                            {{ html()->select('donation_description', $descriptions)->class('form-select') }}
                         </div>
                     </div>
 

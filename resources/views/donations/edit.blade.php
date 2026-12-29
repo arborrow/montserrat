@@ -10,18 +10,18 @@
         {{ html()->form('PUT', route('donation.update', [$donation->donation_id]))->open() }}
         {{ html()->hidden('donation_id', $donation->donation_id) }}
         {{ html()->hidden('donor_id', $donation->contact_id) }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Description', 'donation_description') }}
-                        {{ html()->select('donation_description', $descriptions, $donation->donation_description)->class('form-control') }}
+                        {{ html()->select('donation_description', $descriptions, $donation->donation_description)->class('form-select') }}
                     </div>
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Retreat', 'event_id') }}
                         @if (isset($defaults['event_id']))
-                            {{ html()->select('event_id', $retreats, $defaults['event_id'])->class('form-control') }}
+                            {{ html()->select('event_id', $retreats, $defaults['event_id'])->class('form-select') }}
                         @else
-                            {{ html()->select('event_id', $retreats, $donation->event_id)->class('form-control') }}
+                            {{ html()->select('event_id', $retreats, $donation->event_id)->class('form-select') }}
                         @endif
                     </div>
                     <div class="col-lg-3 col-md-4">
@@ -46,7 +46,7 @@
                 <div class="row">
                   <div class="col-lg-3 col-md-4">
                       {{ html()->label('Thank you letter', 'donation_thank_you') }}
-                      {{ html()->select('donation_thank_you', ['Y' => 'Yes', 'N' => 'No'], $donation->donation_thank_you_sent)->class('form-control') }}
+                      {{ html()->select('donation_thank_you', ['Y' => 'Yes', 'N' => 'No'], $donation->donation_thank_you_sent)->class('form-select') }}
                   </div>
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Start date', 'start_date') }}

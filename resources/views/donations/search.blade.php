@@ -1,7 +1,7 @@
 @extends('template')
 @section('content')
 
-<div class="jumbotron text-left">
+<div class="jumbotron text-start">
     <div class="panel panel-default">
 
         <div class='panel-heading'>
@@ -17,12 +17,12 @@
                 </h2>
             </div>
             <div class="panel-body">
-                <div class="form-group">
+                <div class="mb-3">
                     <h3 class="text-primary">Donation information</h3>
                     <div class="row">
                         <div class="col-lg-1">
                             {{ html()->label('Comp.', 'donation_date_operator') }}
-                            {{ html()->select('donation_date_operator', config('polanco.operators'), '=')->class('form-control') }}
+                            {{ html()->select('donation_date_operator', config('polanco.operators'), '=')->class('form-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('Date', 'donation_date') }}
@@ -30,17 +30,17 @@
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Description', 'donation_description') }}
-                            {{ html()->select('donation_description', $descriptions)->class('form-control') }}
+                            {{ html()->select('donation_description', $descriptions)->class('form-select') }}
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Retreat', 'event_id') }}
-                            {{ html()->select('event_id', $retreats)->class('form-control') }}
+                            {{ html()->select('event_id', $retreats)->class('form-select') }}
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-lg-1">
                             {{ html()->label('Comp.', 'donation_amount_operator') }}
-                            {{ html()->select('donation_amount_operator', config('polanco.operators'), '=')->class('form-control') }}
+                            {{ html()->select('donation_amount_operator', config('polanco.operators'), '=')->class('form-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('Amount', 'donation_amount') }}
@@ -58,7 +58,7 @@
                     <div class="row">
                       <div class="col-lg-1">
                           {{ html()->label('Comp.', 'start_date_operator') }}
-                          {{ html()->select('start_date_operator', config('polanco.operators'), '=')->class('form-control') }}
+                          {{ html()->select('start_date_operator', config('polanco.operators'), '=')->class('form-select') }}
                       </div>
                         <div class="col-lg-3">
                             {{ html()->label('Start date', 'start_date') }}
@@ -66,7 +66,7 @@
                         </div>
                         <div class="col-lg-1">
                             {{ html()->label('Comp.', 'end_date_operator') }}
-                            {{ html()->select('end_date_operator', config('polanco.operators'), '=')->class('form-control') }}
+                            {{ html()->select('end_date_operator', config('polanco.operators'), '=')->class('form-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('End date', 'end_date') }}
@@ -80,7 +80,7 @@
                     <div class="row">
                         <div class="col-lg-1">
                             {{ html()->label('Comp.', 'donation_install_operator') }}
-                            {{ html()->select('donation_install_operator', config('polanco.operators'), '=')->class('form-control') }}
+                            {{ html()->select('donation_install_operator', config('polanco.operators'), '=')->class('form-select') }}
                         </div>
                         <div class="col-lg-3">
                             {{ html()->label('Installment', 'donation_install') }}
@@ -92,7 +92,7 @@
                         </div>
                         <div class="col-lg-4">
                             {{ html()->label('Thank you letter', 'donation_thank_you') }}
-                            {{ html()->select('donation_thank_you', ['' => 'N/A', 'Y' => 'Yes', 'N' => 'No'])->class('form-control') }}
+                            {{ html()->select('donation_thank_you', ['' => 'N/A', 'Y' => 'Yes', 'N' => 'No'])->class('form-select') }}
                         </div>
 
                     </div>

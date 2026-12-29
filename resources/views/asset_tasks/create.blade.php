@@ -7,11 +7,11 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('asset_task'))->acceptsFiles()->open() }}
-        <div class="form-group">
+        <div class="mb-3">
             <div class="row">
                 <div class="col-lg-3">
                     {{ html()->label('Asset', 'asset_id') }}
-                    {{ html()->select('asset_id', $assets)->class('form-control') }}
+                    {{ html()->select('asset_id', $assets)->class('form-select') }}
                 </div>
                 <div class="col-lg-3">
                     {{ html()->label('Task', 'title') }}
@@ -35,7 +35,7 @@
                 </div>
                 <div class="col-lg-3">
                     {{ html()->label('Frequency', 'frequency') }}
-                    {{ html()->select('frequency', $frequencies)->class('form-control') }}
+                    {{ html()->select('frequency', $frequencies)->class('form-select') }}
                 </div>
             </div>
             <div class="row">
@@ -61,7 +61,7 @@
             <div class="row">
                 <div class="col-lg-3">
                     {{ html()->label('Priority', 'priority_id') }}
-                    {{ html()->select('priority_id', $priorities, 3)->class('form-control') }}
+                    {{ html()->select('priority_id', $priorities, 3)->class('form-select') }}
                 </div>
             </div>
             <div class="row">
@@ -87,7 +87,7 @@
             <div class="row">
                 <div class="col-lg-3">
                     {{ html()->label('Vendor', 'vendor_id') }}
-                    {{ html()->select('vendor_id', $vendors)->class('form-control') }}
+                    {{ html()->select('vendor_id', $vendors)->class('form-select') }}
                 </div>
             </div>
             <div class="row">

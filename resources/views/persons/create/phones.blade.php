@@ -1,26 +1,26 @@
-<div class="form-group">
+<div class="mb-3">
     <div class="row">
         <div class="col-lg-3 col-md-4">
             {{ html()->label('Primary phone:', 'primary_phone_location_id') }}
-            {{ html()->select('primary_phone_location_id', $primary_phones, config('polanco.location_type.home') . ":Phone")->class('form-control') }}
+            {{ html()->select('primary_phone_location_id', $primary_phones, config('polanco.location_type.home') . ":Phone")->class('form-select') }}
         </div>
     </div>
-</div><div class="form-group">
+</div><div class="mb-3">
     <ul role="tablist" class="nav nav-tabs">
         <li class="nav-item" role="tab">
-                <a class="nav-link active" data-toggle="tab" role="tab" href="#phone_home">
+                <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#phone_home">
                 <i class="fa-solid fa-house"></i>
                 <label>Home</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-                <a class="nav-link" data-toggle="tab" role="tab" href="#phone_work">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#phone_work">
                 <i class="fa-solid fa-box-archive"></i>
                 <label>Work</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-                <a class="nav-link" data-toggle="tab" role="tab" href="#phone_other">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#phone_other">
                 <i class="fa-solid fa-gear"></i>
                 <label>Other</label>
             </a>
@@ -83,11 +83,11 @@
         </div>
     </div>
 </div>
-<div class="form-group form-check">
+<div class="form-check mb-3">
     {{ html()->checkbox('do_not_phone', 0, 1)->class('form-check-input')->id('do_not_phone') }}
     {{ html()->label('Do not call', 'do_not_phone')->class('form-check-label')->id('do_not_phone') }}
 </div>
-<div class="form-group form-check">
+<div class="form-check mb-3">
     {{ html()->checkbox('do_not_sms', 0, 1)->class('form-check-input')->id('do_not_sms') }}
     {{ html()->label('Do not text', 'do_not_sms')->class('form-check-label')->id('do_not_sms') }}
 </div>

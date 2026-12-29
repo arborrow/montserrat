@@ -7,7 +7,7 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('admin/squarespace/inventory/'))->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Name', 'name') }}
@@ -15,7 +15,7 @@
                     </div>
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Custom Form:', 'custom_form_id') }}
-                        {{ html()->select('custom_form_id', $custom_forms)->class('form-control') }}
+                        {{ html()->select('custom_form_id', $custom_forms)->class('form-select') }}
                     </div>
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Variant options:', 'variant_options') }}

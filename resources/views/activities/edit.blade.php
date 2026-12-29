@@ -2,7 +2,7 @@
 @section('content')
 
 
-<div class="jumbotron text-left">
+<div class="jumbotron text-start">
     <span><h2><strong>Edit Activity:</strong></h2></span>
 
     {{ html()->form('PUT', route('activity.update', [$activity->id]))->open() }}
@@ -10,7 +10,7 @@
 
         <span>
             <h2>Activity details</h2>
-                <div class="form-group">
+                <div class="mb-3">
                     <div class='row'>
                         {{ html()->label('Date of contact:', 'activity_date_time')->class('col-md-3') }}
                         {{ html()->text('activity_date_time', date('F j, Y g:i A', strtotime($activity->activity_date_time)))->class('col-md-3') }}
@@ -71,7 +71,7 @@
             </span>
 
 
-    <div class="form-group">
+    <div class="mb-3">
         {{ html()->input('image', 'btnSave')->class('btn btn-primary')->attribute('src', asset('images/save.png')) }}
     </div>
     {{ html()->form()->close() }}

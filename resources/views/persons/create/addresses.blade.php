@@ -1,27 +1,27 @@
-<div class="form-group">
+<div class="mb-3">
     <div class="row">
         <div class="col-lg-3 col-md-4">
             {{ html()->label('Primary address:', 'primary_address_location_id') }}
-            {{ html()->select('primary_address_location_id', $primary_address_locations, config('polanco.location_type.home'))->class('form-control') }}
+            {{ html()->select('primary_address_location_id', $primary_address_locations, config('polanco.location_type.home'))->class('form-select') }}
         </div>
     </div>
 </div>
-<div class="form-group">
+<div class="mb-3">
     <ul role="tablist" class="nav nav-tabs">
         <li class="nav-item" role="tab">
-                <a class="nav-link active" data-toggle="tab" role="tab" href="#address_home">
+                <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#address_home">
                 <i class="fa-solid fa-house"></i>
                 <label>Home</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-                <a class="nav-link" data-toggle="tab" role="tab" href="#address_work">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#address_work">
                 <i class="fa-solid fa-box-archive"></i>
                 <label>Work</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-                <a class="nav-link" data-toggle="tab" role="tab" href="#address_other">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#address_other">
                 <i class="fa-solid fa-gear"></i>
                 <label>Other</label>
             </a>
@@ -49,7 +49,7 @@
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label("State:", "address_home_state") }}
-                    {{ html()->select("address_home_state", $states, config('polanco.state_province_id_tx'))->class("form-control") }}
+                    {{ html()->select("address_home_state", $states, config('polanco.state_province_id_tx'))->class("form-select") }}
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label("Zip:", "address_home_zip") }}
@@ -57,7 +57,7 @@
                 </div>
                 <div class="col-lg-2 col-md-3">
                     {{ html()->label("Country:", "address_home_country") }}
-                    {{ html()->select("address_home_country", $countries, config('polanco.country_id_usa'))->class("form-control") }}
+                    {{ html()->select("address_home_country", $countries, config('polanco.country_id_usa'))->class("form-select") }}
                 </div>
             </div>
         </div>
@@ -83,7 +83,7 @@
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label("State:", "address_work_state") }}
-                    {{ html()->select("address_work_state", $states, 0)->class("form-control") }}
+                    {{ html()->select("address_work_state", $states, 0)->class("form-select") }}
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label("Zip:", "address_work_zip") }}
@@ -91,7 +91,7 @@
                 </div>
                 <div class="col-lg-2 col-md-3">
                     {{ html()->label("Country:", "address_work_country") }}
-                    {{ html()->select("address_work_country", $countries, config('polanco.country_id_usa'))->class("form-control") }}
+                    {{ html()->select("address_work_country", $countries, config('polanco.country_id_usa'))->class("form-select") }}
                 </div>
             </div>
         </div>
@@ -118,7 +118,7 @@
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label("State:", "address_other_state") }}
-                    {{ html()->select("address_other_state", $states, 0)->class("form-control") }}
+                    {{ html()->select("address_other_state", $states, 0)->class("form-select") }}
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label("Zip:", "address_other_zip") }}
@@ -126,7 +126,7 @@
                 </div>
                 <div class="col-lg-2 col-md-3">
                     {{ html()->label("Country:", "address_other_country") }}
-                    {{ html()->select("address_other_country", $countries, config('polanco.country_id_usa'))->class("form-control") }}
+                    {{ html()->select("address_other_country", $countries, config('polanco.country_id_usa'))->class("form-select") }}
                 </div>
             </div>
 
@@ -134,7 +134,7 @@
     </div>
 </div>
 
-<div class="form-group form-check">
+<div class="form-check mb-3">
     <div class="row">
         <div class="col-lg-3 col-md-4">
             {{ html()->checkbox("do_not_mail", 0, 1)->class("form-check-input")->id("do_not_mail") }}

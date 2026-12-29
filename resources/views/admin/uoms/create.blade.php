@@ -7,7 +7,7 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('admin/uom'))->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Unit name', 'unit_name') }}
@@ -15,7 +15,7 @@
                     </div>
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Type', 'type') }}
-                        {{ html()->select('type', $uom_types)->class('form-control') }}
+                        {{ html()->select('type', $uom_types)->class('form-select') }}
                     </div>
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Unit symbol', 'unit_symbol') }}

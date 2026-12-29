@@ -2,7 +2,7 @@
 @section('content')
 
 <section class="section-padding">
-    <div class="jumbotron text-left">
+    <div class="jumbotron text-start">
         <div class="panel panel-default">
             <div class="panel-heading">
                 <span><h2>Relationship Type Details</h2></span>

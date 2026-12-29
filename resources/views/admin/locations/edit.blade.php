@@ -14,7 +14,7 @@
                 {{ html()->hidden('id', $location->id) }}
                     <div class="row">
                         <div class="col-lg-12">
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <div class="row">
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Name', 'name') }}
@@ -26,7 +26,7 @@
                                     </div>
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Type', 'type') }}
-                                        {{ html()->select('type', $location_types, $location->type)->class('form-control') }}
+                                        {{ html()->select('type', $location_types, $location->type)->class('form-select') }}
                                     </div>
                                 </div>
 
@@ -53,11 +53,11 @@
                                     </div>
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Room', 'room_id') }}
-                                        {{ html()->select('room_id', $rooms, $location->room_id)->class('form-control') }}
+                                        {{ html()->select('room_id', $rooms, $location->room_id)->class('form-select') }}
                                     </div>
                                     <div class="col-lg-3 col-md-4">
                                         {{ html()->label('Parent', 'parent_id') }}
-                                        {{ html()->select('parent_id', $parents, $location->parent_id)->class('form-control') }}
+                                        {{ html()->select('parent_id', $parents, $location->parent_id)->class('form-select') }}
                                     </div>
                                 </div>
                                 <div class="row">

@@ -16,7 +16,7 @@
         <div class="row">
             <div class="col-lg-12">
                 <h2>Basic Information</h2>
-                <div class="form-group">
+                <div class="mb-3">
                     <div class="row">
                         <div class="col-lg-12 col-lg-4">
                             {{ html()->label('Name', 'organization_name') }}
@@ -35,7 +35,7 @@
             </div>
             <div class="col-lg-12">
                 <h2>Address</h2>
-                <div class="form-group">
+                <div class="mb-3">
                     <div class="row">
                         <div class="col-lg-12 col-lg-4">
                             {{ html()->label('Address', 'street_address') }}
@@ -51,7 +51,7 @@
                         </div>
                         <div class="col-lg-12 col-lg-4">
                             {{ html()->label('State', 'state_province_id') }}
-                            {{ html()->select('state_province_id', $states, $vendor->address_primary_state_id)->class('form-control') }}
+                            {{ html()->select('state_province_id', $states, $vendor->address_primary_state_id)->class('form-select') }}
                         </div>
                         <div class="col-lg-12 col-lg-4">
                             {{ html()->label('Zip', 'postal_code') }}
@@ -59,7 +59,7 @@
                         </div>
                         <div class="col-lg-12 col-lg-4">
                             {{ html()->label('Country', 'country_id') }}
-                            {{ html()->select('country_id', $countries, $vendor->address_primary_country_id)->class('form-control') }}
+                            {{ html()->select('country_id', $countries, $vendor->address_primary_country_id)->class('form-select') }}
                         </div>
 
                     </div>
@@ -67,7 +67,7 @@
             </div>
             <div class="col-lg-12">
                 <h2>Contact Information</h2>
-                <div class="form-group">
+                <div class="mb-3">
                     <div class="row">
                         <div class="col-lg-12 col-lg-4">
                             {{ html()->label('Phone', 'phone_main_phone') }}
@@ -100,7 +100,7 @@
             </div>
             <div class="col-lg-12">
                 <h2>Other</h2>
-                <div class="form-group">
+                <div class="mb-3">
                     <div class="row">
                         <div class="col-lg-12 col-lg-4">
                             {{ html()->label('Notes', 'note_vendor') }}

@@ -1,43 +1,43 @@
-<div class="form-group">
+<div class="mb-3">
     <ul role="tablist" class="nav nav-tabs">
         <li class="nav-item" role="tab">
-            <a class="nav-link active" data-toggle="tab" role="tab" href="#url_main">
+            <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#url_main">
                 <i class="fa-solid fa-house"></i>
                 <label>Personal (main)</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-            <a class="nav-link" data-toggle="tab" role="tab" href="#url_work">
+            <a class="nav-link" data-bs-toggle="tab" role="tab" href="#url_work">
                 <i class="fa-solid fa-box-archive"></i>
                 <label>Work</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-            <a class="nav-link" data-toggle="tab" role="tab" href="#url_facebook">
+            <a class="nav-link" data-bs-toggle="tab" role="tab" href="#url_facebook">
                 <i class="fa-brands fa-facebook"></i>
                 <label>Facebook</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-            <a class="nav-link" data-toggle="tab" role="tab" href="#url_google">
+            <a class="nav-link" data-bs-toggle="tab" role="tab" href="#url_google">
                 <i class="fa-brands fa-square-google-plus"></i>
                 <label>Google+</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-            <a class="nav-link" data-toggle="tab" role="tab" href="#url_instagram">
+            <a class="nav-link" data-bs-toggle="tab" role="tab" href="#url_instagram">
                 <i class="fa-brands fa-instagram"></i>
                 <label>Instagram</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-            <a class="nav-link" data-toggle="tab" role="tab" href="#url_linkedin">
+            <a class="nav-link" data-bs-toggle="tab" role="tab" href="#url_linkedin">
                 <i class="fa-brands fa-linkedin"></i>
                 <label>LinkedIn</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-            <a class="nav-link" data-toggle="tab" role="tab" href="#url_twitter">
+            <a class="nav-link" data-bs-toggle="tab" role="tab" href="#url_twitter">
                 <i class="fa-brands fa-square-twitter"></i>
                 <label>Twitter</label>
             </a>

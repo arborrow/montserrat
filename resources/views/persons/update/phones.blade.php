@@ -1,21 +1,21 @@
-<div class="form-group">
+<div class="mb-3">
     <div class="row">
         <div class="col-lg-3 col-md-4">
             {{ html()->label('Primary phone:', 'primary_phone_location_id') }}
             @if ($person->primary_phone_location_type_id == 0)
-                {{ html()->select('primary_phone_location_id', $primary_phones, config('polanco.location_type.home') . ":Phone")->class('form-control') }}
+                {{ html()->select('primary_phone_location_id', $primary_phones, config('polanco.location_type.home') . ":Phone")->class('form-select') }}
             @else
-                {{ html()->select('primary_phone_location_id', $primary_phones, $person->primary_phone_location_type_id . ":" . $person->primary_phone_type)->class('form-control') }}
+                {{ html()->select('primary_phone_location_id', $primary_phones, $person->primary_phone_location_type_id . ":" . $person->primary_phone_type)->class('form-select') }}
             @endIf
         </div>
     </div>
-</div><div class="form-group">
+</div><div class="mb-3">
     <ul role="tablist" class="nav nav-tabs">
         <li class="nav-item" role="tab">
             @if ($person->primary_phone_location_type_id == config('polanco.location_type.home') || $person->primary_phone_location_type_id == 0)
-                <a class="nav-link active" data-toggle="tab" role="tab" href="#phone_home">
+                <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#phone_home">
             @else
-                <a class="nav-link" data-toggle="tab" role="tab" href="#phone_home">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#phone_home">
             @endIf
                 <i class="fa-solid fa-house"></i>
                 <label>Home</label>
@@ -23,9 +23,9 @@
         </li>
         <li class="nav-item" role="tab">
             @if ($person->primary_phone_location_type_id == config('polanco.location_type.work'))
-                <a class="nav-link active" data-toggle="tab" role="tab" href="#phone_work">
+                <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#phone_work">
             @else
-                <a class="nav-link" data-toggle="tab" role="tab" href="#phone_work">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#phone_work">
             @endIf
                 <i class="fa-solid fa-box-archive"></i>
                 <label>Work</label>
@@ -33,9 +33,9 @@
         </li>
         <li class="nav-item" role="tab">
             @if ($person->primary_phone_location_type_id == config('polanco.location_type.other'))
-                <a class="nav-link active" data-toggle="tab" role="tab" href="#phone_other">
+                <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#phone_other">
             @else
-                <a class="nav-link" data-toggle="tab" role="tab" href="#phone_other">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#phone_other">
             @endIf
                 <i class="fa-solid fa-gear"></i>
                 <label>Other</label>
@@ -111,11 +111,11 @@
         </div>
     </div>
 </div>
-<div class="form-group form-check">
+<div class="form-check mb-3">
     {{ html()->checkbox('do_not_phone', $person->do_not_phone, 1)->class('form-check-input')->id('do_not_phone') }}
     {{ html()->label('Do not call', 'do_not_phone')->class('form-check-label')->id('do_not_phone') }}
 </div>
-<div class="form-group form-check">
+<div class="form-check mb-3">
     {{ html()->checkbox('do_not_sms', $person->do_not_sms, 1)->class('form-check-input')->id('do_not_sms') }}
     {{ html()->label('Do not text', 'do_not_sms')->class('form-check-label')->id('do_not_sms') }}
 </div>

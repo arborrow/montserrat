@@ -14,23 +14,23 @@
         @endCan
     </div>
     <div class="col-lg-12">
-        <span class="font-weight-bold">Type: </span> {{$uom->type}}<br />
-        <span class="font-weight-bold">Unit name: </span> {{$uom->unit_name}}<br />
-        <span class="font-weight-bold">Unit symbol: </span> {{$uom->unit_symbol}}<br />
-        <span class="font-weight-bold">Description: </span> {{$uom->description}}<br />
-        <span class="font-weight-bold">Active: </span>{{$uom->is_active ? 'Yes':'No'}}
+        <span class="fw-bold">Type: </span> {{$uom->type}}<br />
+        <span class="fw-bold">Unit name: </span> {{$uom->unit_name}}<br />
+        <span class="fw-bold">Unit symbol: </span> {{$uom->unit_symbol}}<br />
+        <span class="fw-bold">Description: </span> {{$uom->description}}<br />
+        <span class="fw-bold">Active: </span>{{$uom->is_active ? 'Yes':'No'}}
 
     </div>
     <br />
 
     <div class="col-lg-12 mt-3">
         <div class="row">
-            <div class="col-lg-6 text-right">
+            <div class="col-lg-6 text-end">
                 @can('update-uom')
                     <a href="{{ action([\App\Http\Controllers\UomController::class, 'edit'], $uom->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
-            <div class="col-lg-6 text-left">
+            <div class="col-lg-6 text-start">
                 @can('delete-uom')
                     {{ html()->form('DELETE', route('uom.destroy', [$uom->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                     {{ html()->input('image', 'btnDelete')->class('btn btn-danger')->attribute('title', 'Delete')->attribute('src', asset('images/delete.png')) }}

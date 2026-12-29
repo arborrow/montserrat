@@ -1,7 +1,7 @@
 @extends('template')
 @section('content')
     <section class="section-padding">
-        <div class="jumbotron text-left">
+        <div class="jumbotron text-start">
             <div class="panel panel-default">
                 <div class="panel-heading">
                     <h1>
@@ -22,8 +22,8 @@
                             <th>Payout Date</th>
                             <th>Name</th>
                             <th>Description</th>
-                            <th class='text-right'>Total</th>
-                            <th class='text-right'>Fees</th>
+                            <th class='text-end'>Total</th>
+                            <th class='text-end'>Fees</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -35,8 +35,8 @@
                             </td>
                             <td>{{ $unprocessed_balance_transaction->name }}</td>
                             <td>{{ $unprocessed_balance_transaction->description }}</td>
-                            <td class='text-right'>${{ number_format($unprocessed_balance_transaction->total_amount,2) }}</td>
-                            <td class='text-right'>${{ number_format($unprocessed_balance_transaction->fee_amount,2) }}</td>
+                            <td class='text-end'>${{ number_format($unprocessed_balance_transaction->total_amount,2) }}</td>
+                            <td class='text-end'>${{ number_format($unprocessed_balance_transaction->fee_amount,2) }}</td>
                         </tr>
                         @endforeach
 
@@ -55,9 +55,9 @@
                             <th>Payout Date</th>
                             <th>Name</th>
                             <th>Description</th>
-                            <th class='text-right'>Total</th>
-                            <th class='text-right'>Fees</th>
-                            <th class='text-right'>Payment ID</th>
+                            <th class='text-end'>Total</th>
+                            <th class='text-end'>Fees</th>
+                            <th class='text-end'>Payment ID</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -69,8 +69,8 @@
                             </td>
                             <td>{{ $processed_balance_transaction->name }}</td>
                             <td>{{ $processed_balance_transaction->description }}</td>
-                            <td class='text-right'>${{ number_format($processed_balance_transaction->total_amount,2) }}</td>
-                            <td class='text-right'>${{ number_format($processed_balance_transaction->fee_amount,2) }}</td>
+                            <td class='text-end'>${{ number_format($processed_balance_transaction->total_amount,2) }}</td>
+                            <td class='text-end'>${{ number_format($processed_balance_transaction->fee_amount,2) }}</td>
                             <td>
                                 <a href="{{ URL('payments/' . $processed_balance_transaction->payment_id) }} ">
                                     {{ $processed_balance_transaction->payment_id }}

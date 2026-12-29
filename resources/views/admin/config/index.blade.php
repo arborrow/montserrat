@@ -2,7 +2,7 @@
 @section('content')
 
 <section class="section-padding">
-    <div class="jumbotron text-left">
+    <div class="jumbotron text-start">
         <div class="panel panel-default">
             <div class="panel-heading">
                 <h2>Configuration settings index</h2>
@@ -11,7 +11,7 @@
                 <p>
                   Polanco configuration settings
                 </p>
-                <select class="custom-select col-3" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
+                <select class="form-select col-3" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
                     <option value="">Select configuration report ...</option>
                     <option value="{{url('admin/config/application')}}">App settings</option>
                     <option value="{{url('admin/health')}}">Database health</option>

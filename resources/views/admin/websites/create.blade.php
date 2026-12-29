@@ -7,7 +7,7 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('admin/website'))->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('URL', 'url') }}
@@ -15,7 +15,7 @@
                     </div>
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Type', 'website_type') }}
-                        {{ html()->select('website_type', config('polanco.website_types'))->class('form-control') }}
+                        {{ html()->select('website_type', config('polanco.website_types'))->class('form-select') }}
                     </div>
                 </div>
                 <div class="row">

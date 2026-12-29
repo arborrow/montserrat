@@ -14,15 +14,15 @@
         @endCan
     </div>
     <div class="col-lg-12">
-        <span class="font-weight-bold">Label: </span> {{$department->label}}<br />
-        <span class="font-weight-bold">Description: </span> {{$department->description}}<br />
-        <span class="font-weight-bold">Notes: </span> {{$department->notes}}<br />
+        <span class="fw-bold">Label: </span> {{$department->label}}<br />
+        <span class="fw-bold">Description: </span> {{$department->description}}<br />
+        <span class="fw-bold">Notes: </span> {{$department->notes}}<br />
         @if (! empty($department->parent_id))
-            <span class="font-weight-bold">Parent: </span> <a href = "{{URL('admin/department/'.$department->parent_id)}}">{{$department->parent_name}}</a><br />
+            <span class="fw-bold">Parent: </span> <a href = "{{URL('admin/department/'.$department->parent_id)}}">{{$department->parent_name}}</a><br />
         @else
-            <span class="font-weight-bold">Parent: </span> Unspecified<br />
+            <span class="fw-bold">Parent: </span> Unspecified<br />
         @endIf
-        <span class="font-weight-bold">Active: </span>{{$department->is_active ? 'Yes':'No'}}
+        <span class="fw-bold">Active: </span>{{$department->is_active ? 'Yes':'No'}}
     </div>
 
 
@@ -61,12 +61,12 @@
 
     <div class="col-lg-12 mt-3">
         <div class="row">
-            <div class="col-lg-6 text-right">
+            <div class="col-lg-6 text-end">
                 @can('update-department')
                     <a href="{{ action([\App\Http\Controllers\DepartmentController::class, 'edit'], $department->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
-            <div class="col-lg-6 text-left">
+            <div class="col-lg-6 text-start">
                 @can('delete-department')
                     {{ html()->form('DELETE', route('department.destroy', [$department->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                     {{ html()->input('image', 'btnDelete')->class('btn btn-danger')->attribute('title', 'Delete')->attribute('src', asset('images/delete.png')) }}

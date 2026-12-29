@@ -111,7 +111,7 @@
             </div>
 
             @can('create-relationship')
-            <div class = "border card border-secondary form-group">
+            <div class = "border card border-secondary mb-3">
             {{ html()->form('POST', route('relationship_type.addme', ))->open() }}
                 <div class = "card-title p-2 m-1 h4">
                     Create a New Relationship
@@ -119,12 +119,12 @@
                 <div class="card-body p-2 m-1">
                     <div class="row">
                         <div class="col-lg-4">
-                            {{ html()->label('Relationship: ', 'relationship_type_name')->class('font-weight-bold') }}
-                            {{ html()->select('relationship_type_name', $relationship_filter_types)->class('form-control') }}
+                            {{ html()->label('Relationship: ', 'relationship_type_name')->class('fw-bold') }}
+                            {{ html()->select('relationship_type_name', $relationship_filter_types)->class('form-select') }}
                             {{ html()->hidden('contact_id', $vendor->id) }}
                         </div>
                         <div class="col-lg-4">
-                            {{ html()->label('Alternate name: ', 'relationship_filter_alternate_name')->class('font-weight-bold') }}
+                            {{ html()->label('Alternate name: ', 'relationship_filter_alternate_name')->class('fw-bold') }}
                             {{ html()->text('relationship_filter_alternate_name')->class('form-control')->required() }}
                         </div>
                         <div class="col-lg-4">
@@ -269,12 +269,12 @@
             @endcan
         </div>
         <div class="row">
-            <div class="col-lg-6 text-right">
+            <div class="col-lg-6 text-end">
                 @can('update-contact')
                     <a href="{{ action([\App\Http\Controllers\VendorController::class, 'edit'], $vendor->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
-            <div class="col-lg-6 text-left">
+            <div class="col-lg-6 text-start">
                 @can('delete-contact')
                     {{ html()->form('DELETE', route('vendor.destroy', [$vendor->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                     {{ html()->input('image', 'btnDelete')->class('btn btn-danger')->attribute('title', 'Delete')->attribute('src', asset('images/delete.png')) }}

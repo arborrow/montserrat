@@ -1,38 +1,23 @@
-
-
 // Body
 $body-bg: #f5f8fa;
-
-// Borders
-$laravel-border-color: darken($body-bg, 10%);
-$list-group-border: $laravel-border-color;
-$navbar-default-border: $laravel-border-color;
-$panel-default-border: $laravel-border-color;
-$panel-inner-border: $laravel-border-color;
-
-// Brands
-$brand-primary: #3097D1;
-$brand-info: #8eb4cb;
-$brand-success: #2ab27b;
-$brand-warning: #cbb956;
-$brand-danger: #bf5329;
+$body-color: #636b6f;
 
 // Typography
 $font-family-sans-serif: 'Didact Gothic', sans-serif;
 $font-size-base: 1rem;
 $line-height-base: 1.6;
-$text-color: #636b6f;
 
-// Navbar
-$navbar-default-bg: #fff;
+// Brand colors
+$primary: #3097d1;
+$info: #8eb4cb;
+$success: #2ab27b;
+$warning: #cbb956;
+$danger: #bf5329;
 
-// Buttons
-$btn-default-color: $text-color;
+// Borders
+$border-color: #dce2e5;
 
-// Inputs
-$input-border: lighten($text-color, 40%);
-$input-border-focus: lighten($brand-primary, 25%);
-$input-color-placeholder: lighten($text-color, 30%);
-
-// Panels
-$panel-default-heading-bg: #fff;
+// Forms
+$input-border-color: #c5cdd1;
+$input-focus-border-color: #8ec6e4;
+$input-placeholder-color: #a0a9ae;

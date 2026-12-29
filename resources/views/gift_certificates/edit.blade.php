@@ -8,7 +8,7 @@
         {{ html()->form('PUT', route('gift_certificate.update', [$gift_certificate->id]))->acceptsFiles()->open() }}
         {{ html()->hidden('id', $gift_certificate->id) }}
 
-        <div class="form-group">
+        <div class="mb-3">
             <div class="border  border-secondary m-2 p-2">
                 <h3 class="text-secondary">Info</h3>
                 <div class="row">

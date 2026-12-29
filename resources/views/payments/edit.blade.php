@@ -8,7 +8,7 @@
     <div class="col-lg-12">
         {{ html()->form('PUT', route('payment.update', [$payment->payment_id]))->open() }}
         {{ html()->hidden('donation_id', $payment->donation->donation_id) }}
-            <div class="form-group">
+            <div class="mb-3">
                 <h2>Payment Details</h2>
                 <div class="row">
                     <div class="col-lg-3 col-md-4">
@@ -21,7 +21,7 @@
                     </div>
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Payment method', 'payment_description') }}
-                        {{ html()->select('payment_description', $payment_methods, $payment->payment_description)->class('form-control') }}
+                        {{ html()->select('payment_description', $payment_methods, $payment->payment_description)->class('form-select') }}
                     </div>
                 </div>
                 <div class="row">
@@ -50,32 +50,32 @@
                 <div class="col-lg-12">
                     <div class="row">
                         <div class="col-lg-3 col-md-4">
-                            <span class="font-weight-bold">Date: </span>{{$payment->donation->donation_date->format('m/d/Y')}}
+                            <span class="fw-bold">Date: </span>{{$payment->donation->donation_date->format('m/d/Y')}}
                         </div>
                         <div class="col-lg-3 col-md-4">
-                            <span class="font-weight-bold">Description: </span>{{$payment->donation->donation_description}}
+                            <span class="fw-bold">Description: </span>{{$payment->donation->donation_description}}
                         </div>
                         <div class="col-lg-3 col-md-4">
-                            <span class="font-weight-bold">Pledged/Paid: </span>${{number_format($payment->donation->donation_amount,2)}} / ${{number_format($payment->donation->payments->sum('payment_amount'),2)}} ({{$payment->donation->percent_paid}}%)
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-lg-3 col-md-4">
-                            <span class="font-weight-bold">Terms: </span>{{$payment->donation->terms}}
-                        </div>
-                        <div class="col-lg-3 col-md-4">
-                            <span class="font-weight-bold">Notes: </span>{{$payment->donation->notes}}
-                        </div>
-                        <div class="col-lg-3 col-md-4">
-                            <span class="font-weight-bold">Start date: </span>{{$payment->donation->start_date}}
+                            <span class="fw-bold">Pledged/Paid: </span>${{number_format($payment->donation->donation_amount,2)}} / ${{number_format($payment->donation->payments->sum('payment_amount'),2)}} ({{$payment->donation->percent_paid}}%)
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-lg-3 col-md-4">
-                            <span class="font-weight-bold">End date: </span>{{$payment->donation->end_date}}
+                            <span class="fw-bold">Terms: </span>{{$payment->donation->terms}}
                         </div>
                         <div class="col-lg-3 col-md-4">
-                            <span class="font-weight-bold">Donation install: </span>{{$payment->donation->donation_install}}
+                            <span class="fw-bold">Notes: </span>{{$payment->donation->notes}}
+                        </div>
+                        <div class="col-lg-3 col-md-4">
+                            <span class="fw-bold">Start date: </span>{{$payment->donation->start_date}}
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-3 col-md-4">
+                            <span class="fw-bold">End date: </span>{{$payment->donation->end_date}}
+                        </div>
+                        <div class="col-lg-3 col-md-4">
+                            <span class="fw-bold">Donation install: </span>{{$payment->donation->donation_install}}
                         </div>
                     </div>
                 </div>

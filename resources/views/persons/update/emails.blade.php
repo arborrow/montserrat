@@ -1,22 +1,22 @@
-<div class="form-group">
+<div class="mb-3">
     <div class="row">
         <div class="col-lg-3 col-md-4">
             {{ html()->label('Primary email:', 'primary_email_location_id') }}
             @if ($person->primary_email_location_type_id == 0)
-                {{ html()->select('primary_email_location_id', $primary_email_locations, config('polanco.location_type.home'))->class('form-control') }}
+                {{ html()->select('primary_email_location_id', $primary_email_locations, config('polanco.location_type.home'))->class('form-select') }}
             @else
-                {{ html()->select('primary_email_location_id', $primary_email_locations, $person->primary_email_location_type_id)->class('form-control') }}
+                {{ html()->select('primary_email_location_id', $primary_email_locations, $person->primary_email_location_type_id)->class('form-select') }}
             @endIf
         </div>
     </div>
 </div>
-<div class="form-group">
+<div class="mb-3">
     <ul role="tablist" class="nav nav-tabs">
         <li class="nav-item" role="tab">
             @if (($person->primary_email_location_type_id == config('polanco.location_type.home')) || ($person->primary_email_location_type_id == 0))
-                <a class="nav-link active" data-toggle="tab" role="tab" href="#email_home">
+                <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#email_home">
             @else
-                <a class="nav-link" data-toggle="tab" role="tab" href="#email_home">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#email_home">
             @endIf
                 <i class="fa-solid fa-house"></i>
                 <label>Home</label>
@@ -24,9 +24,9 @@
         </li>
         <li class="nav-item" role="tab">
             @if ($person->primary_email_location_type_id == config('polanco.location_type.work'))
-                <a class="nav-link active" data-toggle="tab" role="tab" href="#email_work">
+                <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#email_work">
             @else
-                <a class="nav-link" data-toggle="tab" role="tab" href="#email_work">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#email_work">
             @endIf
                 <i class="fa-solid fa-box-archive"></i>
                 <label>Work</label>
@@ -34,9 +34,9 @@
         </li>
         <li class="nav-item" role="tab">
             @if ($person->primary_email_location_type_id == config('polanco.location_type.other'))
-                <a class="nav-link active" data-toggle="tab" role="tab" href="#email_other">
+                <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#email_other">
             @else
-                <a class="nav-link" data-toggle="tab" role="tab" href="#email_other">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#email_other">
             @endIf
                 <i class="fa-solid fa-gear"></i>
                 <label>Other</label>
@@ -85,7 +85,7 @@
         </div>
     </div>
 </div>
-<div class="form-group form-check">
+<div class="form-check mb-3">
     {{ html()->checkbox('do_not_email', $person->do_not_email, 1)->class('form-check-input')->id('do_not_email') }}
     {{ html()->label('Do not email', 'do_not_email')->class('form-check-label')->id('do_not_email') }}
 </div>

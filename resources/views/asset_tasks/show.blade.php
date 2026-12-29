@@ -128,12 +128,12 @@
 
     <div class="col-lg-12 mt-3">
         <div class="row">
-            <div class="col-lg-6 text-right">
+            <div class="col-lg-6 text-end">
                 @can('update-asset-task')
                   <a href="{{ action([\App\Http\Controllers\AssetTaskController::class, 'edit'], $asset_task->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
-            <div class="col-lg-6 text-left">
+            <div class="col-lg-6 text-start">
                 @can('delete-asset-task')
                 {{ html()->form('DELETE', route('asset_task.destroy', [$asset_task->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                 {{ html()->input('image', 'btnDelete')->class('btn btn-danger')->attribute('title', 'Delete')->attribute('src', asset('images/delete.png')) }}

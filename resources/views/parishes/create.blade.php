@@ -6,15 +6,15 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('parish'))->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-4">
                         {{ html()->label('Diocese:', 'diocese_id') }}
-                        {{ html()->select('diocese_id', $dioceses, 0)->class('form-control') }}
+                        {{ html()->select('diocese_id', $dioceses, 0)->class('form-select') }}
                     </div>
                     <div class="col-lg-4">
                         {{ html()->label('Pastor:', 'pastor_id') }}
-                        {{ html()->select('pastor_id', $pastors, 0)->class('form-control') }}
+                        {{ html()->select('pastor_id', $pastors, 0)->class('form-select') }}
                     </div>
                 </div>
                 <div class="row">
@@ -38,7 +38,7 @@
                     </div>
                     <div class="col-lg-4">
                         {{ html()->label('State:', 'state_province_id') }}
-                        {{ html()->select('state_province_id', $states, $defaults['state_province_id'])->class('form-control') }}
+                        {{ html()->select('state_province_id', $states, $defaults['state_province_id'])->class('form-select') }}
                     </div>
                     <div class="col-lg-4">
                         {{ html()->label('Zip:', 'postal_code') }}
@@ -48,7 +48,7 @@
                 <div class="row">
                     <div class="col-lg-4">
                         {{ html()->label('Country:', 'country_id') }}
-                        {{ html()->select('country_id', $countries, $defaults['country_id'])->class('form-control') }}
+                        {{ html()->select('country_id', $countries, $defaults['country_id'])->class('form-select') }}
                     </div>
                 </div>
                 <div class="row">

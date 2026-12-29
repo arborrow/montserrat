@@ -19,7 +19,7 @@
         </h1>
         <div class="row">
             <div class="col-lg-3 col-md-4">
-                <select class="custom-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
+                <select class="form-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
                     <option value="">Filter by donation description ...</option>
                     <option value="{{url('donation')}}">All donations</option>
                     @foreach($donation_descriptions as $donation_description)

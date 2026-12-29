@@ -7,15 +7,15 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('registration/add_group'))->open() }}
-        <div class="form-group">
+        <div class="mb-3">
             <div class="row">
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Retreat:', 'event_id') }}
-                    {{ html()->select('event_id', $retreats, $defaults['retreat_id'])->class('form-control') }}
+                    {{ html()->select('event_id', $retreats, $defaults['retreat_id'])->class('form-select') }}
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Group:', 'group_id') }}
-                    {{ html()->select('group_id', $groups, $defaults['group_id'])->class('form-control') }}
+                    {{ html()->select('group_id', $groups, $defaults['group_id'])->class('form-select') }}
                 </div>
             </div>
             <div class="row">
@@ -25,11 +25,11 @@
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Registration from:', 'source') }}
-                    {{ html()->select('source', $defaults['registration_source'], 'N/A')->class('form-control') }}
+                    {{ html()->select('source', $defaults['registration_source'], 'N/A')->class('form-select') }}
                 </div>
                 <div class="col-lg-3 col-md-4">
                     {{ html()->label('Status:', 'status_id') }}
-                    {{ html()->select('status_id', $defaults['participant_status_type'])->class('form-control') }}
+                    {{ html()->select('status_id', $defaults['participant_status_type'])->class('form-select') }}
                 </div>
             </div>
             <div class="row">

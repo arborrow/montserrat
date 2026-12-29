@@ -20,7 +20,7 @@
             @if ($dioceses->isEmpty())
                 <div class="row">
                     <div class="col-lg-3 col-md-4">
-                        <select class="custom-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
+                        <select class="form-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
                             <option value="">Filter by Diocese ...</option>
                             <option value="{{url('parish')}}">All Dioceses</option>
                         </select>
@@ -29,7 +29,7 @@
             @else
                 <div class="row">
                     <div class="col-lg-3 col-md-4">
-                        <select class="custom-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
+                        <select class="form-select" onchange="this.options[this.selectedIndex].value && (window.location = this.options[this.selectedIndex].value);">
                             <option value="">Filter by Diocese ...</option>
                             <option value="{{url('parish')}}">All Dioceses</option>
                             @foreach($dioceses as $d)

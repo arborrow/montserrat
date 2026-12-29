@@ -29,34 +29,34 @@
         @endIf
     </div>
     <div class="col-lg-4 col-md-6">
-        <span class="font-weight-bold">Date: </span>{{$donation->donation_date->format('m/d/Y')}}
-        <br><span class="font-weight-bold">Description: </span>{{$donation->donation_description}}
+        <span class="fw-bold">Date: </span>{{$donation->donation_date->format('m/d/Y')}}
+        <br><span class="fw-bold">Description: </span>{{$donation->donation_description}}
         <br>
             @if (number_format($donation->donation_amount - $donation->payments->sum('payment_amount'),2,'.','') >= 0.01)
-              <span class="font-weight-bold alert alert-warning alert-important" style="padding:0px;">
+              <span class="fw-bold alert alert-warning alert-important" style="padding:0px;">
             @endIf
             @if (number_format($donation->donation_amount - $donation->payments->sum('payment_amount'),2,'.','') <= -0.01)
-              <span class="font-weight-bold alert alert-danger alert-important" style="padding:0px;">
+              <span class="fw-bold alert alert-danger alert-important" style="padding:0px;">
             @endIf
             @if (number_format(($donation->donation_amount - $donation->payments->sum('payment_amount')),2,'.','') == 0.00)
-              <span class="font-weight-bold">
+              <span class="fw-bold">
             @endIf
           Paid/Pledged:  ${{number_format($donation->payments->sum('payment_amount'),2)}} / ${{number_format($donation->donation_amount,2)}}
           ({{$donation->percent_paid}}%)</span>
 
-        <br><span class="font-weight-bold">Primary contact: </span>{{$donation->Notes1}}
+        <br><span class="fw-bold">Primary contact: </span>{{$donation->Notes1}}
     </div>
     <div class="col-lg-4 col-md-6">
-        <span class="font-weight-bold">Event: </span>{!!$donation->retreat_link!!} ({{$donation->retreat_start_date}})
-        <br><span class="font-weight-bold">Notes: </span>{{$donation->Notes}}
-        <br><span class="font-weight-bold">Thank you sent: </span>{{$donation['Thank You']}}
+        <span class="fw-bold">Event: </span>{!!$donation->retreat_link!!} ({{$donation->retreat_start_date}})
+        <br><span class="fw-bold">Notes: </span>{{$donation->Notes}}
+        <br><span class="fw-bold">Thank you sent: </span>{{$donation['Thank You']}}
     </div>
     <div class="col-lg-4 col-md-6">
-      <span class="font-weight-bold">Start date: </span>{{$donation->start_date}}
-      <br><span class="font-weight-bold">End date: </span>{{$donation->end_date}}
-      <br><span class="font-weight-bold">Donation install: </span>{{$donation->donation_install}}
-      <br><span class="font-weight-bold">Terms: </span>{{$donation->terms}}
-      <br><span class="font-weight-bold">Stripe Invoice #: </span>{{$donation->stripe_invoice}}
+      <span class="fw-bold">Start date: </span>{{$donation->start_date}}
+      <br><span class="fw-bold">End date: </span>{{$donation->end_date}}
+      <br><span class="fw-bold">Donation install: </span>{{$donation->donation_install}}
+      <br><span class="fw-bold">Terms: </span>{{$donation->terms}}
+      <br><span class="fw-bold">Stripe Invoice #: </span>{{$donation->stripe_invoice}}
     </div>
     <div class="col-lg-12 mt-3">
         <table class="table table-bordered table-striped table-hover table-responsive-md">
@@ -94,12 +94,12 @@
     </div>
     <div class="col-lg-12">
         <div class="row">
-            <div class="col-lg-6 text-right">
+            <div class="col-lg-6 text-end">
                 @can('update-donation')
                     <a href="{{ action([\App\Http\Controllers\DonationController::class, 'edit'], $donation->donation_id) }}" class="m-1 btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
-            <div class="col-lg-6 text-left">
+            <div class="col-lg-6 text-start">
                 @can('delete-donation')
                     {{ html()->form('DELETE', route('donation.destroy', [$donation->donation_id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                     {{ html()->input('image', 'btnDelete')->class('m-1 btn btn-danger')->attribute('title', 'Delete')->attribute('src', asset('images/delete.png')) }}

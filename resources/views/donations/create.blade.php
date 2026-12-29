@@ -12,26 +12,26 @@
                     <h2>Basic Details</h2>
                 </div>
                 <div class="col-lg-12">
-                    <div class="form-group">
+                    <div class="mb-3">
                         <div class="row">
                             <div class="col-lg-3 col-md-6">
                                 {{ html()->label('Donor', 'donor_id') }}
                                 @if (isset($defaults['donor_id']))
-                                    {{ html()->select('donor_id', $donors, $defaults['donor_id'])->class('form-control') }}
+                                    {{ html()->select('donor_id', $donors, $defaults['donor_id'])->class('form-select') }}
                                 @else
-                                    {{ html()->select('donor_id', $donors)->class('form-control') }}
+                                    {{ html()->select('donor_id', $donors)->class('form-select') }}
                                 @endif
                             </div>
                             <div class="col-lg-4 col-md-6">
                                 {{ html()->label('Description', 'donation_description') }}
-                                {{ html()->select('donation_description', $descriptions, 'Retreat Offering')->class('form-control') }}
+                                {{ html()->select('donation_description', $descriptions, 'Retreat Offering')->class('form-select') }}
                             </div>
                             <div class="col-lg-3 col-md-6">
                                 {{ html()->label('Retreat', 'event_id') }}
                                 @if (isset($defaults['event_id']))
-                                    {{ html()->select('event_id', $retreats, $defaults['event_id'])->class('form-control') }}
+                                    {{ html()->select('event_id', $retreats, $defaults['event_id'])->class('form-select') }}
                                 @else
-                                    {{ html()->select('event_id', $retreats)->class('form-control') }}
+                                    {{ html()->select('event_id', $retreats)->class('form-select') }}
                                 @endif
                             </div>
                         </div>
@@ -54,7 +54,7 @@
                     <h2>Payment Details</h2>
                 </div>
                 <div class="col-lg-12">
-                    <div class="form-group">
+                    <div class="mb-3">
                         <div class="row">
                             <div class="col-lg-3 col-md-4">
                                 {{ html()->label('Date of payment', 'payment_date') }}
@@ -66,7 +66,7 @@
                             </div>
                             <div class="col-lg-3 col-md-4">
                                 {{ html()->label('Payment method', 'payment_description') }}
-                                {{ html()->select('payment_description', $payment_methods)->class('form-control') }}
+                                {{ html()->select('payment_description', $payment_methods)->class('form-select') }}
                             </div>
                             <div class="col-lg-3 col-md-4">
                                 {{ html()->label('Check/CC Number', 'payment_idnumber') }}
@@ -82,7 +82,7 @@
                     <h2>Other Details</h2>
                 </div>
                 <div class="col-lg-12">
-                    <div class="form-group">
+                    <div class="mb-3">
                         <div class="row">
                             <div class="col-lg-3 col-md-4">
                                 {{ html()->label('Primary contact for invoice', 'notes1') }}

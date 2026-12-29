@@ -17,19 +17,19 @@
 <div class="col-lg-12 m-2 p-2">
     <ul role="tablist" class="nav nav-tabs">
         <li class="nav-item" role="tab">
-            <a class="nav-link active" data-toggle="tab" role="tab" href="#active">
+            <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#active">
                 <i class="fa-solid fa-lock-open"></i>
                 <label>Active ({{$gift_certificates->count()}})</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-            <a class="nav-link" data-toggle="tab" role="tab" href="#applied">
+            <a class="nav-link" data-bs-toggle="tab" role="tab" href="#applied">
                 <i class="fa-solid fa-lock"></i>
                 <label>Applied ({{$applied_gift_certificates->count()}})</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-            <a class="nav-link" data-toggle="tab" role="tab" href="#expired">
+            <a class="nav-link" data-bs-toggle="tab" role="tab" href="#expired">
                 <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
                 <label>Expired ({{$expired_gift_certificates->count()}})</label>
             </a>
@@ -47,7 +47,7 @@
                 @else
                     <div class="col-lg-12 my-3 table-responsive-md">
                         <table class="table table-striped table-bordered table-hover">
-                            <caption class="text-secondary font-weight-bold">Active Gift Certificates</caption>
+                            <caption class="text-secondary fw-bold">Active Gift Certificates</caption>
                             <thead>
                                 <tr>
                                     <th scope="col">Certificate #</th>
@@ -86,7 +86,7 @@
             @else
                 <div class="col-lg-12 my-3 table-responsive-md">
                     <table class="table table-striped table-bordered table-hover">
-                        <caption class="text-secondary font-weight-bold">Applied Gift Certificates</caption>
+                        <caption class="text-secondary fw-bold">Applied Gift Certificates</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Certificate #</th>
@@ -126,7 +126,7 @@
             @else
                 <div class="col-lg-12 my-3 table-responsive-md">
                     <table class="table table-striped table-bordered table-hover">
-                    <caption class="text-secondary font-weight-bold">Expired Gift Certificates</caption>
+                    <caption class="text-secondary fw-bold">Expired Gift Certificates</caption>
                         <thead>
                             <tr>
                                 <th scope="col">Certificate #</th>

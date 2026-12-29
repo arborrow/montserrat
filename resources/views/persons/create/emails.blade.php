@@ -1,27 +1,27 @@
-<div class="form-group">
+<div class="mb-3">
     <div class="row">
         <div class="col-lg-3 col-md-4">
             {{ html()->label('Primary email:', 'primary_email_location_id') }}
-            {{ html()->select('primary_email_location_id', $primary_email_locations, config('polanco.location_type.home'))->class('form-control') }}
+            {{ html()->select('primary_email_location_id', $primary_email_locations, config('polanco.location_type.home'))->class('form-select') }}
         </div>
     </div>
 </div>
-<div class="form-group">
+<div class="mb-3">
     <ul role="tablist" class="nav nav-tabs">
         <li class="nav-item" role="tab">
-                <a class="nav-link active" data-toggle="tab" role="tab" href="#email_home">
+                <a class="nav-link active" data-bs-toggle="tab" role="tab" href="#email_home">
                 <i class="fa-solid fa-house"></i>
                 <label>Home</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-                <a class="nav-link" data-toggle="tab" role="tab" href="#email_work">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#email_work">
                 <i class="fa-solid fa-box-archive"></i>
                 <label>Work</label>
             </a>
         </li>
         <li class="nav-item" role="tab">
-                <a class="nav-link" data-toggle="tab" role="tab" href="#email_other">
+                <a class="nav-link" data-bs-toggle="tab" role="tab" href="#email_other">
                 <i class="fa-solid fa-gear"></i>
                 <label>Other</label>
             </a>
@@ -57,7 +57,7 @@
         </div>
     </div>
 </div>
-<div class="form-group form-check">
+<div class="form-check mb-3">
     {{ html()->checkbox('do_not_email', 0, 1)->class('form-check-input')->id('do_not_email') }}
     {{ html()->label('Do not email', 'do_not_email')->class('form-check-label')->id('do_not_email') }}
 </div>

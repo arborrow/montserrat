@@ -32,7 +32,7 @@
         <div class="col-lg-12">
             {{ html()->form('POST', url('admin/role/update_permissions', ))->open() }}
                 {{ html()->hidden('id', $role->id) }}
-                <div class="form-group">
+                <div class="mb-3">
                     <div class="row">
                         <div class="col-lg-8">
                             {{ html()->label($role->name . ' Permissions:', 'permissions') }}
@@ -50,7 +50,7 @@
         <div class="col-lg-12 mt-5">
             {{ html()->form('POST', url('admin/role/update_users'))->open() }}
             {{ html()->hidden('id', $role->id) }}
-                <div class="form-group">
+                <div class="mb-3">
                     <div class="row">
                         <div class="col-lg-8">
                             {{ html()->label('Users with ' . $role->name . ' role:', 'users') }}

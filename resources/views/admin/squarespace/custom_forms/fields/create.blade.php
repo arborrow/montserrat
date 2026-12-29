@@ -9,7 +9,7 @@
         {{ html()->form('POST', url('admin/squarespace/custom_form/' . $custom_form->id . '/store'))->open() }}
         {{ html()->hidden('id', $custom_form->id) }}
         {{ html()->hidden('form_id', $custom_form->id) }}
-            <div class="form-group">
+            <div class="mb-3">
                 <h2>Custom Form: {{ $custom_form->name }}</h2>
                 <div class="row">
                     <div class="col-lg-3 col-md-4">

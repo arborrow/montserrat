@@ -7,7 +7,7 @@
     </div>
 
     <div class="col-lg-12">
-        <a class="btn btn-light" data-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
+        <a class="btn btn-light" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
             Instructions
         </a>
     </div>
@@ -37,7 +37,7 @@
 
     <div class="col-lg-12">
         {{ html()->form('POST', url('gift_certificate'))->acceptsFiles()->open() }}
-        <div class="form-group">
+        <div class="mb-3">
             <div class="border  border-secondary m-2 p-2">
                 <h3 class="text-primary">Info</h3>
                 <div class="row">
@@ -72,7 +72,7 @@
                     <div class="col-lg-3">
                         @if (isset($purchasers))
                             {{ html()->label('Purchaser:', 'purchaser_id') }}
-                            {{ html()->select('purchaser_id', $purchasers)->class('form-control') }}
+                            {{ html()->select('purchaser_id', $purchasers)->class('form-select') }}
                             {{ html()->hidden('purchaser_name', str_replace(" (Add New Person)", "", $purchasers[0])) }}
                         @endif
                     </div>
@@ -81,7 +81,7 @@
                     <div class="col-lg-3">
                         @if (isset($recipients))
                             {{ html()->label('Recipient:', 'recipient_id') }}
-                            {{ html()->select('recipient_id', $recipients)->class('form-control') }}
+                            {{ html()->select('recipient_id', $recipients)->class('form-select') }}
                             {{ html()->hidden('recipient_name', str_replace(" (Add New Person)", "", $recipients[0])) }}
                         @endIf
                     </div>

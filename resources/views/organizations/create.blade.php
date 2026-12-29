@@ -7,11 +7,11 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('organization'))->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-12 col-lg-4">
                         {{ html()->label('Type', 'subcontact_type') }}
-                        {{ html()->select('subcontact_type', $subcontact_types, 0)->class('form-control') }}
+                        {{ html()->select('subcontact_type', $subcontact_types, 0)->class('form-select') }}
                     </div>
                     <div class="col-lg-12 col-lg-4">
                         {{ html()->label('Name', 'organization_name') }}
@@ -35,7 +35,7 @@
                 <div class="row">
                     <div class="col-lg-12 col-lg-4">
                         {{ html()->label('State', 'state_province_id') }}
-                        {{ html()->select('state_province_id', $states, $defaults['state_province_id'])->class('form-control') }}
+                        {{ html()->select('state_province_id', $states, $defaults['state_province_id'])->class('form-select') }}
                     </div>
                     <div class="col-lg-12 col-lg-4">
                         {{ html()->label('Zip', 'postal_code') }}

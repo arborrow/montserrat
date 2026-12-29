@@ -8,11 +8,11 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('admin/snippet/test'))->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-3">
                         {{ html()->label('Title', 'title') }}
-                        {{ html()->select('title', $titles, $title)->class('form-control') }}
+                        {{ html()->select('title', $titles, $title)->class('form-select') }}
                     </div>
                     <div class="col-lg-3">
                         {{ html()->label('Email', 'email') }}
@@ -20,7 +20,7 @@
                     </div>
                     <div class="col-lg-3">
                         {{ html()->label('Language', 'language') }}
-                        {{ html()->select('language', $languages, $language)->class('form-control') }}
+                        {{ html()->select('language', $languages, $language)->class('form-select') }}
                     </div>
                 </div>
             </div>

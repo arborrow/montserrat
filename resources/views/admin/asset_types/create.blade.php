@@ -7,7 +7,7 @@
     </div>
     <div class="col-lg-12">
         {{ html()->form('POST', url('admin/asset_type'))->open() }}
-            <div class="form-group">
+            <div class="mb-3">
                 <div class="row">
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Name', 'name') }}
@@ -27,7 +27,7 @@
                 <div class="row">
                     <div class="col-lg-3 col-md-4">
                         {{ html()->label('Parent asset type', 'parent_asset_type_id') }}
-                        {{ html()->select('parent_asset_type_id', $asset_types)->class('form-control') }}
+                        {{ html()->select('parent_asset_type_id', $asset_types)->class('form-select') }}
                     </div>
                 </div>
                 <div class="row">

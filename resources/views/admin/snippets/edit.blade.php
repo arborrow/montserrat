@@ -14,7 +14,7 @@
                 {{ html()->hidden('id', $snippet->id) }}
                     <div class="row">
                         <div class="col-lg-12">
-                            <div class="form-group">
+                            <div class="mb-3">
                                 <div class="row">
                                     <div class="col-lg-3">
                                         {{ html()->label('Title', 'title') }}
@@ -26,7 +26,7 @@
                                     </div>
                                     <div class="col-lg-3">
                                         {{ html()->label('Locale', 'locale') }}
-                                        {{ html()->select('locale', $locales, $snippet->locale)->class('form-control') }}
+                                        {{ html()->select('locale', $locales, $snippet->locale)->class('form-select') }}
                                     </div>
                                 </div>
                                 <div class="row">
