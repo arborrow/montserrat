@@ -13,11 +13,18 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
-use Intervention\Image\Facades\Image;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\Encoders\PngEncoder;
+use Intervention\Image\Encoders\JpegEncoder;
 
 #[Middleware('auth')]
 class AttachmentController extends Controller
 {
+    private function imageManager(): \Intervention\Image\Interfaces\ImageManagerInterface
+    {
+        return ImageManager::usingDriver(Driver::class);
+    }
     public function sanitize_filename($filename)
     {
         $sanitized = preg_replace('/[^a-zA-Z0-9\\-\\._]/', '', $filename);
@@ -30,50 +37,50 @@ class AttachmentController extends Controller
         switch ($type) {
             case 'attachment':
                 Gate::authorize('show-attachment');
-                $path = storage_path().'/app/private/'.$entity.'/'.$entity_id.'/attachments/'.$file_name;
+                $path = storage_path() . '/app/private/' . $entity . '/' . $entity_id . '/attachments/' . $file_name;
                 break;
             case 'avatar':
                 Gate::authorize('show-avatar');
                 $file_name = 'avatar.png';
-                $path = storage_path().'/app/private/'.$entity.'/'.$entity_id.'/'.$file_name;
+                $path = storage_path() . '/app/private/' . $entity . '/' . $entity_id . '/' . $file_name;
                 break;
             case 'event-attachment':
                 Gate::authorize('show-event-attachment');
-                $path = storage_path().'/app/private/'.$entity.'/'.$entity_id.'/attachments/'.$file_name;
+                $path = storage_path() . '/app/private/' . $entity . '/' . $entity_id . '/attachments/' . $file_name;
                 break;
             case 'schedule':
                 Gate::authorize('show-event-schedule');
                 $file_name = 'schedule.pdf';
-                $path = storage_path().'/app/private/'.$entity.'/'.$entity_id.'/'.$file_name;
+                $path = storage_path() . '/app/private/' . $entity . '/' . $entity_id . '/' . $file_name;
                 break;
             case 'contract':
                 Gate::authorize('show-event-attachment');
                 $file_name = 'contract.pdf';
-                $path = storage_path().'/app/private/'.$entity.'/'.$entity_id.'/'.$file_name;
+                $path = storage_path() . '/app/private/' . $entity . '/' . $entity_id . '/' . $file_name;
                 break;
             case 'evaluations':
                 Gate::authorize('show-event-evaluation');
                 $file_name = 'evaluations.pdf';
-                $path = storage_path().'/app/private/'.$entity.'/'.$entity_id.'/'.$file_name;
+                $path = storage_path() . '/app/private/' . $entity . '/' . $entity_id . '/' . $file_name;
                 break;
             case 'group_photo':
                 Gate::authorize('show-event-group-photo');
                 $file_name = 'group_photo.jpg';
-                $path = storage_path().'/app/private/'.$entity.'/'.$entity_id.'/'.$file_name;
+                $path = storage_path() . '/app/private/' . $entity . '/' . $entity_id . '/' . $file_name;
                 break;
             case 'asset_photo':
                 Gate::authorize('show-asset');
                 $file_name = 'asset_photo.jpg';
-                $path = storage_path().'/app/private/'.$entity.'/'.$entity_id.'/'.$file_name;
+                $path = storage_path() . '/app/private/' . $entity . '/' . $entity_id . '/' . $file_name;
                 break;
             case 'signature':
                 Gate::authorize('show-signature');
                 $file_name = 'signature.png';
-                $path = storage_path().'/app/private/'.$entity.'/'.$entity_id.'/'.$file_name;
+                $path = storage_path() . '/app/private/' . $entity . '/' . $entity_id . '/' . $file_name;
                 break;
             default:
                 Gate::authorize('show-attachment');
-                $path = storage_path().'/app/private/'.$entity.'/'.$entity_id.'/'.$file_name;
+                $path = storage_path() . '/app/private/' . $entity . '/' . $entity_id . '/' . $file_name;
                 break;
         }
         // dd($path);
@@ -133,7 +140,10 @@ class AttachmentController extends Controller
                 break;
             case 'avatar':
                 Gate::authorize('create-avatar');
-                $avatar = Image::make($file->getRealPath())->fit(150, 150)->orientate();
+                $avatar = $this->imageManager()
+                    ->decodePath($file->getRealPath())
+                    ->orient()
+                    ->cover(150, 150);
                 $attachment->file_type_id = config('polanco.file_type.contact_avatar');
                 $attachment->uri = 'avatar.png';
                 break;
@@ -152,193 +162,218 @@ class AttachmentController extends Controller
         // write file to filesystem (attachments seems to be missing attachments path - evaluate when implementing generic event attachments)
         switch ($type) {
             case 'avatar':
-                Storage::disk('local')->put($entity.'/'.$entity_id.'/'.'avatar.png', $avatar->stream('png'));
+                Storage::disk('local')->put($entity . '/' . $entity_id . '/' . 'avatar.png', (string) $avatar->encode(new PngEncoder()));
                 break;
             case 'signature':
-                Storage::disk('local')->put($entity.'/'.$entity_id.'/'.'signature.png', File::get($file));
+                Storage::disk('local')->put($entity . '/' . $entity_id . '/' . 'signature.png', File::get($file));
                 break;
             default:
-                Storage::disk('local')->put($entity.'/'.$entity_id.'/'.$attachment->uri, File::get($file));
+                Storage::disk('local')->put($entity . '/' . $entity_id . '/' . $attachment->uri, File::get($file));
                 break;
         }
     }
 
     public function update_attachment($file, $entity = 'event', $entity_id = 0, $type = null, $description = null)
     {
-        $path = $entity.'/'.$entity_id.'/';
+        $path = $entity . '/' . $entity_id . '/';
         // dd($file->extension());
 
         switch ($type) {
             case 'avatar':
-                Gate::authorize('create-avatar'); // if you can create it you can update it
+                Gate::authorize('create-avatar');
+
                 $file_type_id = config('polanco.file_type.contact_avatar');
                 $file_name = 'avatar.png';
-                $updated_file_name = 'avatar-updated-'.time().'.png';
-                $mime_type = $file->getClientMimeType();
-                $avatar = Image::make($file->getRealPath())->fit(150, 150)->orientate();
+                $updated_file_name = 'avatar-updated-' . time() . '.png';
+                $mime_type = 'image/png';
 
-                if (File::exists(storage_path().'/app/private/'.$path.$file_name)) {
-                    Storage::move($path.$file_name, $path.$updated_file_name);
-                    Storage::put($path.$file_name, $avatar->stream('png'));
-                } else {
-                    $avatar = Image::make($file->getRealPath())->fit(150, 150)->orientate();
-                    Storage::put($entity.'/'.$entity_id.'/'.$file_name, $avatar->stream('png'));
+                $avatar = $this->imageManager()
+                    ->decodePath($file->getRealPath())
+                    ->orient()
+                    ->cover(150, 150);
+
+                $encoded = (string) $avatar->encode(new PngEncoder());
+                $disk = Storage::disk('local');
+
+                if ($disk->exists($path . $file_name)) {
+                    $disk->move($path . $file_name, $path . $updated_file_name);
                 }
+
+                $disk->put($path . $file_name, $encoded);
 
                 break;
             case 'attachment':
                 Gate::authorize('create-attachment');
                 $file_type_id = ($entity == 'asset') ? config('polanco.file_type.asset_attachment') : config('polanco.file_type.contact_attachment');
-                $path = $entity.'/'.$entity_id.'/attachments/';
+                $path = $entity . '/' . $entity_id . '/attachments/';
                 $file_name = $this->sanitize_filename($file->getClientOriginalName());
                 $mime_type = $file->getClientMimeType();
                 $file_extension = '$file->extension()';
-                $updated_file_name = basename($file_name, '.'.$file_extension).'-updated-'.time().'.'.$file_extension;
-                if (File::exists(storage_path().'/app/private/'.$path.$file_name)) {
-                    Storage::move($path.$file_name, $path.$updated_file_name);
-                    Storage::disk('local')->put($path.$file_name, File::get($file));
+                $updated_file_name = basename($file_name, '.' . $file_extension) . '-updated-' . time() . '.' . $file_extension;
+                if (File::exists(storage_path() . '/app/private/' . $path . $file_name)) {
+                    Storage::move($path . $file_name, $path . $updated_file_name);
+                    Storage::disk('local')->put($path . $file_name, File::get($file));
                 } else {
-                    Storage::disk('local')->put($path.$file_name, File::get($file));
+                    Storage::disk('local')->put($path . $file_name, File::get($file));
                 }
                 break;
             case 'acknowledgment':
                 Gate::authorize('create-attachment');
                 $now = Carbon::now();
-                $filename = $now->format('YmdHi').'-acknowledgment-'.$entity_id.'.pdf';
-                $path = $entity.'/'.$entity_id.'/attachments/';
+                $filename = $now->format('YmdHi') . '-acknowledgment-' . $entity_id . '.pdf';
+                $path = $entity . '/' . $entity_id . '/attachments/';
                 $file_type_id = config('polanco.file_type.contact_attachment');
                 $file_name = $this->sanitize_filename($filename);
-                $updated_file_name = basename($file_name, '.pdf').'-updated-'.time().'.pdf';
+                $updated_file_name = basename($file_name, '.pdf') . '-updated-' . time() . '.pdf';
                 $mime_type = 'application/pdf';
-                if (File::exists(storage_path().'/app/private/'.$path.$file_name)) {
-                    Storage::move($path.$file_name, $path.$updated_file_name);
-                    Storage::disk('local')->put($path.$file_name, $file);
+                if (File::exists(storage_path() . '/app/private/' . $path . $file_name)) {
+                    Storage::move($path . $file_name, $path . $updated_file_name);
+                    Storage::disk('local')->put($path . $file_name, $file);
                 } else {
-                    Storage::disk('local')->put($path.$file_name, $file);
+                    Storage::disk('local')->put($path . $file_name, $file);
                 }
                 break;
             case 'gift_certificate':
                 Gate::authorize('create-attachment');
                 $now = Carbon::now();
-                $filename = $description.'.pdf';
-                $description = 'Gift Certificate #'.$description;
-                $path = $entity.'/'.$entity_id.'/attachments/';
+                $filename = $description . '.pdf';
+                $description = 'Gift Certificate #' . $description;
+                $path = $entity . '/' . $entity_id . '/attachments/';
                 $file_type_id = config('polanco.file_type.contact_attachment');
                 $file_name = $this->sanitize_filename($filename);
-                $updated_file_name = basename($file_name, '.pdf').'-updated-'.time().'.pdf';
+                $updated_file_name = basename($file_name, '.pdf') . '-updated-' . time() . '.pdf';
                 $mime_type = 'application/pdf';
-                if (File::exists(storage_path().'/app/private/'.$path.$file_name)) {
-                    Storage::move($path.$file_name, $path.$updated_file_name);
-                    Storage::disk('local')->put($path.$file_name, $file);
+                if (File::exists(storage_path() . '/app/private/' . $path . $file_name)) {
+                    Storage::move($path . $file_name, $path . $updated_file_name);
+                    Storage::disk('local')->put($path . $file_name, $file);
                 } else {
-                    Storage::disk('local')->put($path.$file_name, $file);
+                    Storage::disk('local')->put($path . $file_name, $file);
                 }
                 break;
             case 'event_attachment':
                 Gate::authorize('create-event-attachment');
-                $path = $entity.'/'.$entity_id.'/attachments/';
+                $path = $entity . '/' . $entity_id . '/attachments/';
                 $file_type_id = config('polanco.file_type.event_attachment');
                 $file_name = $this->sanitize_filename($file->getClientOriginalName());
                 $mime_type = $file->getClientMimeType();
                 $file_extension = $file->extension();
-                $updated_file_name = basename($file_name, '.'.$file_extension).'-updated-'.time().'.'.$file_extension;
+                $updated_file_name = basename($file_name, '.' . $file_extension) . '-updated-' . time() . '.' . $file_extension;
 
-                if (File::exists(storage_path().'/app/private/'.$path.$file_name)) {
-                    Storage::move($path.$file_name, $path.$updated_file_name);
-                    Storage::disk('local')->put($path.$file_name, File::get($file));
+                if (File::exists(storage_path() . '/app/private/' . $path . $file_name)) {
+                    Storage::move($path . $file_name, $path . $updated_file_name);
+                    Storage::disk('local')->put($path . $file_name, File::get($file));
                 } else {
-                    Storage::disk('local')->put($path.$file_name, File::get($file));
+                    Storage::disk('local')->put($path . $file_name, File::get($file));
                 }
                 break;
             case 'schedule':
                 Gate::authorize('create-event-schedule');
-                $path = $entity.'/'.$entity_id.'/';
+                $path = $entity . '/' . $entity_id . '/';
                 $file_type_id = config('polanco.file_type.event_schedule');
                 $file_name = 'schedule.pdf';
                 $mime_type = $file->getClientMimeType();
-                $updated_file_name = 'schedule-updated-'.time().'.pdf';
+                $updated_file_name = 'schedule-updated-' . time() . '.pdf';
 
-                if (File::exists(storage_path().'/app/private/'.$path.$file_name)) {
-                    Storage::move($path.$file_name, $path.$updated_file_name);
-                    Storage::disk('local')->put($path.$file_name, File::get($file));
+                if (File::exists(storage_path() . '/app/private/' . $path . $file_name)) {
+                    Storage::move($path . $file_name, $path . $updated_file_name);
+                    Storage::disk('local')->put($path . $file_name, File::get($file));
                 } else {
-                    Storage::disk('local')->put($path.$file_name, File::get($file));
+                    Storage::disk('local')->put($path . $file_name, File::get($file));
                 }
                 break;
             case 'contract':
                 Gate::authorize('create-event-contract');
-                $path = $entity.'/'.$entity_id.'/';
+                $path = $entity . '/' . $entity_id . '/';
                 $file_type_id = config('polanco.file_type.event_contract');
                 $file_name = 'contract.pdf';
                 $mime_type = $file->getClientMimeType();
-                $updated_file_name = 'contract-updated-'.time().'.pdf';
+                $updated_file_name = 'contract-updated-' . time() . '.pdf';
 
-                if (File::exists(storage_path().'/app/private/'.$path.$file_name)) {
-                    Storage::move($path.$file_name, $path.$updated_file_name);
-                    Storage::disk('local')->put($path.$file_name, File::get($file));
+                if (File::exists(storage_path() . '/app/private/' . $path . $file_name)) {
+                    Storage::move($path . $file_name, $path . $updated_file_name);
+                    Storage::disk('local')->put($path . $file_name, File::get($file));
                 } else {
-                    Storage::disk('local')->put($path.$file_name, File::get($file));
+                    Storage::disk('local')->put($path . $file_name, File::get($file));
                 }
                 break;
             case 'evaluations':
                 Gate::authorize('create-event-evaluation');
-                $path = $entity.'/'.$entity_id.'/';
+                $path = $entity . '/' . $entity_id . '/';
                 $file_type_id = config('polanco.file_type.event_evaluation');
                 $file_name = 'evaluations.pdf';
                 $mime_type = $file->getClientMimeType();
-                $updated_file_name = 'evaluations-updated-'.time().'.pdf';
+                $updated_file_name = 'evaluations-updated-' . time() . '.pdf';
 
-                if (File::exists(storage_path().'/app/private/'.$path.$file_name)) {
-                    Storage::move($path.$file_name, $path.$updated_file_name);
-                    Storage::disk('local')->put($path.$file_name, File::get($file));
+                if (File::exists(storage_path() . '/app/private/' . $path . $file_name)) {
+                    Storage::move($path . $file_name, $path . $updated_file_name);
+                    Storage::disk('local')->put($path . $file_name, File::get($file));
                 } else {
-                    Storage::disk('local')->put($path.$file_name, File::get($file));
+                    Storage::disk('local')->put($path . $file_name, File::get($file));
                 }
                 break;
             case 'group_photo':
                 Gate::authorize('create-event-group-photo');
-                $path = $entity.'/'.$entity_id.'/';
+                $path = $entity . '/' . $entity_id . '/';
                 $file_type_id = config('polanco.file_type.event_group_photo');
                 $file_name = 'group_photo.jpg';
-                $updated_file_name = 'group_photo-updated-'.time().'.jpg';
-                $group_photo = Image::make($file->getRealPath());
-                $mime_type = $group_photo->mime();
-                if (File::exists(storage_path().'/app/private/'.$path.$file_name)) {
-                    Storage::move($path.$file_name, $path.$updated_file_name);
-                    Storage::disk('local')->put($path.$file_name, $group_photo->stream('jpg'));
-                } else {
-                    Storage::disk('local')->put($path.$file_name, $group_photo->stream('jpg'));
+                $updated_file_name = 'group_photo-updated-' . time() . '.jpg';
+                $group_photo = $this->imageManager()
+                    ->decodePath($file->getRealPath())
+                    ->orient();
+
+                $mime_type = 'image/jpeg';
+                $encoded = (string) $group_photo->encode(new JpegEncoder());
+
+                $disk = Storage::disk('local');
+
+                if ($disk->exists($path . $file_name)) {
+                    $disk->move($path . $file_name, $path . $updated_file_name);
                 }
+
+                $disk->put($path . $file_name, $encoded);
+
                 break;
             case 'asset_photo':
                 Gate::authorize('update-asset');
-                $path = $entity.'/'.$entity_id.'/';
+                $path = $entity . '/' . $entity_id . '/';
                 $file_type_id = config('polanco.file_type.asset_photo');
                 $file_name = 'asset_photo.jpg';
-                $updated_file_name = 'asset_photo-updated-'.time().'.jpg';
-                $asset_photo = Image::make($file->getRealPath());
-                $mime_type = $asset_photo->mime();
-                if (File::exists(storage_path().'/app/private/'.$path.$file_name)) {
-                    Storage::move($path.$file_name, $path.$updated_file_name);
-                    Storage::disk('local')->put($path.$file_name, $asset_photo->stream('jpg'));
-                } else {
-                    Storage::disk('local')->put($path.$file_name, $asset_photo->stream('jpg'));
+                $updated_file_name = 'asset_photo-updated-' . time() . '.jpg';
+                $asset_photo = $this->imageManager()
+                    ->decodePath($file->getRealPath())
+                    ->orient();
+
+                $mime_type = 'image/jpeg';
+                $encoded = (string) $asset_photo->encode(new JpegEncoder());
+
+                $disk = Storage::disk('local');
+
+                if ($disk->exists($path . $file_name)) {
+                    $disk->move($path . $file_name, $path . $updated_file_name);
                 }
+
+                $disk->put($path . $file_name, $encoded);
                 break;
             case 'signature':
                 Gate::authorize('create-signature');
-                $path = $entity.'/'.$entity_id.'/';
+                $path = $entity . '/' . $entity_id . '/';
                 $file_type_id = config('polanco.file_type.signature');
                 $file_name = 'signature.png';
                 $mime_type = $file->getClientMimeType();
-                $updated_file_name = 'signature-updated-'.time().'.png';
-                $signature = Image::make($file->getRealPath());
-                if (File::exists(storage_path().'/app/private/'.$path.$file_name)) {
-                    Storage::move($path.$file_name, $path.$updated_file_name);
-                    Storage::disk('local')->put($path.$file_name, $signature->stream('png'));
-                } else {
-                    Storage::disk('local')->put($path.$file_name, $signature->stream('png'));
+                $updated_file_name = 'signature-updated-' . time() . '.png';
+                $signature = $this->imageManager()
+                    ->decodePath($file->getRealPath());
+
+                $mime_type = 'image/png';
+                $encoded = (string) $signature->encode(new PngEncoder());
+
+                $disk = Storage::disk('local');
+
+                if ($disk->exists($path . $file_name)) {
+                    $disk->move($path . $file_name, $path . $updated_file_name);
                 }
+
+                $disk->put($path . $file_name, $encoded);
                 break;
 
             default:
@@ -357,72 +392,72 @@ class AttachmentController extends Controller
     #[Authorize('delete-attachment')]
     public function delete_attachment($file_name, $entity = 'event', $entity_id = 0, $type = null): RedirectResponse
     {
-        $path = $entity.'/'.$entity_id.'/';
+        $path = $entity . '/' . $entity_id . '/';
         switch ($type) {
             case 'group_photo':
                 $file_name = 'group_photo.jpg';
                 $attachment = \App\Models\Attachment::whereEntity($entity)->whereEntityId($entity_id)->whereUri($file_name)->whereFileTypeId(config('polanco.file_type.event_group_photo'))->firstOrFail();
-                $path = $entity.'/'.$entity_id.'/';
-                $updated_file_name = 'group_photo-deleted-'.time().'.jpg';
+                $path = $entity . '/' . $entity_id . '/';
+                $updated_file_name = 'group_photo-deleted-' . time() . '.jpg';
                 break;
             case 'asset_photo':
                 $file_name = 'asset_photo.jpg';
                 $attachment = \App\Models\Attachment::whereEntity($entity)->whereEntityId($entity_id)->whereUri($file_name)->whereFileTypeId(config('polanco.file_type.asset_photo'))->firstOrFail();
-                $path = $entity.'/'.$entity_id.'/';
-                $updated_file_name = 'asset_photo-deleted-'.time().'.jpg';
+                $path = $entity . '/' . $entity_id . '/';
+                $updated_file_name = 'asset_photo-deleted-' . time() . '.jpg';
                 break;
             case 'contract':
                 $file_name = 'contract.pdf';
                 $attachment = \App\Models\Attachment::whereEntity($entity)->whereEntityId($entity_id)->whereUri($file_name)->whereFileTypeId(config('polanco.file_type.event_contract'))->firstOrFail();
-                $path = $entity.'/'.$entity_id.'/';
-                $updated_file_name = 'contract-deleted-'.time().'.pdf';
+                $path = $entity . '/' . $entity_id . '/';
+                $updated_file_name = 'contract-deleted-' . time() . '.pdf';
                 break;
             case 'schedule':
                 $file_name = 'schedule.pdf';
                 $attachment = \App\Models\Attachment::whereEntity($entity)->whereEntityId($entity_id)->whereUri($file_name)->whereFileTypeId(config('polanco.file_type.event_schedule'))->firstOrFail();
-                $path = $entity.'/'.$entity_id.'/';
-                $updated_file_name = 'schedule-deleted-'.time().'.pdf';
+                $path = $entity . '/' . $entity_id . '/';
+                $updated_file_name = 'schedule-deleted-' . time() . '.pdf';
                 break;
             case 'evaluations':
                 $file_name = 'evaluations.pdf';
                 $attachment = \App\Models\Attachment::whereEntity($entity)->whereEntityId($entity_id)->whereUri($file_name)->whereFileTypeId(config('polanco.file_type.event_evaluation'))->firstOrFail();
-                $path = $entity.'/'.$entity_id.'/';
-                $updated_file_name = 'evaluations-deleted-'.time().'.pdf';
+                $path = $entity . '/' . $entity_id . '/';
+                $updated_file_name = 'evaluations-deleted-' . time() . '.pdf';
                 break;
             case 'attachment':
                 $file_type_id = ($entity == 'asset') ? config('polanco.file_type.asset_attachment') : config('polanco.file_type.contact_attachment');
                 $attachment = \App\Models\Attachment::whereEntity($entity)->whereEntityId($entity_id)->whereUri($file_name)->whereFileTypeId($file_type_id)->firstOrFail();
-                $path = $entity.'/'.$entity_id.'/attachments/';
-                $file_extension = File::extension($path.$file_name);
-                $file_basename = File::name($path.$file_name);
-                $updated_file_name = $file_basename.'-deleted-'.time().'.'.$file_extension;
+                $path = $entity . '/' . $entity_id . '/attachments/';
+                $file_extension = File::extension($path . $file_name);
+                $file_basename = File::name($path . $file_name);
+                $updated_file_name = $file_basename . '-deleted-' . time() . '.' . $file_extension;
                 break;
             case 'event-attachment':
                 $attachment = \App\Models\Attachment::whereEntity($entity)->whereEntityId($entity_id)->whereUri($file_name)->whereFileTypeId(config('polanco.file_type.event_attachment'))->firstOrFail();
-                $path = $entity.'/'.$entity_id.'/attachments/';
-                $file_extension = File::extension($path.$file_name);
-                $file_basename = File::name($path.$file_name);
-                $updated_file_name = $file_basename.'-deleted-'.time().'.'.$file_extension;
+                $path = $entity . '/' . $entity_id . '/attachments/';
+                $file_extension = File::extension($path . $file_name);
+                $file_basename = File::name($path . $file_name);
+                $updated_file_name = $file_basename . '-deleted-' . time() . '.' . $file_extension;
                 break;
             case 'avatar':
                 $attachment = \App\Models\Attachment::whereEntity($entity)->whereEntityId($entity_id)->whereUri($file_name)->whereFileTypeId(config('polanco.file_type.contact_avatar'))->firstOrFail();
-                $path = $entity.'/'.$entity_id.'/';
-                $updated_file_name = 'avatar-deleted-'.time().'.png';
+                $path = $entity . '/' . $entity_id . '/';
+                $updated_file_name = 'avatar-deleted-' . time() . '.png';
                 break;
             case 'signature':
                 $attachment = \App\Models\Attachment::whereEntity($entity)->whereEntityId($entity_id)->whereUri($file_name)->whereFileTypeId(config('polanco.file_type.contact_attachment'))->firstOrFail();
-                $path = $entity.'/'.$entity_id.'/attachments/';
-                $updated_file_name = 'signature-deleted-'.time().'.png';
+                $path = $entity . '/' . $entity_id . '/attachments/';
+                $updated_file_name = 'signature-deleted-' . time() . '.png';
                 break;
 
             default:
                 break;
         }
 
-        if (! File::exists(storage_path().'/app/private/'.$path.$file_name)) {
+        if (! File::exists(storage_path() . '/app/private/' . $path . $file_name)) {
             abort(404);
         }
-        if (Storage::move($path.$file_name, $path.$updated_file_name)) {
+        if (Storage::move($path . $file_name, $path . $updated_file_name)) {
             $attachment->uri = $updated_file_name;
             $attachment->save();
             $attachment->delete();
@@ -600,7 +635,7 @@ class AttachmentController extends Controller
         $attachment->description = $request->input('description');
         $attachment->save();
 
-        flash('Attachment: <a href="'.url('/attachment/'.$attachment->id).'">'.$attachment->uri.'</a> updated')->success();
+        flash('Attachment: <a href="' . url('/attachment/' . $attachment->id) . '">' . $attachment->uri . '</a> updated')->success();
 
         return Redirect::action([self::class, 'show'], $id);
     }
