@@ -1,4 +1,3 @@
-
 // Polanco color palette
 $limestone-cream: #F7F4EF;
 $soft-tan: #EAE3D9;
@@ -7,36 +6,25 @@ $dark-charcoal: #26272B;
 $warm-stone: #75706D;
 $soft-brass: #D0AA47;
 $rich-amber: #CF880C;
+$soft-secondary: #D5C8B7;
 
-// Body
-$body-bg: #f5f8fa;
-$body-color: #636b6f;
-
-// Typography
-$font-family-sans-serif: 'Didact Gothic', sans-serif;
-$font-size-base: 1rem;
-$line-height-base: 1.6;
-
-// Brand colors
-$primary: #3097d1;
-$info: #8eb4cb;
-$success: #2ab27b;
-$warning: #cbb956;
-$danger: #bf5329;
-
-// Borders
-$border-color: #dce2e5;
-
-// Forms
-$input-border-color: #c5cdd1;
-$input-focus-border-color: #8ec6e4;
-$input-placeholder-color: #a0a9ae;
-
+// Complementary semantic colors
+$muted-teal: #176B73;
+$forest-green: #287453;
+$brick-red: #A63C35;
 
 // Bootstrap theme colors
-$primary: $deep-slate-navy;
-$secondary: $warm-stone;
+$primary: #B8CCD8;
+// $info: #A9CCE5;
+$info: #9CBFDC;
+$secondary: $soft-secondary;
+$success: $forest-green;
 $warning: $rich-amber;
+$danger: $brick-red;
+
+// Link colors, independent of primary button backgrounds
+$link-color: $deep-slate-navy;
+$link-hover-color: $muted-teal;
 
 // Application colors
 $body-bg: $limestone-cream;
@@ -54,3 +42,15 @@ $border-color: #D6CFC5;
 $input-border-color: #B8B0A7;
 $input-focus-border-color: $deep-slate-navy;
 $input-placeholder-color: $warm-stone;
+
+// Pagination
+$pagination-color: $deep-slate-navy;
+$pagination-bg: #FFFFFF;
+$pagination-border-color: $border-color;
+
+$pagination-hover-color: $deep-slate-navy;
+$pagination-hover-bg: $soft-tan;
+
+$pagination-active-color: #FFFFFF;
+$pagination-active-bg: $deep-slate-navy;
+$pagination-active-border-color: $deep-slate-navy;

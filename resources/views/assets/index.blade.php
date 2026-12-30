@@ -13,7 +13,7 @@
             </span>
             @endCan
             <a href={{ action([\App\Http\Controllers\AssetController::class, 'search']) }}>
-                {{ html()->img(asset('images/search.png'), 'Search assets')->attribute('title', "Search assets")->class('btn btn-link') }}
+                {{ html()->img(asset('images/search.png'), 'Search assets')->attribute('title', "Search assets")->class('btn btn-secondary') }}
             </a>
 
         </h2>

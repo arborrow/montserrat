@@ -12,7 +12,7 @@
                 </span>
             @endCan
             <a href={{ action([\App\Http\Controllers\DonationController::class, 'search']) }}>
-                {{ html()->img(asset('images/search.png'), 'Search donations')->attribute('title', "Search donations")->class('btn btn-link') }}
+                {{ html()->img(asset('images/search.png'), 'Search donations')->attribute('title', "Search donations")->class('btn btn-secondary') }}
             </a>
 
             <p class="lead">{{$donations->total()}} records</p>

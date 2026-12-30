@@ -15,7 +15,7 @@
                     <i class="fa-solid fa-clock-rotate-left" title="Previous Retreats"></i>
                 </a>
                 <a href={{ action([\App\Http\Controllers\RetreatController::class, 'search']) }}>
-                    {{ html()->img(asset('images/search.png'), 'Search retreats')->attribute('title', "Search retreats")->class('btn btn-link') }}
+                    {{ html()->img(asset('images/search.png'), 'Search retreats')->attribute('title', "Search retreats")->class('btn btn-secondary') }}
                 </a>
             </span>
         </h2>

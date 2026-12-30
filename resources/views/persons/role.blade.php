@@ -29,11 +29,11 @@
             @endCan
             @can('create-registration')
                 <a href={{ action([\App\Http\Controllers\RegistrationController::class, 'add_group'], $role['group_id']) }}
-                    class="btn btn-link">Add Group Registration</a>
+                    class="btn btn-primary">Add Group Registration</a>
             @endCan
             @can('create-touchpoint')
                 <a href={{ action([\App\Http\Controllers\TouchpointController::class, 'add_group'], $role['group_id']) }}
-                    class="btn btn-link">Add Group Touchpoint</a>
+                    class="btn btn-primary">Add Group Touchpoint</a>
             @endCan
         </div>
         <div class="col-lg-12">

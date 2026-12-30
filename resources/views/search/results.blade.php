@@ -7,7 +7,7 @@
                 <div class="panel-heading">
                     <h1>
                     <span class="grey">{{$persons->total()}} results found</span>
-                    <span class="search"><a href={{ action([\App\Http\Controllers\SearchController::class, 'search']) }}>{{ html()->img(asset('images/search.png'), 'New search')->attribute('title', "New search")->class('btn btn-link') }}</a></span></h1>
+                    <span class="search"><a href={{ action([\App\Http\Controllers\SearchController::class, 'search']) }}>{{ html()->img(asset('images/search.png'), 'New search')->attribute('title', "New search")->class('btn btn-secondary') }}</a></span></h1>
                 </div>
                 @if ($persons->isEmpty())
                     <p>Oops, no known contacts with the given search criteria</p>

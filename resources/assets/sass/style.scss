@@ -108,18 +108,77 @@ h6 {
   background-color: $soft-tan;
 }
 
-// Primary buttons
+// Primary: soft slate blue
 .btn-primary {
-  background-color: $deep-slate-navy;
-  border-color: $deep-slate-navy;
-  color: #fff;
+  --bs-btn-color: #26272B;
+  --bs-btn-bg: #B8CCD8;
+  --bs-btn-border-color: #B8CCD8;
+  --bs-btn-hover-color: #26272B;
+  --bs-btn-hover-bg: #9FBAC9;
+  --bs-btn-hover-border-color: #9FBAC9;
+  --bs-btn-active-color: #26272B;
+  --bs-btn-active-bg: #86A8BB;
+  --bs-btn-active-border-color: #86A8BB;
 }
 
-.btn-primary:hover,
-.btn-primary:focus {
-  background-color: #1E2D38;
-  border-color: #1E2D38;
-  color: #fff;
+// Secondary: warm tan
+.btn-secondary {
+  --bs-btn-color: #26272B;
+  --bs-btn-bg: #D5C8B7;
+  --bs-btn-border-color: #D5C8B7;
+  --bs-btn-hover-color: #26272B;
+  --bs-btn-hover-bg: #C4B39E;
+  --bs-btn-hover-border-color: #C4B39E;
+  --bs-btn-active-color: #26272B;
+  --bs-btn-active-bg: #B3A087;
+  --bs-btn-active-border-color: #B3A087;
+}
+
+// Info: muted sky blue
+.btn-info {
+  --bs-btn-color: #26272B;
+  --bs-btn-bg: #A9CCE5;
+  --bs-btn-border-color: #A9CCE5;
+
+  --bs-btn-hover-color: #26272B;
+  --bs-btn-hover-bg: #8BB8D8;
+  --bs-btn-hover-border-color: #8BB8D8;
+
+  --bs-btn-active-color: #26272B;
+  --bs-btn-active-bg: #70A3C8;
+  --bs-btn-active-border-color: #70A3C8;
+}
+
+// Warning: amber
+.btn-warning {
+  --bs-btn-color: #26272B;
+  --bs-btn-hover-color: #26272B;
+  --bs-btn-hover-bg: #E0A329;
+  --bs-btn-active-color: #26272B;
+  --bs-btn-active-bg: #BD7800;
+}
+
+// Danger: brick red
+.btn-danger {
+  --bs-btn-color: #FFFFFF;
+  --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-hover-bg: #8E302B;
+  --bs-btn-active-color: #FFFFFF;
+  --bs-btn-active-bg: #782722;
+}
+
+// Success: forest green
+.btn-success {
+  --bs-btn-color: #FFFFFF;
+  --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-hover-bg: #216346;
+  --bs-btn-active-color: #FFFFFF;
+  --bs-btn-active-bg: #195038;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #D0AA47;
+  outline-offset: 2px;
 }
 
 // Secondary accents
