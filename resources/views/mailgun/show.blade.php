@@ -10,7 +10,7 @@
                             Mailgun Message Details for #{{$message->id}} - {{ $message->subject }}
                         </h2>
                     </span>
-                    <span class="back"><a href={{ action([\App\Http\Controllers\MailgunController::class, 'index']) }}>{{ html()->img(asset('images/news29.png'), 'Message Index')->attribute('title', "Message Index")->class('btn btn-primary') }}</a></span></h1>
+                    <span class="back"><a href={{ action([\App\Http\Controllers\MailgunController::class, 'index']) }}>{{ html()->img(asset('images/news29.png'), 'Message Index')->attribute('title', "Message Index")->class('btn btn-secondary') }}</a></span></h1>
                 </div>
                 <div class='row'>
                     <div class='col-md-3'><strong>Timestamp: </strong>{{ $message->mailgun_timestamp}}</div>

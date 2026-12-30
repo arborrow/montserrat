@@ -12,8 +12,8 @@
                         Retreat {{$retreat->idnumber.' - '.$retreat->title}} Waitlist
                     @endCan
                 </h2>
-                {{ html()->a(url('#registrations'), 'Waitlist Registrations')->class('btn btn-primary') }}
-                {{ html()->a(url('retreat'), 'Retreat index')->class('btn btn-primary') }}
+                {{ html()->a(url('#registrations'), 'Waitlist Registrations')->class('btn btn-secondary') }}
+                {{ html()->a(url('retreat'), 'Retreat index')->class('btn btn-secondary') }}
 
             </div>
             <div class='row'>
@@ -199,7 +199,7 @@
                             </td>
                             <td>
                                 @can('update-registration')
-                                <span class="btn btn-danger">
+                                <span class="btn btn-primary">
                                     {{ html()->a(url('registration/' . $registration->id . '/offwaitlist'), 'Register') }}
                                 </span>
                                 @else

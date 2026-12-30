@@ -8,8 +8,8 @@
                     <h1>
                         <span class="grey">Index of Mailgun Messages</span>
                             <a class="btn btn-primary" href="{{ action([\App\Http\Controllers\MailgunController::class, 'get']) }}">Get and Process Messages</a>
-                            <a class="btn btn-primary" href="{{ action([\App\Http\Controllers\SquarespaceOrderController::class, 'index']) }}">Squarespace Orders</a>
-                            <a class="btn btn-primary" href="{{ action([\App\Http\Controllers\SquarespaceContributionController::class, 'index']) }}">Squarespace Contributions</a>
+                            <a class="btn btn-secondary" href="{{ action([\App\Http\Controllers\SquarespaceOrderController::class, 'index']) }}">Squarespace Orders</a>
+                            <a class="btn btn-secondary" href="{{ action([\App\Http\Controllers\SquarespaceContributionController::class, 'index']) }}">Squarespace Contributions</a>
                         </span>
 
                     </h1>

@@ -25,6 +25,56 @@ class AttachmentController extends Controller
     {
         return ImageManager::usingDriver(Driver::class);
     }
+
+    private function replaceImage(
+        string $path,
+        string $fileName,
+        string $backupFileName,
+        string $encodedImage
+    ): void {
+        $disk = Storage::disk('local');
+
+        $currentPath = $path . $fileName;
+        $backupPath = $path . $backupFileName;
+        $temporaryPath = $path . $fileName . '.tmp';
+
+        // Write the replacement before touching the existing image.
+        if (! $disk->put($temporaryPath, $encodedImage)) {
+            throw new \RuntimeException(
+                "Unable to write temporary image: {$temporaryPath}"
+            );
+        }
+
+        $hasExistingImage = $disk->exists($currentPath);
+
+        try {
+            if ($hasExistingImage) {
+                if (! $disk->move($currentPath, $backupPath)) {
+                    throw new \RuntimeException(
+                        "Unable to back up existing image: {$currentPath}"
+                    );
+                }
+            }
+
+            if (! $disk->move($temporaryPath, $currentPath)) {
+                throw new \RuntimeException(
+                    "Unable to install replacement image: {$currentPath}"
+                );
+            }
+        } catch (\Throwable $exception) {
+            // Restore the original image if replacement failed.
+            if ($hasExistingImage && $disk->exists($backupPath)) {
+                $disk->move($backupPath, $currentPath);
+            }
+
+            throw $exception;
+        } finally {
+            if ($disk->exists($temporaryPath)) {
+                $disk->delete($temporaryPath);
+            }
+        }
+    }
+
     public function sanitize_filename($filename)
     {
         $sanitized = preg_replace('/[^a-zA-Z0-9\\-\\._]/', '', $filename);
@@ -193,13 +243,12 @@ class AttachmentController extends Controller
                     ->cover(150, 150);
 
                 $encoded = (string) $avatar->encode(new PngEncoder());
-                $disk = Storage::disk('local');
-
-                if ($disk->exists($path . $file_name)) {
-                    $disk->move($path . $file_name, $path . $updated_file_name);
-                }
-
-                $disk->put($path . $file_name, $encoded);
+                $this->replaceImage(
+                    $path,
+                    $file_name,
+                    $updated_file_name,
+                    $encoded
+                );
 
                 break;
             case 'attachment':
@@ -324,13 +373,12 @@ class AttachmentController extends Controller
                 $mime_type = 'image/jpeg';
                 $encoded = (string) $group_photo->encode(new JpegEncoder());
 
-                $disk = Storage::disk('local');
-
-                if ($disk->exists($path . $file_name)) {
-                    $disk->move($path . $file_name, $path . $updated_file_name);
-                }
-
-                $disk->put($path . $file_name, $encoded);
+                $this->replaceImage(
+                    $path,
+                    $file_name,
+                    $updated_file_name,
+                    $encoded
+                );
 
                 break;
             case 'asset_photo':
@@ -346,13 +394,12 @@ class AttachmentController extends Controller
                 $mime_type = 'image/jpeg';
                 $encoded = (string) $asset_photo->encode(new JpegEncoder());
 
-                $disk = Storage::disk('local');
-
-                if ($disk->exists($path . $file_name)) {
-                    $disk->move($path . $file_name, $path . $updated_file_name);
-                }
-
-                $disk->put($path . $file_name, $encoded);
+                $this->replaceImage(
+                    $path,
+                    $file_name,
+                    $updated_file_name,
+                    $encoded
+                );
                 break;
             case 'signature':
                 Gate::authorize('create-signature');
@@ -367,13 +414,13 @@ class AttachmentController extends Controller
                 $mime_type = 'image/png';
                 $encoded = (string) $signature->encode(new PngEncoder());
 
-                $disk = Storage::disk('local');
+                $this->replaceImage(
+                    $path,
+                    $file_name,
+                    $updated_file_name,
+                    $encoded
+                );
 
-                if ($disk->exists($path . $file_name)) {
-                    $disk->move($path . $file_name, $path . $updated_file_name);
-                }
-
-                $disk->put($path . $file_name, $encoded);
                 break;
 
             default:

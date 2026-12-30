@@ -14,7 +14,7 @@
                             @endCan
                         </h2>
                     </span>
-                    <span class="back"><a href={{ action([\App\Http\Controllers\RoomController::class, 'index']) }}>{{ html()->img(asset('images/room.png'), 'Room Index')->attribute('title', "Room Index")->class('btn btn-primary') }}</a></span></h1>
+                    <span class="back"><a href={{ action([\App\Http\Controllers\RoomController::class, 'index']) }}>{{ html()->img(asset('images/room.png'), 'Room Index')->attribute('title', "Room Index")->class('btn btn-secondary') }}</a></span></h1>
                 </div>
                 <div class='row'>
                     <div class='col-md-2'><strong>Building: </strong>{{ $room->building}}</div>
