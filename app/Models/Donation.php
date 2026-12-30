@@ -29,7 +29,9 @@ class Donation extends Model implements Auditable
         return [
             'start_date' => 'datetime',
             'end_date' => 'datetime',
-            'donation_date' => 'datetime', 'donation_amount' => 'decimal:2', 'donation_install' => 'decimal:2',
+            'donation_date' => 'datetime',
+            'donation_amount' => 'decimal:2',
+            'donation_install' => 'decimal:2',
         ];
     }
 
@@ -141,9 +143,9 @@ class Donation extends Model implements Auditable
     public function getRetreatLinkAttribute()
     {
         if (isset($this->retreat->title)) {
-            $path = url('retreat/'.$this->retreat->id);
+            $path = url('retreat/' . $this->retreat->id);
 
-            return "<a href='".$path."'>".'#'.$this->retreat_idnumber.' - '.$this->retreat_name.'</a>';
+            return "<a href='" . $path . "'>" . '#' . $this->retreat_idnumber . ' - ' . $this->retreat_name . '</a>';
         }
     }
 
@@ -158,13 +160,13 @@ class Donation extends Model implements Auditable
 
     public function getDonationSummaryAttribute()
     {
-        $idnumber = (isset($this->retreat_idnumber)) ? ' - #'.$this->retreat_idnumber : null;
+        $idnumber = (isset($this->retreat_idnumber)) ? ' - #' . $this->retreat_idnumber : null;
 
-        return $this->donation_date_formatted.' - '.
-            $this->donation_description.' - $'.
-            number_format($this->payments_paid, 2).' / $'.
-            number_format($this->donation_amount, 2).' ('.
-            number_format($this->percent_paid, 0).'%)'.
+        return $this->donation_date_formatted . ' - ' .
+            $this->donation_description . ' - $' .
+            number_format($this->payments_paid, 2) . ' / $' .
+            number_format($this->donation_amount, 2) . ' (' .
+            number_format($this->percent_paid, 0) . '%)' .
             $idnumber;
     }
 
@@ -177,6 +179,43 @@ class Donation extends Model implements Auditable
         }
     }
 
+    public function getPaymentStatusAttribute(): string
+    {
+        $pledged = (int) round($this->donation_amount * 100);
+        $received = (int) round($this->payments_paid * 100);
+
+        if ($received > $pledged) {
+            return 'overpaid';
+        }
+
+        if ($received === $pledged) {
+            return 'fully_paid';
+        }
+
+        if ($received === 0) {
+            return 'unpaid';
+        }
+
+        return 'partially_paid';
+    }
+
+    public function getPaymentStatusClassAttribute(): string
+    {
+        return match ($this->payment_status) {
+            'unpaid', 'partially_paid' => 'alert-info',
+            'overpaid' => 'alert-warning',
+            default => '',
+        };
+    }
+
+    public function getPaymentStatusTableClassAttribute(): string
+    {
+        return match ($this->payment_status) {
+            'unpaid', 'partially_paid' => 'table-info',
+            'overpaid' => 'table-warning',
+            default => '',
+        };
+    }
     #[Scope]
     protected function filtered($query, $filters)
     {   // initialize comparison operators to equals
@@ -235,16 +274,16 @@ class Donation extends Model implements Auditable
                 $query->where($filter, '=', $value);
             }
             if ($filter == 'notes1' && ! empty($value)) {
-                $query->where($filter, 'LIKE', '%'.$value.'%');
+                $query->where($filter, 'LIKE', '%' . $value . '%');
             }
             if ($filter == 'notes' && ! empty($value)) {
-                $query->where($filter, 'LIKE', '%'.$value.'%');
+                $query->where($filter, 'LIKE', '%' . $value . '%');
             }
             if ($filter == 'terms' && ! empty($value)) {
-                $query->where($filter, 'LIKE', '%'.$value.'%');
+                $query->where($filter, 'LIKE', '%' . $value . '%');
             }
             if ($filter == 'stripe_invoice' && ! empty($value)) {
-                $query->where($filter, 'LIKE', '%'.$value.'%');
+                $query->where($filter, 'LIKE', '%' . $value . '%');
             }
             if ($filter == 'donation_thank_you' && ! empty($value)) {
                 if ($value == 'Y') {

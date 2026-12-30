@@ -15,7 +15,7 @@
     </div>
     <div class="col-lg-12 mb-4">
         @can('update-role')
-            <a href="{{ action([\App\Http\Controllers\RoleController::class, 'edit'], $role->id) }}" class="btn btn-light">Update Role</a>
+            <a href="{{ action([\App\Http\Controllers\RoleController::class, 'edit'], $role->id) }}" class="btn btn-primary">Update Role</a>
         @endcan
         @can('delete-role')
             {{ html()->form('DELETE', route('role.destroy', [$role->id]))->attribute('onsubmit', 'return ConfirmDelete()')->class('d-inline')->open() }}
@@ -42,7 +42,7 @@
                 </div>
                 <div class="row">
                     <div class="col-lg-12">
-                        {{ html()->submit('Update Permissions')->class('btn btn-light') }}
+                        {{ html()->submit('Update Permissions')->class('btn btn-primary') }}
                     </div>
                 </div>
             {{ html()->form()->close() }}
@@ -60,7 +60,7 @@
                 </div>
                 <div class="row">
                     <div class="col-lg-12">
-                        {{ html()->submit('Update Users')->class('btn btn-light') }}
+                        {{ html()->submit('Update Users')->class('btn btn-primary') }}
                     </div>
                 </div>
             {{ html()->form()->close() }}

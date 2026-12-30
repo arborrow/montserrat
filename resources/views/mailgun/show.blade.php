@@ -34,7 +34,7 @@
                 <div class='row'>
                     @can('update-message')
                         <div class='col-md-1'>
-                            <a href="{{ action([\App\Http\Controllers\MailgunController::class, 'unprocess'], $message->id) }}" class="btn btn-info">{{ html()->img(asset('images/undo.png'), 'Unprocess')->attribute('title', "Unprocess") }}</a>
+                            <a href="{{ action([\App\Http\Controllers\MailgunController::class, 'unprocess'], $message->id) }}" class="btn btn-warning">{{ html()->img(asset('images/undo.png'), 'Unprocess')->attribute('title', "Unprocess") }}</a>
                         </div>
                     @endCan
                     @can('delete-message')

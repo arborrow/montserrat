@@ -67,7 +67,7 @@
         </div>
 
         <hr>
-        <div class="col-lg-12 alert alert-danger alert-important" id="safety_info">
+        <div class="col-lg-12 alert alert-primary alert-important" id="safety_info">
             <h3>Emergency Contact Information</h3>
             <div class="mb-3">
                 <div class="row">
@@ -222,19 +222,19 @@
             <div class="col-lg-12">
                 <h3>Notes</h3>
             </div>
-            <div class="col-lg-3 col-md-6 alert alert-info alert-important">
+            <div class="col-lg-3 col-md-6 alert alert-warning">
                 {{ html()->label('Health Notes:', 'note_health') }}
                 {{ html()->textarea('note_health')->class('form-control')->rows('3') }}
             </div>
-            <div class="col-lg-3 col-md-6 alert alert-info alert-important">
+            <div class="col-lg-3 col-md-6 alert alert-warning">
                 {{ html()->label('Dietary Notes:', 'note_dietary') }}
                 {{ html()->textarea('note_dietary')->class('form-control')->rows('3') }}
             </div>
-            <div class="col-lg-3 col-md-6">
+            <div class="col-lg-3 col-md-6 alert alert-info">
                 {{ html()->label('General Notes:', 'note_contact') }}
                 {{ html()->textarea('note_contact')->class('form-control')->rows('3') }}
             </div>
-            <div class="col-lg-3 col-md-6">
+            <div class="col-lg-3 col-md-6 alert alert-info">
                 {{ html()->label('Room Preference:', 'note_room_preference') }}
                 {{ html()->textarea('note_room_preference')->class('form-control')->rows('3') }}
             </div>
@@ -371,7 +371,7 @@
 
     <div class="row">
         <div class="col-lg-12 mt-5">
-            {{ html()->submit('Add Person')->class('btn btn-light') }}
+            {{ html()->submit('Add Person')->class('btn btn-primary') }}
         </div>
     </div>
     {{ html()->form()->close() }}

@@ -41,9 +41,7 @@
                             <td><a href="../results?phone={{$donor->cell_phone}}">{{$donor->cell_phone}}</a></td>
                             <td><a href="../results?email={{$donor->EMailAddress}}">{{$donor->EMailAddress}}</a></td>
                             <td> 
-                                <span class="btn btn-outline-dark">
-                                    <a href="{{ url('donor/'.$donor->donor_id.'/add') }}">Add {{$donor->sort_name}} to Polanco</a>
-                                </span>
+                                <a href="{{ url('donor/'.$donor->donor_id.'/add') }}" class="btn btn-primary">Add {{$donor->sort_name}} to Polanco</a>
                             </td>
                             
                         </tr>
@@ -130,9 +128,7 @@
                                 @endforeach
                             </td>
                             <td>
-                                <span class="btn btn-outline-dark">
-                                    <a href="{{ url('donor/'.$donor->donor_id.'/assign/'.$sortname->id) }}">Assign {{$sortname->id  }}</a>
-                                </span>
+                                <a href="{{ url('donor/'.$donor->donor_id.'/assign/'.$sortname->id) }}" class="btn btn-primary">Assign {{$sortname->id  }}</a>
                                 
                             </td>
                             
@@ -180,9 +176,7 @@
                                 @endforeach
                             </td>
                             <td>
-                                <span class="btn btn-outline-dark">
-                                    <a href="{{ url('donor/'.$donor->donor_id.'/assign/'.$lastname->id) }}">Assign {{$lastname->id  }}</a>
-                                </span>
+                                <a href="{{ url('donor/'.$donor->donor_id.'/assign/'.$lastname->id) }}" class="btn btn-primary">Assign {{$lastname->id  }}</a>
                                 
                             </td>
                             

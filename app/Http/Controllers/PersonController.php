@@ -33,7 +33,7 @@ class PersonController extends Controller
     #[Authorize('show-contact')]
     public function lastnames($letter = null): View
     {
-        $persons = \App\Models\Contact::whereContactType(config('polanco.contact_type.individual'))->orderBy('sort_name', 'asc')->with('addresses.state', 'phones', 'emails', 'websites', 'parish.contact_a')->where('last_name', 'LIKE', $letter.'%')->paginate(25, ['*'], 'persons');
+        $persons = \App\Models\Contact::whereContactType(config('polanco.contact_type.individual'))->orderBy('sort_name', 'asc')->with('addresses.state', 'phones', 'emails', 'websites', 'parish.contact_a')->where('last_name', 'LIKE', $letter . '%')->paginate(25, ['*'], 'persons');
 
         return view('persons.index', compact('persons'));
     }
@@ -48,7 +48,7 @@ class PersonController extends Controller
         $parish_list[0] = 'N/A';
         // while probably not the most efficient way of doing this it gets me the result
         foreach ($parishes as $parish) {
-            $parish_list[$parish->id] = $parish->organization_name.' ('.$parish->address_primary_city.') - '.$parish->diocese_name;
+            $parish_list[$parish->id] = $parish->organization_name . ' (' . $parish->address_primary_city . ') - ' . $parish->diocese_name;
         }
 
         $countries = \App\Models\Country::orderBy('iso_code')->pluck('iso_code', 'id');
@@ -91,8 +91,8 @@ class PersonController extends Controller
             // for simpler UI syntax, using the terminology of the main phone number for home, work and other for consistency
             // however, this creates ambiguity/confusion as it is not intended to be the location type of main used for a main office location
             // main office location is not properly implemented in Polanco at this time but the main location type is used in other controllers (organization, parish, diocese, and vendor)
-            $primary_phones[$phone_location->id.':Phone'] = $phone_location->name.':Main';
-            $primary_phones[$phone_location->id.':Mobile'] = $phone_location->name.':Mobile';
+            $primary_phones[$phone_location->id . ':Phone'] = $phone_location->name . ':Main';
+            $primary_phones[$phone_location->id . ':Mobile'] = $phone_location->name . ':Mobile';
         }
 
         // dd($subcontact_types);
@@ -121,12 +121,12 @@ class PersonController extends Controller
 
         // the sort and display names are not available on creation so that we create a default and then it can be customized or tweaked individually
         if (empty($request->input('display_name'))) {
-            $person->display_name = trim($person->first_name.' '.$person->last_name);
+            $person->display_name = trim($person->first_name . ' ' . $person->last_name);
         } else {
             $person->display_name = $request->input('display_name');
         }
         if (empty($request->input('sort_name'))) {
-            $person->sort_name = trim($person->last_name.', '.$person->first_name);
+            $person->sort_name = trim($person->last_name . ', ' . $person->first_name);
         } else {
             $person->sort_name = $request->input('sort_name');
         }
@@ -160,7 +160,7 @@ class PersonController extends Controller
         }
 
         if ($request->file('avatar') !== null) {
-            $description = 'Avatar for '.$person->full_name;
+            $description = 'Avatar for ' . $person->full_name;
             $attachment = new AttachmentController;
             $attachment->store_attachment($request->file('avatar'), 'contact', $person->id, 'avatar', $description);
         }
@@ -612,7 +612,7 @@ class PersonController extends Controller
         $url_twitter->website_type = 'Twitter';
         $url_twitter->save();
 
-        flash('Person: <a href="'.url('/person/'.$person->id).'">'.$person->display_name.'</a> added')->success();
+        flash('Person: <a href="' . url('/person/' . $person->id) . '">' . $person->display_name . '</a> added')->success();
 
         return Redirect::action([self::class, 'show'], $person->id); //
 
@@ -779,7 +779,7 @@ class PersonController extends Controller
         $subcontact_types->prepend('N/A', 0);
         // while probably not the most efficient way of doing this it gets me the result
         foreach ($parishes as $parish) {
-            $parish_list[$parish->id] = $parish->organization_name.' ('.$parish->address_primary_city.') - '.$parish->diocese_name;
+            $parish_list[$parish->id] = $parish->organization_name . ' (' . $parish->address_primary_city . ') - ' . $parish->diocese_name;
         }
         if (! empty($person->parish)) {
             $person->parish_id = $person->parish->contact_id_a;
@@ -847,8 +847,8 @@ class PersonController extends Controller
         $primary_phones['0:0'] = 'N/A';
         // dd($primary_phone_locations);
         foreach ($primary_phone_locations as $phone_location) {
-            $primary_phones[$phone_location->id.':Phone'] = $phone_location->name.':Main';
-            $primary_phones[$phone_location->id.':Mobile'] = $phone_location->name.':Mobile';
+            $primary_phones[$phone_location->id . ':Phone'] = $phone_location->name . ':Main';
+            $primary_phones[$phone_location->id . ':Mobile'] = $phone_location->name . ':Mobile';
         }
 
         // create defaults array for easier pre-populating of default values on edit/update blade
@@ -905,7 +905,7 @@ class PersonController extends Controller
         }
 
         foreach ($person->phones as $phone) {
-            $defaults[$phone->location->name][$phone->phone_type] = $phone->phone.$phone->phone_extension;
+            $defaults[$phone->location->name][$phone->phone_type] = $phone->phone . $phone->phone_extension;
         }
 
         foreach ($person->emails as $email) {
@@ -995,7 +995,7 @@ class PersonController extends Controller
 
         $person->save();
         if ($request->file('avatar') !== null) {
-            $description = 'Avatar for '.$person->full_name;
+            $description = 'Avatar for ' . $person->full_name;
             $attachment = new AttachmentController;
             $attachment->update_attachment($request->file('avatar'), 'contact', $person->id, 'avatar', $description);
         }
@@ -1546,7 +1546,7 @@ class PersonController extends Controller
             $agc2019->save();
         }
 
-        flash('Person: <a href="'.url('/person/'.$person->id).'">'.$person->display_name.'</a> updated')->success();
+        flash('Person: <a href="' . url('/person/' . $person->id) . '">' . $person->display_name . '</a> updated')->success();
 
         return Redirect::action([self::class, 'show'], $person->id);
     }
@@ -1577,7 +1577,7 @@ class PersonController extends Controller
         \App\Models\Donation::whereContactId($id)->delete();
         \App\Models\Contact::destroy($id);
 
-        flash('Person: '.$person->display_name.' deleted')->warning()->important();
+        flash('Person: ' . $person->display_name . ' deleted')->warning()->important();
 
         return Redirect::action([self::class, 'index']);
     }
@@ -1604,7 +1604,7 @@ class PersonController extends Controller
         \App\Models\Registration::whereContactId($id)->delete();
         \App\Models\Contact::destroy($id);
 
-        flash('Person: '.$person->sort_name.' deleted')->warning()->important();
+        flash('Person: ' . $person->sort_name . ' deleted')->warning()->important();
 
         return Redirect::action([self::class, 'merge'], $return_id);
     }
@@ -1699,11 +1699,11 @@ class PersonController extends Controller
         $email_list = '';
         foreach ($persons as $person) {
             if (! empty($person->email_primary_text)) {
-                $email_list .= addslashes($person->display_name).' <'.$person->email_primary_text.'>,';
+                $email_list .= addslashes($person->display_name) . ' <' . $person->email_primary_text . '>,';
             }
 
             if (! empty($email_list)) {
-                $role['email_link'] = '<a href="mailto:?bcc='.htmlspecialchars($email_list, ENT_QUOTES).'">E-mail '.$group->name.' Group</a>';
+                $role['email_link'] = '<a class="btn btn-primary" href="mailto:?bcc=' . htmlspecialchars($email_list, ENT_QUOTES) . '">E-mail ' . $group->name . ' Group</a>';
             } else {
                 $role['email_link'] = null;
             }
@@ -1788,7 +1788,7 @@ class PersonController extends Controller
 
         // if there are no duplicates for the user go back to duplicates list
         if (! $duplicates->count()) {
-            flash('There currently are no duplicates for Contact ID#: '.$contact_id)->success();
+            flash('There currently are no duplicates for Contact ID#: ' . $contact_id)->success();
 
             return Redirect::action([self::class, 'duplicates']);
         }
@@ -1803,20 +1803,20 @@ class PersonController extends Controller
 
             if (($staff_touchpoints > 0) || ($staff_jobs > 0)) {
                 // show error flash if failing because of staff member merge attempt
-                flash('Contact ID#: '.$merge_id.' cannot be merged with Contact ID#: '.$contact_id.'. Staff members with touchpoints or assigned jobs cannot be merged.')->error()->important();
+                flash('Contact ID#: ' . $merge_id . ' cannot be merged with Contact ID#: ' . $contact_id . '. Staff members with touchpoints or assigned jobs cannot be merged.')->error()->important();
             } else { // not a staff member with existing touchpoints or assigned jobs; safe to merge
                 // attachments - including avatar
                 foreach ($merge->attachments as $attachment) {
                     $attachment_controller = new AttachmentController;
-                    $path = 'contact/'.$merge_id.'/attachments/'.$attachment->uri;
-                    $newpath = 'contact/'.$contact_id.'/attachments/'.$attachment->uri;
+                    $path = 'contact/' . $merge_id . '/attachments/' . $attachment->uri;
+                    $newpath = 'contact/' . $contact_id . '/attachments/' . $attachment->uri;
                     $entity = 'attachment';
 
                     // if avatar.png change paths and entity to contact/id/ otherwise move contact attachment to contact/id/attachments
 
                     if ($attachment->uri == 'avatar.png') {
-                        $path = 'contact/'.$merge_id.'/'.$attachment->uri;
-                        $newpath = 'contact/'.$contact_id.'/'.$attachment->uri;
+                        $path = 'contact/' . $merge_id . '/' . $attachment->uri;
+                        $newpath = 'contact/' . $contact_id . '/' . $attachment->uri;
                         $entity = 'avatar';
                     }
 
@@ -2015,7 +2015,7 @@ class PersonController extends Controller
                     $donation->save();
                 }
                 // show flash after a successful merge
-                flash('Contact ID#: '.$merge_id.' merged with Contact ID#: '.$contact_id)->success()->important();
+                flash('Contact ID#: ' . $merge_id . ' merged with Contact ID#: ' . $contact_id)->success()->important();
             }
         }
 

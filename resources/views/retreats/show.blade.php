@@ -13,9 +13,9 @@
             </h1>
         </div>
         <div class="col-lg-12">
-            {{ html()->a(url('#registrations'), 'Registrations')->class('btn btn-outline-dark') }}
+            {{ html()->a(url('#registrations'), 'Registrations')->class('btn btn-secondary') }}
             @can('create-touchpoint')
-                {{ html()->a(url(action([\App\Http\Controllers\TouchpointController::class, 'add_retreat'], $retreat->id)), 'Retreat touchpoint')->class('btn btn-outline-dark') }}
+                {{ html()->a(url(action([\App\Http\Controllers\TouchpointController::class, 'add_retreat'], $retreat->id)), 'Retreat touchpoint')->class('btn btn-primary') }}
             @endCan
             @can('show-registration')
                 <select class="form-select col-3"
@@ -198,7 +198,7 @@
                 <div class="col-6 text-end">
                     @can('update-retreat')
                         <a href="{{ action([\App\Http\Controllers\RetreatController::class, 'edit'], $retreat->id) }}"
-                            class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', 'Edit') }}</a>
+                            class="btn btn-primary">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', 'Edit') }}</a>
                     @endCan
                 </div>
                 <div class="col-6 text-start">
@@ -223,19 +223,19 @@
                         @endCan
                     </h2>
                     @can('create-registration')
-                        {{ html()->a(url(action([\App\Http\Controllers\RegistrationController::class, 'register'], $retreat->id)), 'Register a retreatant')->class('btn btn-outline-dark') }}
+                        {{ html()->a(url(action([\App\Http\Controllers\RegistrationController::class, 'register'], $retreat->id)), 'Register a retreatant')->class('btn btn-primary') }}
                     @endCan
                     @can('show-contact')
-                        {{ html()->a(url($retreat->email_registered_retreatants), 'Email registered retreatants')->class('btn btn-outline-dark') }}
+                        {{ html()->a(url($retreat->email_registered_retreatants), 'Email registered retreatants')->class('btn btn-secondary') }}
                     @endCan
                     @can('update-registration')
-                        {{ html()->a(url(action([\App\Http\Controllers\RetreatController::class, 'assign_rooms'], $retreat->id)), 'Assign rooms')->class('btn btn-outline-dark') }}
+                        {{ html()->a(url(action([\App\Http\Controllers\RetreatController::class, 'assign_rooms'], $retreat->id)), 'Assign rooms')->class('btn btn-primary') }}
                         @if ($retreat->start_date <= now() && $retreat->end_date >= now())
-                            {{ html()->a(url(action([\App\Http\Controllers\RetreatController::class, 'checkin'], $retreat->id)), 'Checkin')->class('btn btn-outline-dark') }}
+                            {{ html()->a(url(action([\App\Http\Controllers\RetreatController::class, 'checkin'], $retreat->id)), 'Checkin')->class('btn btn-primary') }}
                         @endIf
 
                         @if ($retreat->end_date < now())
-                            {{ html()->a(url(action([\App\Http\Controllers\RetreatController::class, 'checkout'], $retreat->id)), 'Checkout')->class('btn btn-outline-dark') }}
+                            {{ html()->a(url(action([\App\Http\Controllers\RetreatController::class, 'checkout'], $retreat->id)), 'Checkout')->class('btn btn-primary') }}
                         @endIf
                     @endCan
                     <select class="form-select col-3"
@@ -321,14 +321,14 @@
                                                 Health:
                                             </span>
                                             {!! !empty($registration->retreatant->note_health->note)
-                                                ? "<div class=\"alert alert-danger alert-important\">" . $registration->retreatant->note_health->note . '</div>'
+                                                ? "<div class=\"alert alert-warning alert-important\">" . $registration->retreatant->note_health->note . '</div>'
                                                 : null !!}
                                             <br />
                                             <span>
                                                 Dietary:
                                             </span>
                                             {!! !empty($registration->retreatant->note_dietary->note)
-                                                ? "<div class=\"alert alert-info alert-important\">" . $registration->retreatant->note_dietary->note . '</div>'
+                                                ? "<div class=\"alert alert-warning alert-important\">" . $registration->retreatant->note_dietary->note . '</div>'
                                                 : null !!}
                                         </td>
                                         <td>

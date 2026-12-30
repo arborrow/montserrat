@@ -117,7 +117,7 @@
 
             <div class="row">
                 <div class="col-lg-12">
-                    {{ html()->submit('Add donation')->class('btn btn-light') }}
+                    {{ html()->submit('Add donation')->class('btn btn-primary') }}
                 </div>
             </div>
 

@@ -13,23 +13,19 @@
         </h1>
         <div class="row">
             <div class="col-lg-12">
-                {{ html()->a(url('#notes'), 'Notes')->class('btn btn-outline-dark') }}
-                {{ html()->a(url('#relationships'), 'Relationships')->class('btn btn-outline-dark') }}
-                {{ html()->a(url('#touchpoints'), 'Touchpoints')->class('btn btn-outline-dark') }}
-                {{ html()->a(url('#registrations'), 'Registrations')->class('btn btn-outline-dark') }}
-                {{ html()->a(url('#attachments'), 'Attachments')->class('btn btn-outline-dark') }}
-                {{ html()->a(url('#donations'), 'Donations')->class('btn btn-outline-dark') }}
+                {{ html()->a(url('#notes'), 'Notes')->class('btn btn-secondary') }}
+                {{ html()->a(url('#relationships'), 'Relationships')->class('btn btn-secondary') }}
+                {{ html()->a(url('#touchpoints'), 'Touchpoints')->class('btn btn-secondary') }}
+                {{ html()->a(url('#registrations'), 'Registrations')->class('btn btn-secondary') }}
+                {{ html()->a(url('#attachments'), 'Attachments')->class('btn btn-secondary') }}
+                {{ html()->a(url('#donations'), 'Donations')->class('btn btn-secondary') }}
             </div>
             <div class="col-lg-12 mt-3">
-                <span><a href={{ action([\App\Http\Controllers\OrganizationController::class, 'index']) }}>{{ html()->img(asset('images/organization.png'), 'Organization Index')->attribute('title', "Organization Index")->class('btn btn-outline-dark') }}</a></span>
+                <span><a href={{ action([\App\Http\Controllers\OrganizationController::class, 'index']) }}>{{ html()->img(asset('images/organization.png'), 'Organization Index')->attribute('title', "Organization Index")->class('btn btn-secondary') }}</a></span>
                 @can('create-touchpoint')
-                <span class="btn btn-outline-dark">
-                    <a href={{ action([\App\Http\Controllers\TouchpointController::class, 'add'],$organization->id) }}>Add Touchpoint</a>
-                </span>
+                <a href="{{ action([\App\Http\Controllers\TouchpointController::class, 'add'],$organization->id) }}" class="btn btn-primary">Add Touchpoint</a>
                 @endCan
-                <span class="btn btn-outline-dark">
-                    <a href={{ action([\App\Http\Controllers\RegistrationController::class, 'add'],$organization->id) }}>Add Registration</a>
-                </span>
+                <a href="{{ action([\App\Http\Controllers\RegistrationController::class, 'add'],$organization->id) }}" class="btn btn-primary">Add Registration</a>
             </div>
         </div>
     </div>
@@ -85,7 +81,7 @@
                         @can('delete-relationship')
                           {{ html()->form('DELETE', route('relationship.destroy', [$a_relationship->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                             {!!$organization->contact_link!!} is {{ $a_relationship->relationship_type->label_a_b }} {!! $a_relationship->contact_b->contact_link !!}
-                            <button type="submit" class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-trash"></i></button>
+                            <button type="submit" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
                           {{ html()->form()->close() }}
                         @else
                           {!!$organization->contact_link!!} is {{ $a_relationship->relationship_type->label_a_b }} {!! $a_relationship->contact_b->contact_link !!}
@@ -97,7 +93,7 @@
                         @can('delete-relationship')
                           {{ html()->form('DELETE', route('relationship.destroy', [$b_relationship->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                             {!!$organization->contact_link!!} is {{ $b_relationship->relationship_type->label_b_a }} {!! $b_relationship->contact_a->contact_link !!}
-                            <button type="submit" class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-trash"></i></button>
+                            <button type="submit" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
                           {{ html()->form()->close() }}
                         @else
                           {!!$organization->contact_link!!} is {{ $b_relationship->relationship_type->label_b_a }} {!! $b_relationship->contact_a->contact_link !!}
@@ -214,7 +210,7 @@
                 <div class="col-lg-12" id="donations">
                     <h2>Donations for {{ $organization->display_name }} ({{$donations->total() }} donations totaling:  ${{ number_format($donations->sum('donation_amount'),2)}})</h2>
                     @can('create-donation')
-                        {{ html()->a(url(route('donation.add', $organization->id)), 'Create donation')->class('btn btn-outline-dark') }}
+                        {{ html()->a(url(route('donation.add', $organization->id)), 'Create donation')->class('btn btn-primary') }}
                     @endCan
                     @if ($donations->isEmpty())
                         <div class="text-center">
@@ -238,15 +234,7 @@
                                     <td><a href="../donation/{{$donation->donation_id}}"> {{ $donation->donation_date_formatted }} </a></td>
                                     <td> {{ $donation->donation_description.': #'.$donation->retreat?->idnumber }}</td>
 
-                                    @if ($donation->donation_amount - $donation->payments->sum('payment_amount') > 0.001)
-                                      <td class="alert alert-warning alert-important" style="padding:0px;">
-                                    @endIf
-                                    @if ($donation->donation_amount - $donation->payments->sum('payment_amount') < -0.001)
-                                      <td class="alert alert-danger alert-important" style="padding:0px;">
-                                    @endIf
-                                    @if (abs($donation->donation_amount - $donation->payments->sum('payment_amount')) < 0.001)
-                                      <td>
-                                    @endIf
+                                    <td class="{{ $donation->payment_status_table_class }}">
 
                                     ${{number_format($donation->payments->sum('payment_amount'),2)}}
                                     /
@@ -268,7 +256,7 @@
         <div class="row">
             <div class="col-lg-6 text-end">
                 @can('update-contact')
-                    <a href="{{ action([\App\Http\Controllers\OrganizationController::class, 'edit'], $organization->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
+                    <a href="{{ action([\App\Http\Controllers\OrganizationController::class, 'edit'], $organization->id) }}" class="btn btn-primary">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
             <div class="col-lg-6 text-start">

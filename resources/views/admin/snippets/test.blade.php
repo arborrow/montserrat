@@ -26,7 +26,7 @@
             </div>
             <div class="row text-center">
                 <div class="col-lg-12">
-                    {{ html()->submit('Run snippet test')->class('btn btn-outline-dark') }}
+                    {{ html()->submit('Run snippet test')->class('btn btn-secondary') }}
                 </div>
             </div>
         {{ html()->form()->close() }}

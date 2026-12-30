@@ -194,7 +194,7 @@
                 <div class='row'>
                     @can('update-squarespace-order')
                         <div class='col-md-1'>
-                            <a href="{{ action([\App\Http\Controllers\SquarespaceOrderController::class, 'edit'], $order->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
+                            <a href="{{ action([\App\Http\Controllers\SquarespaceOrderController::class, 'edit'], $order->id) }}" class="btn btn-primary">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                         </div>
                     @endCan
                     @can('delete-squarespace-order')

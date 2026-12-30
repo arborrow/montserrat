@@ -70,7 +70,7 @@
             </div>
             <div class="row text-center mt-3">
                 <div class="col-lg-12">
-                    {{ html()->submit('Add Group Registration')->class('btn btn-light') }}
+                    {{ html()->submit('Add Group Registration')->class('btn btn-primary') }}
                 </div>
             </div>
         </div>

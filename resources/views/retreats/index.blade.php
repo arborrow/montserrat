@@ -8,7 +8,7 @@
             <span class="options">
                 @can('create-retreat')
                     <a href={{ action([\App\Http\Controllers\RetreatController::class, 'create']) }}>
-                        {{ html()->img(asset('images/create.png'), 'Create a Retreat')->attribute('title', "Create Retreat")->class('btn btn-light') }}
+                        {{ html()->img(asset('images/create.png'), 'Create a Retreat')->attribute('title', "Create Retreat")->class('btn btn-primary') }}
                     </a>
                 @endCan
                 <a href="#previous">

@@ -81,7 +81,7 @@
             </div>
             <div class="row text-center mt-3">
                 <div class="col-lg-12">
-                    {{ html()->input('image', 'btnSave')->class('btn btn-light')->attribute('src', asset('images/save.png')) }}
+                    {{ html()->input('image', 'btnSave')->class('btn btn-primary')->attribute('src', asset('images/save.png')) }}
                 </div>
             </div>
         </div>

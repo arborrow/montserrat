@@ -25,7 +25,7 @@
                     {{ html()->hidden('id', $permission->id) }}
                     {{ html()->label('Assigned roles:', 'roles') }}
                     {{ html()->multiselect('roles[]', $roles, $permission->roles->pluck('id')->toArray())->id('roles')->class('form-control tom-select') }}
-                    {{ html()->submit('Update role assignments')->class('btn btn-outline-dark mt-3') }}
+                    {{ html()->submit('Update role assignments')->class('btn btn-primary mt-3') }}
                 </div>
             {{ html()->form()->close() }}
         @endCan
@@ -43,7 +43,7 @@
     <div class="col-lg-12">
         <div class="row">
             <div class="col-lg-6 text-end">
-                <a href="{{ action([\App\Http\Controllers\PermissionController::class, 'edit'], $permission->id) }}" class="btn btn-info">
+                <a href="{{ action([\App\Http\Controllers\PermissionController::class, 'edit'], $permission->id) }}" class="btn btn-primary">
                     {{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}
                 </a>
             </div>

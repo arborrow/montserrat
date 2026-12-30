@@ -15,7 +15,7 @@
             <div class='panel-heading'>
                 <h2>
                     <span>Name</span>
-                    <span>{{ html()->input('image', 'search')->class('btn btn-outline-dark pull-right')->attribute('src', asset('images/submit.png')) }}</span>
+                    <span>{{ html()->input('image', 'search')->class('btn btn-secondary pull-right')->attribute('src', asset('images/submit.png')) }}</span>
                 </h2>
             </div>
             <div class="panel-body">

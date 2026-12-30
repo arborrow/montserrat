@@ -8,12 +8,12 @@
             @can('create-snippet')
             <span class="options">
                 <a href={{ action([\App\Http\Controllers\SnippetController::class, 'create']) }}>
-                    <img src="{{ URL::asset('images/create.png') }}" alt="Add" class="btn btn-light" title="Add">
+                    <img src="{{ URL::asset('images/create.png') }}" alt="Add" class="btn btn-primary" title="Add">
                 </a>
             </span>
             @endCan
             <span class="options">
-                <a href={{ action([\App\Http\Controllers\SnippetController::class, 'test']) }} class="btn btn-light">
+                <a href={{ action([\App\Http\Controllers\SnippetController::class, 'test']) }} class="btn btn-secondary">
                     Test snippets
                 </a>
             </span>

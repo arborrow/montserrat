@@ -15,14 +15,10 @@
                         </strong></h2>
                 </span>
                 @can('create-touchpoint')
-                    <span class="btn btn-outline-dark">
-                        <a href={{ action([\App\Http\Controllers\TouchpointController::class, 'add_group'],$group->id) }}>Add Group Touchpoint</a>
-                    </span>
+                    <a href="{{ action([\App\Http\Controllers\TouchpointController::class, 'add_group'],$group->id) }}" class="btn btn-primary">Add Group Touchpoint</a>
                 @endCan
                 @can('create-registration')
-                    <span class="btn btn-outline-dark">
-                        <a href={{ action([\App\Http\Controllers\RegistrationController::class, 'add_group'],$group->id) }}>Add Group Registration</a>
-                    </span>
+                    <a href="{{ action([\App\Http\Controllers\RegistrationController::class, 'add_group'],$group->id) }}" class="btn btn-primary">Add Group Registration</a>
                 @endCan
             </div>
             <div class="clearfix"> </div>
@@ -57,7 +53,7 @@
         <div class='row'>
             @can('update-group')
                 <div class='col-md-1'>
-                    <a href="{{ action([\App\Http\Controllers\GroupController::class, 'edit'], $group->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
+                    <a href="{{ action([\App\Http\Controllers\GroupController::class, 'edit'], $group->id) }}" class="btn btn-primary">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 </div>
             @endCan
             @can('delete-group')

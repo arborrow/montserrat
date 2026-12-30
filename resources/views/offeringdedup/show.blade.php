@@ -8,7 +8,7 @@
                 <span>
                     <h2>
                         Offering Dedup Details for {{$combo}} <br />
-                         {{ html()->a(url(action([\App\Http\Controllers\SystemController::class, 'offeringdedup_index'])), 'Offering Dedup Index')->class('btn btn-outline-dark') }}
+                         {{ html()->a(url(action([\App\Http\Controllers\SystemController::class, 'offeringdedup_index'])), 'Offering Dedup Index')->class('btn btn-secondary') }}
                    
                     </h2> 
                     <br />

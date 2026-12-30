@@ -18,30 +18,26 @@
         </div>
         <div class="row">
             <div class="col-lg-12">
-                {{ html()->a(url('#notes'), 'Notes')->class('btn btn-outline-dark') }}
-                {{ html()->a(url('#parishioners'), 'Parishioners')->class('btn btn-outline-dark') }}
-                {{ html()->a(url('#touchpoints'), 'Touchpoints')->class('btn btn-outline-dark') }}
-                {{ html()->a(url('#relationships'), 'Relationships')->class('btn btn-outline-dark') }}
-                {{ html()->a(url('#registrations'), 'Registrations')->class('btn btn-outline-dark') }}
-                {{ html()->a(url('#attachments'), 'Attachments')->class('btn btn-outline-dark') }}
-                {{ html()->a(url('#donations'), 'Donations')->class('btn btn-outline-dark') }}
+                {{ html()->a(url('#notes'), 'Notes')->class('btn btn-secondary') }}
+                {{ html()->a(url('#parishioners'), 'Parishioners')->class('btn btn-secondary') }}
+                {{ html()->a(url('#touchpoints'), 'Touchpoints')->class('btn btn-secondary') }}
+                {{ html()->a(url('#relationships'), 'Relationships')->class('btn btn-secondary') }}
+                {{ html()->a(url('#registrations'), 'Registrations')->class('btn btn-secondary') }}
+                {{ html()->a(url('#attachments'), 'Attachments')->class('btn btn-secondary') }}
+                {{ html()->a(url('#donations'), 'Donations')->class('btn btn-secondary') }}
             </div>
         </div>
         <div class="row mt-3">
             <div class="col-lg-12">
                 <span class="back">
                     <a href={{ action([\App\Http\Controllers\ParishController::class, 'index']) }}>
-                        {{ html()->img(asset('images/parish.png'), 'Parish Index')->attribute('title', "Parish Index")->class('btn btn-outline-dark') }}
+                        {{ html()->img(asset('images/parish.png'), 'Parish Index')->attribute('title', "Parish Index")->class('btn btn-secondary') }}
                     </a>
                 </span>
                 @can('create-touchpoint')
-                    <span class="btn btn-outline-dark">
-                        <a href={{ action([\App\Http\Controllers\TouchpointController::class, 'add'],$parish->id) }}>Add Touchpoint</a>
-                    </span>
+                    <a href="{{ action([\App\Http\Controllers\TouchpointController::class, 'add'],$parish->id) }}" class="btn btn-primary">Add Touchpoint</a>
                 @endCan
-                <span class="btn btn-outline-dark">
-                    <a href={{ action([\App\Http\Controllers\RegistrationController::class, 'add'],$parish->id) }}>Add Registration</a>
-                </span>
+                <a href="{{ action([\App\Http\Controllers\RegistrationController::class, 'add'],$parish->id) }}" class="btn btn-primary">Add Registration</a>
             </div>
         </div>
     </div>
@@ -121,7 +117,7 @@
                             <tr>
                                 <td><a href="../person/{{$parishioner->contact_b->id}}">
                                         @if($parishioner->contact_b->is_ambassador)
-                                            {{ html()->img(asset('images/ambassador.png'), 'Ambassador')->attribute('title', "Ambassador")->class('btn btn-outline-dark') }}
+                                            {{ html()->img(asset('images/ambassador.png'), 'Ambassador')->attribute('title', "Ambassador")->class('btn btn-info') }}
                                         @endIf
                                         {!! $parishioner->contact_b->contact_link_full_name !!} ({{$parishioner->contact_b->participant_count}})
                                     </a>
@@ -171,9 +167,7 @@
                 @if ($touchpoints->isEmpty())
                     <p>It is a brand new world, there are no touchpoints for this contact!</p>
                 @else
-                    <span class="btn btn-outline-dark">
-                        <a href={{ action([\App\Http\Controllers\TouchpointController::class, 'add'],$parish->id) }}>Add Touchpoint</a>
-                    </span>
+                    <a href="{{ action([\App\Http\Controllers\TouchpointController::class, 'add'],$parish->id) }}" class="btn btn-primary">Add Touchpoint</a>
                     <table class="table table-striped table-hover table-responsive-md">
                         <thead>
                             <tr>
@@ -211,7 +205,7 @@
                         @can('delete-relationship')
                           {{ html()->form('DELETE', route('relationship.destroy', [$a_relationship->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                               {!!$parish->contact_link!!} {{ $a_relationship->relationship_type->label_a_b }} {!! $a_relationship->contact_b->contact_link !!}
-                              <button type="submit" class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-trash"></i></button>
+                              <button type="submit" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
                           {{ html()->form()->close() }}
                         @else
                           {!!$parish->contact_link!!} {{ $a_relationship->relationship_type->label_a_b }} {!! $a_relationship->contact_b->contact_link !!}
@@ -224,7 +218,7 @@
                         @can('delete-relationship')
                           {{ html()->form('DELETE', route('relationship.destroy', [$b_relationship->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                               {!!$parish->contact_link!!} is {{ $b_relationship->relationship_type->label_b_a }} {!! $b_relationship->contact_a->contact_link !!}
-                              <button type="submit" class="btn btn-outline-dark btn-sm"><i class="fa-solid fa-trash"></i></button>
+                              <button type="submit" class="btn btn-danger btn-sm"><i class="fa-solid fa-trash"></i></button>
                           {{ html()->form()->close() }}
                         @else
                           {!!$parish->contact_link!!} is {{ $b_relationship->relationship_type->label_b_a }} {!! $b_relationship->contact_a->contact_link !!}
@@ -313,7 +307,7 @@
             </div>
             <div class="col-lg-12">
                 @can('create-donation')
-                    {{ html()->a(url(route('donation.add', $parish->id)), 'Create donation')->class('btn btn-outline-dark') }}
+                    {{ html()->a(url(route('donation.add', $parish->id)), 'Create donation')->class('btn btn-primary') }}
                 @endCan
             </div>
             <div class="col-lg-12">
@@ -336,15 +330,7 @@
                                     <td><a href="{{URL('/donation/'.$donation->donation_id)}}"> {{ $donation->donation_date_formatted }} </a></td>
                                     <td> {{ $donation->donation_description.': #'.$donation->retreat?->idnumber }}</td>
 
-                                    @if ($donation->donation_amount - $donation->payments->sum('payment_amount') > 0.001)
-                                      <td class="alert alert-warning alert-important" style="padding:0px;">
-                                    @endIf
-                                    @if ($donation->donation_amount - $donation->payments->sum('payment_amount') < -0.001)
-                                      <td class="alert alert-danger alert-important" style="padding:0px;">
-                                    @endIf
-                                    @if (abs($donation->donation_amount - $donation->payments->sum('payment_amount')) < 0.001)
-                                      <td>
-                                    @endIf
+                                    <td class="{{ $donation->payment_status_table_class }}">
 
                                      ${{number_format($donation->payments->sum('payment_amount'),2)}} / ${{ number_format($donation->donation_amount,2) }}
                                         [{{$donation->percent_paid}}%]
@@ -363,7 +349,7 @@
         @endCan
         <div class="row">
             <div class="col-lg-6 text-end">
-                <a href="{{ action([\App\Http\Controllers\ParishController::class, 'edit'], $parish->id) }}" class="btn btn-info">
+                <a href="{{ action([\App\Http\Controllers\ParishController::class, 'edit'], $parish->id) }}" class="btn btn-primary">
                     {{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}
                 </a>
             </div>

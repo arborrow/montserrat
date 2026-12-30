@@ -9,7 +9,7 @@
                     </h1>
                     <span>{{ $payouts->links() }}</span>
                 </div>
-                {{ html()->a(url(action([\App\Http\Controllers\StripePayoutController::class, 'import'])), 'Import New Stripe Payouts')->class('btn btn-secondary') }}
+                {{ html()->a(url(action([\App\Http\Controllers\StripePayoutController::class, 'import'])), 'Import New Stripe Payouts')->class('btn btn-primary') }}
 
                 <table class="table table-bordered table-striped table-hover"><caption><h2>Stripe Payouts ({{ $payouts->total() }})</h2></caption>
                     <thead>
@@ -41,7 +41,7 @@
 		 	        @endIf
 				    
 				@if ($payout->amount != $payout->credit_card_total)
-				    <div class="table-danger">Unreconciled</div> 
+				    <div class="table-warning">Unreconciled</div>
 				@endIf 
 			    </td>
 

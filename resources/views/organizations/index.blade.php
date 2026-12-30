@@ -8,7 +8,7 @@
             @can('create-contact')
                 <span class="options">
                     <a href={{ action([\App\Http\Controllers\OrganizationController::class, 'create']) }}>
-                        {{ html()->img(asset('images/create.png'), 'Create Organization')->attribute('title', "Create Organization")->class('btn btn-light') }}
+                        {{ html()->img(asset('images/create.png'), 'Create Organization')->attribute('title', "Create Organization")->class('btn btn-primary') }}
                     </a>
                 </span>
             @endCan

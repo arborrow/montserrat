@@ -81,7 +81,7 @@
                 </div>
                 <div class="row">
                     <div class="col-lg-4">
-                        {{ html()->submit('Add Parish')->class('btn btn-light') }}
+                        {{ html()->submit('Add Parish')->class('btn btn-primary') }}
                     </div>
                 </div>
             </div>

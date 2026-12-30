@@ -13,7 +13,7 @@
         <div class="panel-body">
             <div class='panel-heading'>
                 <h2>
-                    <span>{{ html()->input('image', 'btnSave')->class('btn btn-outline-dark pull-right')->attribute('src', asset('images/submit.png')) }}</span>
+                    <span>{{ html()->input('image', 'btnSave')->class('btn btn-secondary pull-right')->attribute('src', asset('images/submit.png')) }}</span>
                 </h2>
             </div>
             <div class="panel-body">

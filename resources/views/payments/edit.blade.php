@@ -82,7 +82,7 @@
             </div>
             <div class="row text-center mt-3">
                 <div class="col-lg-12">
-                    {{ html()->submit('Update payment')->class('btn btn-outline-dark') }}
+                    {{ html()->submit('Update payment')->class('btn btn-primary') }}
                 </div>
             </div>
         {{ html()->form()->close() }}

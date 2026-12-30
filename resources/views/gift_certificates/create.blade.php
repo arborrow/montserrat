@@ -7,7 +7,7 @@
     </div>
 
     <div class="col-lg-12">
-        <a class="btn btn-light" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
+        <a class="btn btn-secondary" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
             Instructions
         </a>
     </div>
@@ -63,7 +63,7 @@
                     @if (!isset($purchasers) || !isset($recipients))
                         <div class="col-lg-3">
                             <br>
-                            {{ html()->submit('Retrieve Purchasers and Recipients')->class('text-wrap btn btn-md btn-outline-dark') }}
+                            {{ html()->submit('Retrieve Purchasers and Recipients')->class('text-wrap btn btn-md btn-secondary') }}
                         </div>
                     @endif
                 </div>
@@ -153,7 +153,7 @@
         </div>
         <div class="row text-center">
             <div class="col-lg-12">
-                {{ html()->submit('Add Gift Certificate')->class('text-wrap btn btn-md btn-outline-dark') }}
+                {{ html()->submit('Add Gift Certificate')->class('text-wrap btn btn-md btn-primary') }}
             </div>
         </div>
         {{ html()->form()->close() }}

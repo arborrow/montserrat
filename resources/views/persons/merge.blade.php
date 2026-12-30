@@ -1,6 +1,6 @@
 @extends('template')
 @section('content')
-<h1>Merging users</h1> - <span class='btn btn-outline-dark'><a href="{!!url('person/duplicates')!!}">List of Duplicates</a></span>
+<h1>Merging users</h1> - <a href="{{ url('person/duplicates') }}" class="btn btn-secondary">List of Duplicates</a>
 <table class="table table-bordered table-striped">
     <tr>
     <th>Contact ID</th>
@@ -13,12 +13,8 @@
                 Staff member owns touchpoints or jobs: do not merge or delete
             </span>
         @else
-            <span class='btn btn-outline-dark'>
-                <a href="{!!url('person/merge/'.$contact->id.'/'.$duplicate->id)!!}">Merge</a>
-            </span>
-            <span class='btn btn-outline-dark'>
-                <a href="{!!url('person/merge_delete/'.$duplicate->id.'/'.$contact->id)!!}">Delete</a>
-            </span>
+            <a href="{{ url('person/merge/'.$contact->id.'/'.$duplicate->id) }}" class="btn btn-warning">Merge</a>
+            <a href="{{ url('person/merge_delete/'.$duplicate->id.'/'.$contact->id) }}" class="btn btn-danger">Delete</a>
         @endIf
     </th>
     @endforeach

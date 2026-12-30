@@ -8,7 +8,7 @@
             @can('create-contact')
                 <span class="options">
                     <a href={{ action([\App\Http\Controllers\DioceseController::class, 'create']) }}>
-                        {{ html()->img(asset('images/create.png'), 'Create Diocese')->attribute('title', "Create Diocese")->class('btn btn-light') }}
+                        {{ html()->img(asset('images/create.png'), 'Create Diocese')->attribute('title', "Create Diocese")->class('btn btn-primary') }}
                     </a>
                 </span>
             @endCan

@@ -15,24 +15,20 @@
         </h1>
     </div>
     <div class="col-lg-12 text-center">
-        {{ html()->a(url('#notes'), 'Notes')->class('btn btn-outline-dark') }}
-        {{ html()->a(url('#relationships'), 'Relationships')->class('btn btn-outline-dark') }}
-        {{ html()->a(url('#registrations'), 'Registrations')->class('btn btn-outline-dark') }}
-        {{ html()->a(url('#touchpoints'), 'Touchpoints')->class('btn btn-outline-dark') }}
-        {{ html()->a(url('#attachments'), 'Attachments')->class('btn btn-outline-dark') }}
-        {{ html()->a(url('#donations'), 'Donations')->class('btn btn-outline-dark') }}
+        {{ html()->a(url('#notes'), 'Notes')->class('btn btn-secondary') }}
+        {{ html()->a(url('#relationships'), 'Relationships')->class('btn btn-secondary') }}
+        {{ html()->a(url('#registrations'), 'Registrations')->class('btn btn-secondary') }}
+        {{ html()->a(url('#touchpoints'), 'Touchpoints')->class('btn btn-secondary') }}
+        {{ html()->a(url('#attachments'), 'Attachments')->class('btn btn-secondary') }}
+        {{ html()->a(url('#donations'), 'Donations')->class('btn btn-secondary') }}
     </div>
     <div class="col-lg-12 text-center mt-3">
-        <span><a href={{ action([\App\Http\Controllers\VendorController::class, 'index']) }}>{{ html()->img(asset('images/vendor.png'), 'Vendor Index')->attribute('title', "Vendor Index")->class('btn btn-outline-dark') }}</a></span>
+        <span><a href={{ action([\App\Http\Controllers\VendorController::class, 'index']) }}>{{ html()->img(asset('images/vendor.png'), 'Vendor Index')->attribute('title', "Vendor Index")->class('btn btn-secondary') }}</a></span>
         @can('create-touchpoint')
-            <span><a href={{ action([\App\Http\Controllers\TouchpointController::class, 'add'],$vendor->id) }} class="btn btn-outline-dark">Add Touchpoint</a></span>
+            <span><a href={{ action([\App\Http\Controllers\TouchpointController::class, 'add'],$vendor->id) }} class="btn btn-primary">Add Touchpoint</a></span>
         @endCan
-        <span class="btn btn-outline-dark">
-            <a href={{ URL('person/'.$vendor->id.'/envelope?size=10&logo=0') }}><img src={{URL::asset('images/envelope.png')}} title="Print envelope" alt="Print envelope"></a>
-        </span>
-        <span class="btn btn-outline-dark">
-            <a href={{ URL('person/'.$vendor->id.'/envelope?size=9x6&logo=1') }}><img src={{URL::asset('images/envelope9x6.png')}} title="Print 9x6 envelope" alt="Print 9x6 envelope"></a>
-        </span>
+        <a href="{{ URL('person/'.$vendor->id.'/envelope?size=10&logo=0') }}" class="btn btn-secondary"><img src={{URL::asset('images/envelope.png')}} title="Print envelope" alt="Print envelope"></a>
+        <a href="{{ URL('person/'.$vendor->id.'/envelope?size=9x6&logo=1') }}" class="btn btn-secondary"><img src={{URL::asset('images/envelope9x6.png')}} title="Print 9x6 envelope" alt="Print 9x6 envelope"></a>
         </div>
     <div class="col-lg-12 mt-3">
         <div class="row">
@@ -88,7 +84,7 @@
                         @can('delete-relationship')
                             {{ html()->form('DELETE', route('relationship.destroy', [$a_relationship->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                                 {!!$vendor->contact_link!!} {{ $a_relationship->relationship_type->label_a_b }} {!! $a_relationship->contact_b->contact_link !!}
-                                {{ html()->input('image', 'btnDelete')->attribute('title', 'Delete Relationship ' . $a_relationship->id)->style('padding-left: 50px;')->attribute('src', asset('images/delete.png')) }}
+                                {{ html()->input('image', 'btnDelete')->attribute('title', 'Delete Relationship ' . $a_relationship->id)->class('btn btn-danger')->attribute('src', asset('images/delete.png')) }}
                             {{ html()->form()->close() }}
                         @else
                             {!!$vendor->contact_link!!} {{ $a_relationship->relationship_type->label_a_b }} {!! $a_relationship->contact_b->contact_link !!}
@@ -101,7 +97,7 @@
                         @can('delete-relationship')
                             {{ html()->form('DELETE', route('relationship.destroy', [$b_relationship->id]))->attribute('onsubmit', 'return ConfirmDelete()')->open() }}
                             {!!$vendor->contact_link!!} {{ $b_relationship->relationship_type->label_b_a }} {!! $b_relationship->contact_a->contact_link!!}
-                            {{ html()->input('image', 'btnDelete')->attribute('title', 'Delete Relationship ' . $b_relationship->id)->style('padding-left: 50px;')->attribute('src', asset('images/delete.png')) }}
+                            {{ html()->input('image', 'btnDelete')->attribute('title', 'Delete Relationship ' . $b_relationship->id)->class('btn btn-danger')->attribute('src', asset('images/delete.png')) }}
                             {{ html()->form()->close() }}
                         @else
                             {!!$vendor->contact_link!!} {{ $b_relationship->relationship_type->label_b_a }} {!! $b_relationship->contact_a->contact_link!!}
@@ -152,9 +148,7 @@
             <div class="col-lg-12" id="touchpoints">
                 <h2>Touchpoints for {{ $vendor->display_name }} ({{ $touchpoints->total() }})</h2>
                 @can('create-touchpoint')
-                    <span class="btn btn-outline-dark">
-                        <a href={{ action([\App\Http\Controllers\TouchpointController::class, 'add'],$vendor->id) }}>Add Touchpoint</a>
-                    </span>
+                    <a href="{{ action([\App\Http\Controllers\TouchpointController::class, 'add'],$vendor->id) }}" class="btn btn-primary">Add Touchpoint</a>
                 @endCan
                 @if ($touchpoints->isEmpty())
                     <div class="text-center">
@@ -218,7 +212,7 @@
             <div class="col-lg-12" id="donations">
                 <h2>Donations for {{ $vendor->display_name }} ({{$donations->total() }} donations totaling:  ${{ number_format($donations->sum('donation_amount'),2)}})</h2>
                 @can('create-donation')
-                    <a href={{ url('donation/add/'.$vendor->id) }} class="btn btn-outline-dark">Add donation</a>
+                    <a href={{ url('donation/add/'.$vendor->id) }} class="btn btn-primary">Add donation</a>
                 @endCan
                 @if ($donations->isEmpty())
                     <div class="text-center">
@@ -242,15 +236,7 @@
                                 <td><a href="../donation/{{$donation->donation_id}}"> {{ $donation->donation_date_formatted }} </a></td>
                                 <td> {{ $donation->donation_description.': #'.$donation->retreat?->idnumber }}</td>
 
-                                @if ($donation->donation_amount - $donation->payments->sum('payment_amount') > 0.001)
-                                  <td class="alert alert-warning alert-important" style="padding:0px;">
-                                @endIf
-                                @if ($donation->donation_amount - $donation->payments->sum('payment_amount') < -0.001)
-                                  <td class="alert alert-danger alert-important" style="padding:0px;">
-                                @endIf
-                                @if (abs($donation->donation_amount - $donation->payments->sum('payment_amount')) < 0.001)
-                                  <td>
-                                @endIf
+                                <td class="{{ $donation->payment_status_table_class }}">
 
                                 ${{ number_format($donation->payments->sum('payment_amount'),2)}}
                                     / ${{number_format($donation->donation_amount, 2) }}
@@ -271,7 +257,7 @@
         <div class="row">
             <div class="col-lg-6 text-end">
                 @can('update-contact')
-                    <a href="{{ action([\App\Http\Controllers\VendorController::class, 'edit'], $vendor->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
+                    <a href="{{ action([\App\Http\Controllers\VendorController::class, 'edit'], $vendor->id) }}" class="btn btn-primary">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
             <div class="col-lg-6 text-start">

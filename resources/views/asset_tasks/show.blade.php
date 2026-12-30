@@ -58,8 +58,8 @@
     <div class="col-lg-12 my-3 table-responsive-md">
       <h3 class="text-primary">Scheduled jobs</h3>
       @can('create-asset-job')
-        <a href={{ url('asset_job/create/'.$asset_task->id) }} class="btn btn-outline-dark">Add job</a>
-        <a href={{ url('asset_task/'.$asset_task->id.'/schedule_jobs') }} class="btn btn-outline-dark">Schedule jobs</a>
+        <a href={{ url('asset_job/create/'.$asset_task->id) }} class="btn btn-primary">Add job</a>
+        <a href={{ url('asset_task/'.$asset_task->id.'/schedule_jobs') }} class="btn btn-primary">Schedule jobs</a>
       @endCan
 
         @if ($jobs_scheduled->isEmpty())
@@ -130,7 +130,7 @@
         <div class="row">
             <div class="col-lg-6 text-end">
                 @can('update-asset-task')
-                  <a href="{{ action([\App\Http\Controllers\AssetTaskController::class, 'edit'], $asset_task->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
+                  <a href="{{ action([\App\Http\Controllers\AssetTaskController::class, 'edit'], $asset_task->id) }}" class="btn btn-primary">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
             <div class="col-lg-6 text-start">

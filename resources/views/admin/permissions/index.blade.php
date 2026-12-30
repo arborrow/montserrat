@@ -8,7 +8,7 @@
                 @can('create-permission')
                     <span class="options">
                         <a href={{ action([\App\Http\Controllers\PermissionController::class, 'create']) }}>
-                            {{ html()->img(asset('images/create.png'), 'Add Permission')->attribute('title', 'Add Permission')->class('btn btn-light') }}
+                            {{ html()->img(asset('images/create.png'), 'Add Permission')->attribute('title', 'Add Permission')->class('btn btn-primary') }}
                         </a>
                     </span>
                 @endcan
@@ -26,7 +26,7 @@
                     {{ html()->select('model', $models, 0)->id('model')->class('form-select mx-1') }}
                 </div>
                 <div class="mb-2">
-                    {{ html()->submit('Search')->class('btn btn-outline-dark') }}
+                    {{ html()->submit('Search')->class('btn btn-secondary') }}
                 </div>
                 {{ html()->form()->close() }}
             @endCan

@@ -12,11 +12,11 @@
                 Registration #{{ $registration->id }}
             @endCan
 
-            <span class="back"><a href={{ action([\App\Http\Controllers\RegistrationController::class, 'index']) }}>{{ html()->img(asset('images/registration.png'), 'Registration Index')->attribute('title', "Registration Index")->class('btn btn-light') }}</a>
+            <span class="back"><a href={{ action([\App\Http\Controllers\RegistrationController::class, 'index']) }}>{{ html()->img(asset('images/registration.png'), 'Registration Index')->attribute('title', "Registration Index")->class('btn btn-secondary') }}</a>
 
             @can('update-registration')
                 @if (empty($registration->registration_confirm_date))
-                    <a href="{{ action([\App\Http\Controllers\RegistrationController::class, 'send_confirmation_email'],$registration->id) }}" class="btn btn-light">Send confirmation email</a>
+                    <a href="{{ action([\App\Http\Controllers\RegistrationController::class, 'send_confirmation_email'],$registration->id) }}" class="btn btn-primary">Send confirmation email</a>
                 @endIf
             @endCan
         </h1>
@@ -115,7 +115,7 @@
         <div class="row mt-3">
             <div class="col-lg-6 text-end">
                 @can('update-registration')
-                    <a href="{{ action([\App\Http\Controllers\RegistrationController::class, 'edit'], $registration->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
+                    <a href="{{ action([\App\Http\Controllers\RegistrationController::class, 'edit'], $registration->id) }}" class="btn btn-primary">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
             <div class="col-lg-6 text-start">

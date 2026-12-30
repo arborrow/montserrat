@@ -153,7 +153,7 @@
         <div class="row">
             <div class="col-lg-12 mt-3" id="tasks">
               @can('create-asset-task')
-                  <a href={{ url('asset_task/create/'.$asset->id) }} class="btn btn-outline-dark">Add task</a>
+                  <a href={{ url('asset_task/create/'.$asset->id) }} class="btn btn-primary">Add task</a>
               @endCan
 
                 @if ($asset->tasks->isEmpty())
@@ -188,7 +188,7 @@
         <div class="row">
             <div class="col-lg-6 text-end">
                 @can('update-asset')
-                <a href="{{ action([\App\Http\Controllers\AssetController::class, 'edit'], $asset->id) }}" class="btn btn-info">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
+                <a href="{{ action([\App\Http\Controllers\AssetController::class, 'edit'], $asset->id) }}" class="btn btn-primary">{{ html()->img(asset('images/edit.png'), 'Edit')->attribute('title', "Edit") }}</a>
                 @endCan
             </div>
             <div class="col-lg-6 text-start">

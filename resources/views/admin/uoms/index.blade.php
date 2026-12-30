@@ -8,7 +8,7 @@
             @can('create-uom')
                 <span class="options">
                     <a href={{ action([\App\Http\Controllers\UomController::class, 'create']) }}>
-                        <img src="{{ URL::asset('images/create.png') }}" alt="Add" class="btn btn-light" title="Add">
+                        <img src="{{ URL::asset('images/create.png') }}" alt="Add" class="btn btn-primary" title="Add">
                     </a>
                 </span>
             @endCan

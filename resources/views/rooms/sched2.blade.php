@@ -13,8 +13,8 @@
             <span class="table-success">A=Available</span>
             <span class="table-warning">R=Reserved</span>
             <span class="table-warning">O=Occupied</span>
-            <span class="table-danger">C=Cleaning Needed</span>
-            <span class="table-danger">M=Maintenance Required</span>
+            <span class="table-warning">C=Cleaning Needed</span>
+            <span class="table-warning">M=Maintenance Required</span>
         </p>
     </div>
 

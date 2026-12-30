@@ -8,7 +8,7 @@
             @can('create-donation')
                 <span class="create">
                     <a href={{ route('donation.create') }}>
-                        {{ html()->img(asset('images/create.png'), 'Add Donation')->attribute('title', "Add Donation")->class('btn btn-light') }}</a>
+                        {{ html()->img(asset('images/create.png'), 'Add Donation')->attribute('title', "Add Donation")->class('btn btn-primary') }}</a>
                 </span>
             @endCan
             <a href={{ action([\App\Http\Controllers\DonationController::class, 'search']) }}>

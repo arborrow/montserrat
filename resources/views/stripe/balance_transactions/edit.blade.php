@@ -8,7 +8,7 @@
         </h1>
     </div>
     <div class="col-lg-12">
-        <a class="btn btn-light" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
+        <a class="btn btn-secondary" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
             Instructions
         </a>
     </div>
@@ -151,20 +151,20 @@
                         @switch ($balance_transaction->transaction_type)
                             @case ('Manual')
                                 @if ($balance_transaction->contact_id > 0)
-                                    {{ html()->submit('Process Balance Transaction')->class('btn btn-dark') }}
+                                    {{ html()->submit('Process Balance Transaction')->class('btn btn-primary') }}
                                 @else
-                                    {{ html()->submit('Retrieve Contact Info')->class('btn btn-info') }}
+                                    {{ html()->submit('Retrieve Contact Info')->class('btn btn-secondary') }}
                                 @endif
                                 @break
                             @case('Donation')
-                                {{ html()->submit('Process Balance Transaction: Contribution')->class('btn btn-dark') }}
+                                {{ html()->submit('Process Balance Transaction: Contribution')->class('btn btn-primary') }}
                                 @break
                             @case ('Invoice')
                                 @if ($balance_transaction->contact_id > 0)
-                                    {{ html()->submit('Process Balance Transaction')->class('btn btn-dark') }}
-                                    <a class="btn btn-info" href="{{ action([\App\Http\Controllers\StripeBalanceTransactionController::class, 'reset'],['id'=>$balance_transaction->id]) }}">Reset Contact for Stripe Balance Transaction #{{ $balance_transaction->id }}</a>
+                                    {{ html()->submit('Process Balance Transaction')->class('btn btn-primary') }}
+                                    <a class="btn btn-secondary" href="{{ action([\App\Http\Controllers\StripeBalanceTransactionController::class, 'reset'],['id'=>$balance_transaction->id]) }}">Reset Contact for Stripe Balance Transaction #{{ $balance_transaction->id }}</a>
                                 @else
-                                    {{ html()->submit('Retrieve Donor Information')->class('btn btn-info') }}
+                                    {{ html()->submit('Retrieve Donor Information')->class('btn btn-secondary') }}
                                 @endif
                                 @break
                         @endswitch

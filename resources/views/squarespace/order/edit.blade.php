@@ -12,7 +12,7 @@
         </h1>
     </div>
     <div class="col-lg-12">
-        <a class="btn btn-light" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
+        <a class="btn btn-secondary" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
             Instructions
         </a>
     </div>
@@ -102,13 +102,13 @@
                     {{ html()->text('comments', $order->comments)->class('form-control') }}
                     @endIf
                     @if (isset($order->retreat_quantity) && $order->retreat_quantity > 1)
-                    <div class='table-danger' data-bs-toggle="tooltip" data-bs-placement="top" title="Quantities greater than 1 need to be manually processed">
+                    <div class='table-warning' data-bs-toggle="tooltip" data-bs-placement="top" title="Quantities greater than 1 need to be manually processed">
                         <h3>{{ html()->label('Quantity: ', 'retreat_quantity') }} *</h3>
                         {{ html()->number('retreat_quantity', $order->retreat_quantity)->class('form-control')->attribute('step', '1') }}
                     </div>
                     @endIf
                     @if (isset($order->additional_names_and_phone_numbers))
-                    <div class='table-danger' data-bs-toggle="tooltip" data-bs-placement="top" title="Additional names will need to be manually processed">
+                    <div class='table-warning' data-bs-toggle="tooltip" data-bs-placement="top" title="Additional names will need to be manually processed">
                         <h3>Additional Names and Phone Numbers *: </h3>
                         {{ html()->text('additional_names_and_phone_numbers', $order->additional_names_and_phone_numbers)->class('form-control') }}
                     </div>
@@ -129,9 +129,9 @@
                 <div class="col-lg-12">
                     @if (!$order->is_processed)
                         @if (($order->contact_id > 0 && !$order->is_couple) || (($order->is_couple) && $order->couple_contact_id > 0 && $order->contact_id>0))
-                        <a class="btn btn-info" href="{{ action([\App\Http\Controllers\SquarespaceOrderController::class, 'reset'],['order'=>$order->id]) }}">Reset Contact for Order #{{ $order->id }}</a>
+                        <a class="btn btn-secondary" href="{{ action([\App\Http\Controllers\SquarespaceOrderController::class, 'reset'],['order'=>$order->id]) }}">Reset Contact for Order #{{ $order->id }}</a>
                         @else
-                        {{ html()->submit('Retrieve Contact Info')->class('btn btn-info') }}
+                        {{ html()->submit('Retrieve Contact Info')->class('btn btn-secondary') }}
                         @endif
                     @else
                         <a class="btn btn-primary" href="{{ action([\App\Http\Controllers\SquarespaceOrderController::class, 'index']) }}">Order #{{ $order->order_number }} has already been processed</a>
@@ -713,7 +713,7 @@
                     <tr>
                         <td><strong>Deposit</strong></td>
                         @if ($order->deposit_amount <> $order->unit_price)
-                            <td class='table-danger' data-bs-toggle="tooltip" data-bs-placement="top" title="Order total and Unit Price Do Not Match. Review carefully as possibly more than one item ordered.">
+                            <td class='table-warning' data-bs-toggle="tooltip" data-bs-placement="top" title="Order total and Unit Price Do Not Match. Review carefully as possibly more than one item ordered.">
                                 Unit Price: {{ $order->unit_price }} *
                         @else
                             <td class='table-secondary'>
@@ -722,7 +722,7 @@
                         @if ($order->registration?->deposit == ($order->is_couple) ? ($order->deposit_amount/2) : $order->deposit_amount )
                             <div class='table-success'>
                         @else
-                            <div class='table-danger'>
+                            <div class='table-warning'>
                         @endIf
                             {{ $order->registration?->deposit }}
                             @if ($order->is_couple)
@@ -766,9 +766,9 @@
                 <div class="col-lg-12">
                     @if (!$order->is_processed)
                         @if ($order->contact_id > 0)
-                            {{ html()->submit('Proceed with Order')->class('btn btn-dark') }}
+                            {{ html()->submit('Proceed with Order')->class('btn btn-primary') }}
                         @else
-                            {{ html()->submit('Retrieve Contact Info')->class('btn btn-info') }}
+                            {{ html()->submit('Retrieve Contact Info')->class('btn btn-secondary') }}
                         @endif
                         {{ html()->checkbox('send_fulfillment', $send_fulfillment, 1)->class('p-2 m-2') }}
                         {{ html()->label('Send fulfillment email', 'send_fulfillment')->class('p-2 m-2') }}

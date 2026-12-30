@@ -66,7 +66,7 @@
 
                     <div class="row">
                         <div class="col-lg-12 text-center">
-                            {{ html()->input('image', 'btnSave')->class('btn btn-outline-dark')->attribute('src', asset('images/save.png')) }}
+                            {{ html()->input('image', 'btnSave')->class('btn btn-primary')->attribute('src', asset('images/save.png')) }}
                         </div>
                     </div>
                 {{ html()->form()->close() }}

@@ -10,7 +10,7 @@
     </div>
 
     <div class="col-lg-12">
-        <a class="btn btn-light" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
+        <a class="btn btn-secondary" data-bs-toggle="collapse" href="#collapsedInstructions" role="button" aria-expanded="false" aria-controls="collapsedInstructions">
             Instructions
         </a>
     </div>
@@ -94,10 +94,10 @@
                 <div class="col-lg-12">
                     @if (!$ss_contribution->is_processed)
                         @if ($ss_contribution->contact_id > 0 )
-                        {{ html()->submit('Proceed with Contribution')->class('btn btn-dark') }}
-                        <a class="btn btn-info" href="{{ action([\App\Http\Controllers\SquarespaceContributionController::class, 'reset'],['contribution'=>$ss_contribution->id]) }}">Reset Contact for Contribution #{{ $ss_contribution->id }}</a>
+                        {{ html()->submit('Proceed with Contribution')->class('btn btn-primary') }}
+                        <a class="btn btn-secondary" href="{{ action([\App\Http\Controllers\SquarespaceContributionController::class, 'reset'],['contribution'=>$ss_contribution->id]) }}">Reset Contact for Contribution #{{ $ss_contribution->id }}</a>
                     @else
-                        {{ html()->submit('Retrieve Contact Info')->class('btn btn-info') }}
+                        {{ html()->submit('Retrieve Contact Info')->class('btn btn-secondary') }}
 
                         @endif
                     @else
@@ -267,9 +267,9 @@
             <div class="col-lg-12">
                 @if (!$ss_contribution->is_processed)
                     @if ($ss_contribution->contact_id > 0 )
-                    {{ html()->submit('Proceed with Contribution')->class('btn btn-dark') }}
+                    {{ html()->submit('Proceed with Contribution')->class('btn btn-primary') }}
                     @else
-                    {{ html()->submit('Retrieve Contact Info')->class('btn btn-info') }}
+                    {{ html()->submit('Retrieve Contact Info')->class('btn btn-secondary') }}
                     @endif
                 @else
                     <a class="btn btn-primary" href="{{ action([\App\Http\Controllers\SquarespaceContributionController::class, 'index']) }}">Squarespace Contribution #{{ $ss_contribution->id }} has already been processed</a>

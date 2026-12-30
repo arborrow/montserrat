@@ -73,7 +73,7 @@
             </div>
             <div class="row">
                 <div class="col-lg-12 text-center">
-                    {{ html()->submit('Add Vendor')->class('btn btn-outline-dark') }}
+                    {{ html()->submit('Add Vendor')->class('btn btn-primary') }}
                 </div>
             </div>
         {{ html()->form()->close() }}
